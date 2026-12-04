@@ -1,0 +1,70 @@
+
+/* distribución general del dashboard */
+
+
+/* estructura principal */
+
+.app {
+    display: grid;
+    grid-template-columns: var(--sidebar-w) minmax(0, 1fr);
+    min-height: 100vh;
+}
+
+
+/* contenido principal */
+
+.main {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    min-height: 100vh;
+}
+
+
+/* área de contenido */
+
+.content {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 18px;
+
+    min-width: 0;
+    padding: 0 28px 24px;
+}
+
+
+/* adaptación a pantallas */
+
+/* tablet */
+
+@media (min-width: 761px) and (max-width: 1200px) {
+
+    .app {
+        grid-template-columns: 80px minmax(0, 1fr);
+    }
+
+    .content {
+        padding: 0 16px 20px;
+    }
+
+}
+
+/* móvil */
+
+@media (max-width: 760px) {
+
+    .app {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .main {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .content {
+        padding: 0 12px 20px;
+    }
+
+}

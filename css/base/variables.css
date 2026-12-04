@@ -1,0 +1,31 @@
+/* variables globales de identidad visual */
+
+:root {
+    /* colores principales */
+    --primary: #FF6A00;
+    --primary-hover: #FF8C33;
+    --accent: #CC4E00;
+    --accent-dark: #8A3200;
+
+    /* fondos y superficies */
+    --bg: #0B0D12;
+    --bg-2: #10151D;
+    --surface: #1A2028;
+    --card-bg: #22262A;
+    --card-border: rgba(204, 78, 0, 0.30);
+    --card-shadow: rgba(0, 0, 0, 0.22);
+    --border: #2D3742;
+
+    /* textos */
+    --text: #FFFFFF;
+    --text-2: #9AA3B2;
+
+    /* estados */
+    --success: #22C55E;
+    --error: #EF4444;
+    --warning: #F59E0B;
+    --info: #3B82F6;
+
+    /* ancho de la barra lateral */
+    --sidebar-w: 262px;
+}

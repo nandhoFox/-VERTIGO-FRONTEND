@@ -1,0 +1,846 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <meta name="description" content="Panel de control del Propietario de VERTIGO">
+
+    <title>Dashboard | VERTIGO</title>
+
+    <!-- favicon -->
+    <link rel="icon"type="image/svg+xml" href="../../assets/img/branding/favicon.svg">
+
+    <!-- identidad visual dashboard-->
+    <link rel="stylesheet" href="../../css/base/variables.css">
+    <link rel="stylesheet" href="../../css/base/reset.css">
+    <link rel="stylesheet" href="../../css/base/typography.css">
+
+    <!-- componentes compartidos -->
+    <link rel="stylesheet" href="../../css/components/cards.css">
+    <link rel="stylesheet" href="../../css/components/notifications.css">
+
+    <!-- hojas de estilo -->
+    <link rel="stylesheet" href="../../css/layouts/sidebar.css">
+    <link rel="stylesheet" href="../../css/layouts/header.css">
+    <link rel="stylesheet" href="../../css/layouts/dashboard.css">
+    <link rel="stylesheet" href="../../css/pages/dashboard.css">
+
+    <!-- JavaScript -->
+    <script type="module" src="../../js/views/propietario.js"></script>
+</head>
+
+<body>
+
+    <!-- estructura principal -->
+    <div class="app">
+
+        <!-- barra lateral -->
+        <aside class="sidebar">
+
+            <!-- identidad -->
+            <a class="brand" href="#" aria-label="VERTIGO">
+                <img
+                    src="../../assets/img/branding/logo-v.svg"
+                    alt="Logotipo VERTIGO"
+                >
+
+                <span class="brand__text">
+                    <strong>VERTIGO</strong>
+                    <small>SISTEMA DE GESTIÓN</small>
+                </span>
+            </a>
+
+            <!-- navegación -->
+            <nav class="nav" aria-label="Navegación principal">
+
+                <a href="./index-propietario.html"
+                   class="active"
+                   aria-current="page">
+                    <img src="../../assets/img/icons/inicio.svg" alt="">
+                    <span>Dashboard</span>
+                </a>
+
+                <a aria-disabled="true">
+                    <img src="../../assets/img/icons/carrito.svg" alt="">
+                    <span>Ventas</span>
+                </a>
+
+                <a aria-disabled="true">
+                    <img src="../../assets/img/icons/inventario-dashboard.svg" alt="">
+                    <span>Inventario</span>
+                </a>
+
+                <a aria-disabled="true">
+                    <img src="../../assets/img/icons/compras.svg" alt="">
+                    <span>Compras</span>
+                </a>
+
+                <a aria-disabled="true">
+                    <img src="../../assets/img/icons/productos.svg" alt="">
+                    <span>Productos</span>
+                </a>
+
+                <a aria-disabled="true">
+                    <img src="../../assets/img/icons/categorias.svg" alt="">
+                    <span>Categorías</span>
+                </a>
+
+                <a aria-disabled="true">
+                    <img src="../../assets/img/icons/proveedores.svg" alt="">
+                    <span>Proveedores</span>
+                </a>
+
+                <a aria-disabled="true">
+                    <img src="../../assets/img/icons/usuarios-blanco.svg" alt="">
+                    <span>Usuarios</span>
+                </a>
+
+                <a aria-disabled="true">
+                    <img src="../../assets/img/icons/reportes.svg" alt="">
+                    <span>Reportes</span>
+                </a>
+
+                <a aria-disabled="true">
+                    <img src="../../assets/img/icons/auditoria.svg" alt="">
+                    <span>Auditoría</span>
+                </a>
+
+                <a aria-disabled="true">
+                    <img src="../../assets/img/icons/configuracion.svg" alt="">
+                    <span>Configuración</span>
+                </a>
+
+            </nav>
+
+            <!-- banner lateral -->
+            <div
+                class="sidebar__banner"
+                role="img"
+                aria-label="Ambientación de VERTIGO"
+            ></div>
+
+            <!-- reloj -->
+            <div class="clock">
+
+                <img
+                    src="../../assets/img/icons/reloj.svg"
+                    alt=""
+                >
+
+                <div>
+                    <strong id="dashboardTime">--:--</strong>
+                    <span id="dashboardDate">Fecha no disponible</span>
+                </div>
+
+            </div>
+
+            <!-- cuenta del propietario -->
+            <div class="account">
+
+                <span class="avatar avatar--orange">
+                    <img
+                        src="../../assets/img/icons/usuario-blanco.svg"
+                        alt=""
+                    >
+                </span>
+
+                <div class="account__text">
+                    <strong>Propietario</strong>
+                    <span id="sidebarUserName">Usuario</span>
+                </div>
+
+                <img
+                    class="account__arrow"
+                    src="../../assets/img/icons/chevron-abajo.svg"
+                    alt=""
+                >
+
+            </div>
+
+        </aside>
+
+
+        <!-- contenido principal -->
+        <div class="main">
+
+            <!-- cabecera -->
+            <header class="topbar">
+
+                <button
+                    type="button"
+                    class="icon-btn menu-btn"
+                    id="menuBtn"
+                    aria-label="Abrir menú"
+                    aria-expanded="false"
+                >
+                    <img
+                        src="../../assets/img/icons/menu.svg"
+                        alt=""
+                    >
+                </button>
+
+                <div class="topbar__right">
+
+                    <!-- estado de conexión -->
+                    <span class="online" id="systemConnection">
+                        <i class="dot" aria-hidden="true"></i>
+                        Estado del sistema sin consultar
+                    </span>
+
+                    <span class="topbar__sep" aria-hidden="true"></span>
+
+
+<!-- notificaciones -->
+<div class="notification-menu">
+
+    <button
+        type="button"
+        class="icon-btn bell"
+        id="notificationBtn"
+        aria-label="Notificaciones"
+        aria-expanded="false"
+        aria-controls="notificationPanel"
+    >
+        <img
+            src="../../assets/img/icons/campana.svg"
+            alt=""
+        >
+    </button>
+
+    <!-- panel de notificaciones -->
+    <section
+        class="notification-panel"
+        id="notificationPanel"
+        aria-labelledby="notificationTitle"
+        hidden
+    >
+
+        <!-- encabezado del panel -->
+        <div class="notification-panel__header">
+
+            <h2 id="notificationTitle">Notificaciones</h2>
+
+            <span class="notification-panel__count">3</span>
+
+        </div>
+
+        <!-- listado de notificaciones -->
+        <ul class="notification-list">
+
+            <li class="notification-item notification-item--unread">
+
+                <span class="notification-item__indicator" aria-hidden="true"></span>
+
+                <div class="notification-item__content">
+
+                    <strong>Notificación de prueba</strong>
+
+                    <p>Este es un ejemplo de notificación sin conectar al backend.</p>
+
+                    <time datetime="2026-12-03">Ejemplo</time>
+
+                </div>
+
+            </li>
+
+            <li class="notification-item notification-item--unread">
+
+                <span class="notification-item__indicator" aria-hidden="true"></span>
+
+                <div class="notification-item__content">
+
+                    <strong>Notificación de prueba</strong>
+
+                    <p>Este es un ejemplo de notificación sin conectar al backend.</p>
+
+                    <time datetime="2026-12-03">Ejemplo</time>
+
+                </div>
+
+            </li>
+
+            <li class="notification-item">
+
+                <span class="notification-item__indicator" aria-hidden="true"></span>
+
+                <div class="notification-item__content">
+
+                    <strong>Notificación de prueba</strong>
+
+                    <p>Este es un ejemplo de notificación sin conectar al backend.</p>
+
+                    <time datetime="2026-12-03">Ejemplo</time>
+
+                </div>
+
+            </li>
+
+        </ul>
+
+    </section>
+
+</div>
+<!--
+                     notificaciones --
+                    <button
+                        type="button"
+                        class="icon-btn bell"
+                        id="notificationBtn"
+                        aria-label="Notificaciones"
+                    >
+                        <img
+                            src="../../assets/img/icons/campana.svg"
+                            alt=""
+                        >
+                    </button>
+                -->
+                    <span class="topbar__sep" aria-hidden="true"></span>
+                
+                    <!-- perfil -->
+                    <div class="profile">
+
+                        <span class="avatar avatar--gray">
+                            <img
+                                src="../../assets/img/icons/usuario-gris.svg"
+                                alt=""
+                            >
+                        </span>
+
+                        <div class="profile__text">
+                            <strong id="headerUserName">Usuario</strong>
+                            <span>Propietario</span>
+                        </div>
+
+                        <img
+                            class="profile__arrow"
+                            src="../../assets/img/icons/chevron-abajo.svg"
+                            alt=""
+                        >
+
+                    </div>
+
+                </div>
+
+            </header>
+
+
+            <!-- contenido del dashboard -->
+            <main class="content">
+
+                <!-- bienvenida -->
+                <section class="hero">
+
+                    <div class="hero__welcome">
+
+                        <img
+                            src="../../assets/img/icons/corona.svg"
+                            alt=""
+                        >
+
+                        <h1 id="welcomeTitle">Bienvenido</h1>
+
+                        <p>Panel de control del Propietario</p>
+
+                    </div>
+
+                    <div class="hero__claim">
+
+                        <p>TU DISCOTECA,<br>BAJO CONTROL</p>
+
+                        <p class="hero__brand">VERTIGO</p>
+
+                    </div>
+
+                </section>
+
+
+                <!-- indicadores generales -->
+                <section class="kpis" aria-label="Indicadores generales">
+
+                    <!-- ventas -->
+                    <article class="card kpi">
+
+                        <header>
+                            <span class="ico-box">
+                                <img
+                                    src="../../assets/img/icons/carrito-naranja.svg"
+                                    alt=""
+                                >
+                            </span>
+
+                            <h2>Ventas del día</h2>
+                        </header>
+
+                        <p class="kpi__value" id="dailySales">—</p>
+
+                        <p class="kpi__meta" id="dailySalesComparison">
+                            Información pendiente
+                        </p>
+
+                    </article>
+
+
+                    <!-- inventario -->
+                    <article class="card kpi">
+
+                        <header>
+                            <span class="ico-box">
+                                <img
+                                    src="../../assets/img/icons/caja-naranja.svg"
+                                    alt=""
+                                >
+                            </span>
+
+                            <h2>Productos en stock</h2>
+                        </header>
+
+                        <p class="kpi__value" id="stockTotal">—</p>
+
+                        <p class="kpi__meta">
+                            Información pendiente
+                        </p>
+
+                    </article>
+
+
+                    <!-- usuarios -->
+                    <article class="card kpi">
+
+                        <header>
+                            <span class="ico-box">
+                                <img
+                                    src="../../assets/img/icons/usuarios-naranja.svg"
+                                    alt=""
+                                >
+                            </span>
+
+                            <h2>Total de usuarios</h2>
+                        </header>
+
+                        <p class="kpi__value" id="usersTotal">—</p>
+
+                        <p class="kpi__meta" id="usersStatus">
+                            Información pendiente
+                        </p>
+
+                    </article>
+
+
+                    <!-- compras -->
+                    <article class="card kpi">
+
+                        <header>
+                            <span class="ico-box">
+                                <img
+                                    src="../../assets/img/icons/bolsa-naranja.svg"
+                                    alt=""
+                                >
+                            </span>
+
+                            <h2>Compras del mes</h2>
+                        </header>
+
+                        <p class="kpi__value" id="monthlyPurchases">—</p>
+
+                        <p class="kpi__meta">
+                            Información pendiente
+                        </p>
+
+                    </article>
+
+                </section>
+
+
+                <!-- gráficas y accesos rápidos -->
+                <section class="row row--charts">
+
+                    <!-- gráfica de ventas -->
+                    <article class="card">
+
+                        <header class="card__head">
+
+                            <img
+                                src="../../assets/img/icons/grafico-barras-naranja.svg"
+                                alt=""
+                            >
+
+                            <h2>Ventas por periodo</h2>
+
+                            <select
+                                class="select"
+                                id="salesPeriod"
+                                aria-label="Seleccionar periodo de ventas"
+                            >
+                                <option value="" selected>
+                                    Seleccionar periodo
+                                </option>
+                            </select>
+
+                        </header>
+
+                        <div
+                            class="chart"
+                            id="salesChart"
+                            aria-live="polite"
+                        >
+                            <p class="empty-state">
+                                Información de ventas pendiente.
+                            </p>
+                        </div>
+
+                    </article>
+
+
+                    <!-- estado del inventario -->
+                    <article class="card">
+
+                        <header class="card__head">
+
+                            <img
+                                src="../../assets/img/icons/maletin-naranja.svg"
+                                alt=""
+                            >
+
+                            <h2>Estado del inventario</h2>
+
+                        </header>
+
+                        <div
+                            class="stock"
+                            id="inventoryStatus"
+                            aria-live="polite"
+                        >
+                            <p class="empty-state">
+                                Información del inventario pendiente.
+                            </p>
+                        </div>
+
+                    </article>
+
+
+                    <!-- accesos rápidos -->
+                    <article class="card">
+
+                        <header class="card__head">
+
+                            <img
+                                src="../../assets/img/icons/rayo-naranja.svg"
+                                alt=""
+                            >
+
+                            <h2>Accesos rápidos</h2>
+
+                        </header>
+
+                        <div class="quick">
+
+                            <a aria-disabled="true">
+                                <span class="quick__ico">
+                                    <img
+                                        src="../../assets/img/icons/carrito-naranja.svg"
+                                        alt=""
+                                    >
+                                </span>
+
+                                <span>
+                                    <strong>Nueva venta</strong>
+                                    <small>Registrar venta rápida</small>
+                                </span>
+                            </a>
+
+
+                            <a aria-disabled="true">
+                                <span class="quick__ico">
+                                    <img
+                                        src="../../assets/img/icons/caja-naranja.svg"
+                                        alt=""
+                                    >
+                                </span>
+
+                                <span>
+                                    <strong>Registrar compra</strong>
+                                    <small>Ingresar nueva compra</small>
+                                </span>
+                            </a>
+
+
+                            <a aria-disabled="true">
+                                <span class="quick__ico">
+                                    <img
+                                        src="../../assets/img/icons/mas-circulo-naranja.svg"
+                                        alt=""
+                                    >
+                                </span>
+
+                                <span>
+                                    <strong>Añadir producto</strong>
+                                    <small>Crear nuevo producto</small>
+                                </span>
+                            </a>
+
+
+                            <a aria-disabled="true">
+                                <span class="quick__ico">
+                                    <img
+                                        src="../../assets/img/icons/grafico-linea-naranja.svg"
+                                        alt=""
+                                    >
+                                </span>
+
+                                <span>
+                                    <strong>Ver reportes</strong>
+                                    <small>Consultar estadísticas</small>
+                                </span>
+                            </a>
+
+                        </div>
+
+                    </article>
+
+                </section>
+
+
+                <!-- tablas y actividad reciente -->
+                <section class="row row--tables">
+
+                    <!-- productos con stock bajo -->
+                    <article class="card">
+
+                        <header class="card__head">
+
+                            <img
+                                src="../../assets/img/icons/alerta-naranja.svg"
+                                alt=""
+                            >
+
+                            <h2>Productos con stock bajo</h2>
+
+                            <a class="more" aria-disabled="true">
+                                Ver todos
+
+                                <img
+                                    src="../../assets/img/icons/flecha-naranja.svg"
+                                    alt=""
+                                >
+                            </a>
+
+                        </header>
+
+                        <table class="table">
+
+                            <caption>Productos que requieren revisión de inventario</caption>
+
+                            <thead>
+                                <tr>
+                                    <th scope="col">Producto</th>
+                                    <th scope="col">Categoría</th>
+                                    <th scope="col">Stock</th>
+                                    <th scope="col">Estado</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="lowStockTable">
+
+                                <tr>
+                                    <td colspan="4" class="empty-state">
+                                        Información de inventario pendiente.
+                                    </td>
+                                </tr>
+
+                            </tbody>
+
+                        </table>
+
+                    </article>
+
+
+                    <!-- últimas ventas -->
+                    <article class="card">
+
+                        <header class="card__head">
+
+                            <img
+                                src="../../assets/img/icons/carrito-naranja.svg"
+                                alt=""
+                            >
+
+                            <h2>Últimas ventas</h2>
+
+                            <a class="more" aria-disabled="true">
+                                Ver todas
+
+                                <img
+                                    src="../../assets/img/icons/flecha-naranja.svg"
+                                    alt=""
+                                >
+                            </a>
+
+                        </header>
+
+                        <table class="table table--sales">
+
+                            <caption>Registro de las ventas recientes</caption>
+
+                            <thead>
+                                <tr>
+                                    <th scope="col">Producto</th>
+                                    <th scope="col">Cant.</th>
+                                    <th scope="col">Total</th>
+                                    <th scope="col">Fecha</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="recentSalesTable">
+
+                                <tr>
+                                    <td colspan="4" class="empty-state">
+                                        Información de ventas pendiente.
+                                    </td>
+                                </tr>
+
+                            </tbody>
+
+                        </table>
+
+                    </article>
+
+
+                    <!-- actividad reciente -->
+                    <article class="card">
+
+                        <header class="card__head">
+
+                            <img
+                                src="../../assets/img/icons/escudo-naranja.svg"
+                                alt=""
+                            >
+
+                            <h2>Actividad reciente (Auditoría)</h2>
+
+                            <a class="more" aria-disabled="true">
+                                Ver auditoría
+
+                                <img
+                                    src="../../assets/img/icons/flecha-naranja.svg"
+                                    alt=""
+                                >
+                            </a>
+
+                        </header>
+
+                        <ul class="timeline" id="recentActivity">
+
+                            <li class="empty-state">
+                                Información de actividad pendiente.
+                            </li>
+
+                        </ul>
+
+                    </article>
+
+                </section>
+
+
+                <!-- estado del sistema -->
+                <section class="card status">
+
+                    <div class="status__title">
+
+                        <img
+                            src="../../assets/img/icons/capas-naranja.svg"
+                            alt=""
+                        >
+
+                        <h2>Estado del sistema</h2>
+
+                    </div>
+
+
+                    <div class="status__item">
+
+                        <i class="dot" aria-hidden="true"></i>
+
+                        <span>
+                            Base de datos
+                            <b id="databaseStatus">Sin consultar</b>
+                        </span>
+
+                    </div>
+
+
+                    <div class="status__item">
+
+                        <i class="dot" aria-hidden="true"></i>
+
+                        <span>
+                            Servidor
+                            <b id="serverStatus">Sin consultar</b>
+                        </span>
+
+                    </div>
+
+
+                    <div class="status__item">
+
+                        <img
+                            src="../../assets/img/icons/escudo-naranja.svg"
+                            alt=""
+                        >
+
+                        <span>
+                            Última copia de seguridad
+                            <b id="backupStatus">Sin consultar</b>
+                        </span>
+
+                        <img
+                            class="status__info"
+                            src="../../assets/img/icons/info.svg"
+                            alt=""
+                        >
+
+                    </div>
+
+
+                    <div class="status__demo">
+
+                        <span class="badge-demo">
+
+                            <img
+                                src="../../assets/img/icons/info.svg"
+                                alt=""
+                            >
+
+                            Información pendiente de conexión
+
+                        </span>
+
+                    </div>
+
+                </section>
+
+
+                <!-- pie de página -->
+                <footer class="footer">
+
+                    <p>
+                        <strong>VERTIGO</strong>
+                        <i class="vsep" aria-hidden="true"></i>
+                        Sistema de gestión para discotecas
+                    </p>
+
+                    <p>Versión 1.0.0</p>
+
+                </footer>
+
+            </main>
+
+        </div>
+
+    </div>
+
+    <script type="module" src="../../js/views/propietario.js"></script>
+
+</body>
+</html>

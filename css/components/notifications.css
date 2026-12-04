@@ -1,0 +1,135 @@
+
+/* notificaciones */
+
+/* contenedor del botón y el panel */
+.notification-menu {
+    position: relative;
+}
+
+/* panel de notificaciones */
+.notification-panel {
+    position: absolute;
+    top: calc(100% + 12px);
+    right: 0;
+    z-index: 30;
+    width: 360px;
+    max-width: calc(100vw - 24px);
+    overflow: hidden;
+    color: #F5F7FA;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.40);
+}
+
+/* ocultar el panel */
+.notification-panel[hidden] {
+    display: none;
+}
+
+/* encabezado del panel */
+.notification-panel__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 17px 18px;
+    border-bottom: 1px solid var(--border);
+}
+
+.notification-panel__header h2 {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 700;
+}
+
+/* contador de notificaciones */
+.notification-panel__count {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 23px;
+    height: 23px;
+    padding: 0 6px;
+    color: #FFFFFF;
+    background: var(--primary);
+    border-radius: 50px;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+/* listado de notificaciones */
+.notification-list {
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+/* elemento de notificación */
+.notification-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 11px;
+    padding: 15px 18px;
+    border-bottom: 1px solid var(--border);
+}
+
+.notification-item:last-child {
+    border-bottom: none;
+}
+
+/* indicador de lectura */
+.notification-item__indicator {
+    flex-shrink: 0;
+    width: 8px;
+    height: 8px;
+    margin-top: 5px;
+    background: transparent;
+    border-radius: 50%;
+}
+
+/* notificación no leída */
+.notification-item--unread {
+    background: rgba(255, 106, 0, 0.06);
+}
+
+.notification-item--unread .notification-item__indicator {
+    background: var(--primary);
+}
+
+/* contenido de la notificación */
+.notification-item__content {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 5px;
+    min-width: 0;
+}
+
+.notification-item__content strong {
+    color: #F5F7FA;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+.notification-item__content p {
+    margin: 0;
+    color: #A7B0BC;
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+.notification-item__content time {
+    color: #7F8996;
+    font-size: 10px;
+}
+
+/* adaptación a pantallas pequeñas */
+@media (max-width: 480px) {
+    .notification-panel {
+        right: -48px;
+        width: min(360px, calc(100vw - 24px));
+    }
+}

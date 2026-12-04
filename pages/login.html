@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Iniciar Sesión | VERTIGO</title>
+    <link rel="icon" type="image/svg+xml" href="../assets/img/branding/favicon.svg">
+
+    <link rel="stylesheet" href="../css/base/variables.css">
+    <link rel="stylesheet" href="../css/base/reset.css">
+    <link rel="stylesheet" href="../css/base/typography.css">
+
+    <link rel="stylesheet" href="../css/components/buttons.css">
+    <link rel="stylesheet" href="../css/components/forms.css">
+    <link rel="stylesheet" href="../css/components/alerts.css">
+
+    <link rel="stylesheet" href="../css/pages/login.css">
+</head>
+<body>
+
+    <main class="login">
+
+        <!--Panel de Identidad Visual-->
+        <section class="brand" aria-label="Identidad de VERTIGO">
+
+            <div class="brand_background" aria-hidden="true"></div>
+            <div class="brand_overlay" aria-hidden="true"></div>
+
+            <div class="brand_content">
+
+                <!-- Logotipo -->
+                <header class="brand_header">
+
+                    <div class="brand_logo">
+
+                        <img class="brand_symbol" src="../assets/img/branding/logo-v.svg" alt="">
+
+                        <div class="brand_identity">
+                            <h1>VERTIGO</h1>
+                            <p>SISTEMA DE GESTIÓN</p>
+                        </div>
+
+                    </div>
+
+                </header>
+
+                <!--Presentación-->
+                <div class="brand_pitch">
+
+                    <p class="brand_claim">
+                        TU DISCOTECA, <strong>BAJO CONTROL</strong>
+                    </p>
+
+                    <p class="brand_description">
+                        Gestiona tus ventas, inventario, usuarios y mucho más, de forma segura, rápida y desde cualquier dispositivo.
+                    </p>
+
+                </div>
+
+                <!--Características-->
+                <ul class="brand_features">
+
+                    <li class="feature">
+                        <img class="feature_icon" src="../assets/img/icons/ventas.svg" alt="">
+                        <strong>Ventas</strong>
+                        <span>Gestión de operaciones</span>
+                    </li>
+
+                    <li class="feature">
+                        <img class="feature_icon" src="../assets/img/icons/inventario.svg" alt="">
+                        <strong>Inventario</strong>
+                        <span>Control de existencias</span>
+                    </li>
+
+                    <li class="feature">
+                        <img class="feature_icon" src="../assets/img/icons/usuarios.svg" alt="">
+                        <strong>Usuarios</strong>
+                        <span>Acceso por rol</span>
+                    </li>
+
+                    <li class="feature">
+                        <img class="feature_icon" src="../assets/img/icons/escudo-naranja.svg" alt="">
+                        <strong>Seguridad</strong>
+                        <span>Control y auditoría</span>
+                    </li>
+
+                </ul>
+
+                <footer class="brand_footer">
+                    <strong>VERTIGO</strong>
+                    <span>·</span>
+                    <span>SISTEMA DE GESTIÓN PARA DISCOTECAS</span>
+                </footer>
+
+            </div>
+
+        </section>
+
+        <!--Panel del login-->
+        <section class="access" aria-label="Inicio de sesión">
+
+            <div class="access_container">
+
+                <div class="login-card">
+
+                    <!--Cambio de tema-->
+                    <button type="button" class="theme_btn" id="themeBtn" aria-label="Cambiar tema">
+                        <img src="../assets/img/icons/luna.svg" alt="" id="themeIcon">
+                    </button>
+
+                    <header class="login-card_header">
+
+                        <h2>Bienvenido</h2>
+
+                        <p>Inicia sesión para acceder al sistema</p>
+
+                    </header>
+
+                    <!--formulario-->
+                    <form id="loginForm" novalidate>
+
+                        <div class="field" id="fUser">
+
+                            <img class="field_icon" src="../assets/img/icons/usuario.svg" alt="">
+
+                            <div class="field_body">
+                                <label for="usuario">Usuario</label>
+                                <input type="text" name="usuario" id="usuario" placeholder="Ingresa tu usuario" autocomplete="username" required>
+                            </div>
+
+                            <p class="field_error" id="eUser" role="alert"></p>
+
+                        </div>
+
+                        <div class="field" id="fPass">
+
+                            <img class="field_icon" src="../assets/img/icons/candado.svg" alt="">
+
+                            <div class="field_body">
+                                <label for="password">Contraseña</label>
+                                <input type="password" name="password" id="password" placeholder="Ingresa tu contraseña" autocomplete="current-password" required>
+                            </div>
+
+                            <button type="button" class="field_toggle" id="eyeBtn" aria-label="Mostrar contraseña" aria-pressed="false">
+                                <img src="../assets/img/icons/ojo-cerrado.svg" alt="" id="eyeIcon">
+                            </button>
+
+                            <p class="field_error" id="ePass" role="alert"></p>
+
+                        </div>
+
+                        <!--mensajes generales-->
+                        <div class="login_message" id="loginMessage" role="alert" aria-live="polite"></div>
+
+                        <!--boton login-->
+                        <button type="submit" class="btn-primary" id="submitBtn">
+                            <img src="../assets/img/icons/iniciar-sesion.svg" alt="">
+                            <span>Iniciar sesión</span>
+                        </button>
+
+                    </form>
+
+                    <!--separador-->
+                    <div class="login-card_separator"></div>
+
+                    <!--ayuda-->
+                    <section class="login_help">
+
+                        <p class="help_title">
+                            <img src="../assets/img/icons/info.svg" alt="">
+                            ¿Problemas con el acceso?
+                        </p>
+
+                        <p class="help_text">
+                            Solo el Propietario puede gestionar la recuperación de contraseñas desde el sistema.
+                        </p>
+
+                    </section>
+
+                    <!--seguridad-->
+                    <aside class="login-security">
+
+                        <img src="../assets/img/icons/escudo.svg" alt="">
+
+                        <div class="login-security_contend">
+                            <strong>Acceso seguro</strong>
+                            <p>Tu información está protegida y solo puede ser accedida por usuarios autorizados.</p>
+                        </div>
+
+                    </aside>
+
+                </div>
+
+                <footer class="access_footer">
+                    Versión 1.0.0
+                </footer>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <script type="module" src="../js/views/login.js"></script>
+
+</body>
+</html>

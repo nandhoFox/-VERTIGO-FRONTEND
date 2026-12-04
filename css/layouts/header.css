@@ -1,0 +1,181 @@
+
+/* cabecera superior */
+
+.topbar {
+    position: sticky;
+    top: 0;
+    z-index: 5;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    height: 64px;
+    min-height: 64px;
+    padding: 0 28px;
+
+    background: var(--bg);
+    border-bottom: 1px solid var(--border);
+}
+
+
+/* botón de menú */
+
+.menu-btn {
+    position: relative;
+
+    display: grid;
+    place-items: center;
+
+    width: 40px;
+    height: 40px;
+
+    border-radius: 8px;
+    cursor: pointer;
+
+    transition: background 0.2s ease;
+}
+
+.menu-btn:hover {
+    background: rgba(255, 255, 255, 0.06);
+}
+
+.menu-btn img {
+    width: 26px;
+    height: 26px;
+}
+
+
+/* elementos de la cabecera */
+
+.topbar__right {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.topbar__sep {
+    width: 1px;
+    height: 30px;
+
+    background: var(--border);
+}
+
+
+/* estado de conexión */
+
+.online {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+
+    color: var(--text);
+    font-size: 14px;
+}
+
+.online .dot {
+    display: inline-block;
+
+    width: 11px;
+    height: 11px;
+    flex: none;
+
+    border-radius: 50%;
+    background: var(--text-2);
+}
+
+
+/* botón de notificaciones */
+
+.icon-btn {
+    position: relative;
+
+    display: grid;
+    place-items: center;
+
+    width: 40px;
+    height: 40px;
+
+    border-radius: 8px;
+    cursor: pointer;
+
+    transition: background 0.2s ease;
+}
+
+.icon-btn:hover {
+    background: rgba(255, 255, 255, 0.06);
+}
+
+.icon-btn img {
+    width: 26px;
+    height: 26px;
+}
+
+
+/* perfil del propietario */
+
+.profile {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.profile__text strong {
+    display: block;
+
+    color: var(--text);
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.profile__text span {
+    display: block;
+
+    color: var(--text-2);
+    font-size: 12.5px;
+}
+
+.profile__arrow {
+    width: 18px;
+    height: 18px;
+}
+
+
+/* adaptación a pantallas */
+
+/* tablet */
+
+@media (max-width: 960px) {
+
+    .topbar {
+        padding: 0 16px;
+    }
+
+    .profile__text,
+    .online {
+        display: none;
+    }
+
+}
+
+/* móvil */
+
+@media (max-width: 600px) {
+
+    .topbar {
+        padding: 0 12px;
+    }
+
+    .topbar__right {
+        gap: 8px;
+    }
+
+    .topbar__sep {
+        display: none;
+    }
+
+    .profile {
+        gap: 8px;
+    }
+
+}
