@@ -32,6 +32,34 @@ test("all configured page destinations exist and ignore URL role parameters", as
     assert.equal(pageIdForUrl("https://other.invalid/pages/sales/index-ventas.html"), null);
 });
 
+test("pageIdForUrl resolves the Owner dashboard", () => {
+    assert.equal(pageIdForUrl(pageUrl("propietario")), "propietario");
+});
+
+test("pageIdForUrl resolves the Administrator dashboard", () => {
+    assert.equal(pageIdForUrl(pageUrl("administrador")), "administrador");
+});
+
+test("pageIdForUrl resolves the Seller dashboard", () => {
+    assert.equal(pageIdForUrl(pageUrl("vendedor")), "vendedor");
+});
+
+test("pageIdForUrl resolves an existing module", () => {
+    assert.equal(pageIdForUrl(pageUrl("ventas")), "ventas");
+});
+
+test("pageIdForUrl returns null for an unknown module", () => {
+    assert.equal(pageIdForUrl("/pages/nonexistent/index.html"), null);
+});
+
+test("pageIdForUrl returns null for an external origin", () => {
+    assert.equal(pageIdForUrl("https://other.invalid/pages/dashboards/index-propietario.html"), null);
+});
+
+test("pageIdForUrl does not throw a ReferenceError for known routes", () => {
+    assert.doesNotThrow(() => pageIdForUrl(pageUrl("propietario")));
+});
+
 test("unapproved mappings deny dashboards and modules despite supplied permissions", () => {
     assert.equal(roleForSession(user), null);
     assert.equal(dashboardForSession(user, permissions), null);

@@ -35,8 +35,7 @@ export function pageUrl(pageId) {
 export function pageIdForUrl(url) {
     const target = new URL(url, frontendRoot);
     if (target.origin !== frontendRoot.origin) return null;
-    const pathname = target.pathname;
-    return Object.keys(pages).find(id => new URL(pages[id].path, frontendRoot).pathname === pathname) || null;
+    return Object.keys(pages).find(id => new URL(pages[id].path, frontendRoot).pathname === target.pathname) || null;
 }
 
 export function roleForSession(user, accessPolicy = policy) {
