@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Consulta del catálogo de productos de VERTIGO">
+    <title>Productos | VERTIGO</title>
+
+    <link rel="icon" type="image/svg+xml" href="../../assets/img/branding/favicon.svg">
+    <link rel="stylesheet" href="../../css/base/variables.css">
+    <link rel="stylesheet" href="../../css/base/reset.css">
+    <link rel="stylesheet" href="../../css/base/typography.css">
+    <link rel="stylesheet" href="../../css/components/cards.css">
+    <link rel="stylesheet" href="../../css/components/notifications.css">
+    <link rel="stylesheet" href="../../css/layouts/sidebar.css">
+    <link rel="stylesheet" href="../../css/layouts/header.css">
+    <link rel="stylesheet" href="../../css/layouts/dashboard.css">
+    <link rel="stylesheet" href="../../css/pages/dashboard.css">
+    <link rel="stylesheet" href="../../css/pages/productos.css">
+    <script type="module" src="../../js/components/sessionGuard.js"></script>
+    <script type="module" src="../../js/views/productos.js"></script>
+</head>
+<body class="products-page" hidden>
+    <div class="app">
+        <aside class="sidebar" id="sidebar">
+            <a class="brand" id="dashboardBrand" href="./index-productos.html" aria-label="VERTIGO">
+                <img src="../../assets/img/branding/logo-v.svg" alt="Logotipo VERTIGO">
+                <span class="brand__text">
+                    <strong>VERTIGO</strong>
+                    <small>SISTEMA DE GESTIÓN</small>
+                </span>
+            </a>
+            <nav class="nav" id="productNav" aria-label="Navegación principal">
+                <a href="./index-productos.html" class="active" aria-current="page">
+                    <img src="../../assets/img/icons/productos.svg" alt="">
+                    <span>Productos</span>
+                </a>
+            </nav>
+            <div class="sidebar__banner" role="img" aria-label="Ambientación de VERTIGO"></div>
+            <div class="clock">
+                <img src="../../assets/img/icons/reloj.svg" alt="">
+                <div>
+                    <strong>--:--</strong>
+                    <span>Fecha no disponible</span>
+                </div>
+            </div>
+            <div class="account">
+                <span class="avatar avatar--orange">
+                    <img src="../../assets/img/icons/usuario-blanco.svg" alt="">
+                </span>
+                <div class="account__text">
+                    <strong id="sidebarRole">Rol no disponible</strong>
+                    <span>Contexto de sesión pendiente</span>
+                </div>
+                <img class="account__arrow" src="../../assets/img/icons/chevron-abajo.svg" alt="">
+            </div>
+        </aside>
+
+        <div class="main">
+            <header class="topbar">
+                <button
+                    type="button"
+                    class="icon-btn menu-btn"
+                    id="menuBtn"
+                    aria-label="Abrir menú"
+                    aria-expanded="false"
+                    aria-controls="sidebar"
+                >
+                    <img src="../../assets/img/icons/menu.svg" alt="">
+                </button>
+                <div class="topbar__right">
+                    <span class="online">
+                        <i class="dot" aria-hidden="true"></i>
+                        Catálogo pendiente de integración
+                    </span>
+                    <span class="topbar__sep" aria-hidden="true"></span>
+                    <div class="notification-menu">
+                        <button
+                            type="button"
+                            class="icon-btn bell"
+                            id="notificationBtn"
+                            aria-label="Notificaciones"
+                            aria-expanded="false"
+                            aria-controls="notificationPanel"
+                        >
+                            <img src="../../assets/img/icons/campana.svg" alt="">
+                        </button>
+                        <section
+                            class="notification-panel"
+                            id="notificationPanel"
+                            aria-labelledby="notificationTitle"
+                            hidden
+                        >
+                            <div class="notification-panel__header">
+                                <h2 id="notificationTitle">Notificaciones</h2>
+                            </div>
+                            <ul class="notification-list" aria-live="polite">
+                                <li class="notification-item">
+                                    <div class="notification-item__content">
+                                        <p>Las notificaciones estarán disponibles cuando exista una integración aprobada.</p>
+                                    </div>
+                                </li>
+                            </ul>
+                        </section>
+                    </div>
+                    <span class="topbar__sep" aria-hidden="true"></span>
+                    <div class="profile">
+                        <span class="avatar avatar--gray">
+                            <img src="../../assets/img/icons/usuario-gris.svg" alt="">
+                        </span>
+                        <div class="profile__text">
+                            <strong>Usuario</strong>
+                            <span id="profileRole">Rol no disponible</span>
+                        </div>
+                        <img class="profile__arrow" src="../../assets/img/icons/chevron-abajo.svg" alt="">
+                    </div>
+                </div>
+            </header>
+
+            <main class="content products-content">
+                <section class="hero products-hero" aria-labelledby="productsTitle">
+                    <div class="hero__welcome">
+                        <img src="../../assets/img/icons/productos.svg" alt="">
+                        <h1 id="productsTitle">Productos</h1>
+                        <p>Gestión del catálogo de productos</p>
+                    </div>
+                    <div class="hero__claim">
+                        <p id="productsRoleHeading">Contexto de rol pendiente</p>
+                        <p class="hero__brand">VÉRTIGO</p>
+                    </div>
+                </section>
+
+                <p class="products-role-note" id="roleContextNote" aria-live="polite">
+                    El contexto de rol no está disponible. Las operaciones requieren autorización del Backend.
+                </p>
+
+                <section class="products-kpis" aria-label="Indicadores del catálogo">
+                    <article class="card kpi product-kpi">
+                        <header>
+                            <span class="ico-box">
+                                <img src="../../assets/img/icons/productos.svg" alt="">
+                            </span>
+                            <h2>Total de productos</h2>
+                        </header>
+                        <p class="kpi__value">—</p>
+                        <p class="kpi__meta">Pendiente de integración</p>
+                    </article>
+                    <article class="card kpi product-kpi">
+                        <header>
+                            <span class="ico-box">
+                                <img src="../../assets/img/icons/escudo-naranja.svg" alt="">
+                            </span>
+                            <h2>Activos</h2>
+                        </header>
+                        <p class="kpi__value">—</p>
+                        <p class="kpi__meta">Pendiente de integración</p>
+                    </article>
+                    <article class="card kpi product-kpi">
+                        <header>
+                            <span class="ico-box">
+                                <img src="../../assets/img/icons/alerta-naranja.svg" alt="">
+                            </span>
+                            <h2>Inactivos</h2>
+                        </header>
+                        <p class="kpi__value">—</p>
+                        <p class="kpi__meta">Pendiente de integración</p>
+                    </article>
+                </section>
+
+                <section class="card product-action-bar" id="productManagementActions" aria-label="Acciones de administración" hidden>
+                    <button type="button" class="product-action product-action--create" disabled aria-describedby="productActionNote" title="Pendiente de permisos y contrato aprobados">
+                        <img src="../../assets/img/icons/mas-circulo-naranja.svg" alt="">
+                        Nuevo producto
+                    </button>
+                    <button type="button" class="product-action product-action--edit" disabled aria-describedby="productActionNote" title="Pendiente de permisos y contrato aprobados">
+                        <img src="../../assets/img/icons/rayo-naranja.svg" alt="">
+                        Editar producto
+                    </button>
+                    <button type="button" class="product-action product-action--status" disabled aria-describedby="productActionNote" title="Pendiente de permisos y contrato aprobados">
+                        <img src="../../assets/img/icons/alerta-naranja.svg" alt="">
+                        Desactivar / Activar
+                    </button>
+                    <button type="button" class="product-action product-action--io" disabled aria-describedby="productActionNote" title="Formato CSV pendiente de aprobación">
+                        Importar (CSV)
+                    </button>
+                    <button type="button" class="product-action product-action--io" disabled aria-describedby="productActionNote" title="Columnas exportables pendientes de aprobación">
+                        Exportar (CSV)
+                    </button>
+                    <p class="products-action-note" id="productActionNote">
+                        Acciones deshabilitadas hasta que se aprueben permisos, campos y contratos de integración.
+                    </p>
+                </section>
+
+                <form class="card product-filters" id="productFilters">
+                    <label class="products-sr-only" for="productSearch">Buscar por nombre, código SKU o proveedor</label>
+                    <input
+                        type="search"
+                        id="productSearch"
+                        name="search"
+                        placeholder="Buscar por nombre, código (SKU) o proveedor..."
+                        autocomplete="off"
+                    >
+                    <label class="products-sr-only" for="categoryFilter">Filtrar por categoría</label>
+                    <select id="categoryFilter" name="category" disabled aria-describedby="catalogFilterNote">
+                        <option value="">Categorías pendientes de catálogo aprobado</option>
+                    </select>
+                    <label class="products-sr-only" for="supplierFilter">Filtrar por proveedor</label>
+                    <select id="supplierFilter" name="supplier" disabled aria-describedby="catalogFilterNote">
+                        <option value="">Proveedores pendientes de catálogo aprobado</option>
+                    </select>
+                    <label class="products-sr-only" for="statusFilter">Filtrar por estado del producto</label>
+                    <select id="statusFilter" name="status">
+                        <option value="">Todos los estados</option>
+                        <option value="active">Activos</option>
+                        <option value="inactive">Inactivos</option>
+                    </select>
+                    <button type="submit" class="product-filter-button">
+                        <img src="../../assets/img/icons/alerta-naranja.svg" alt="">
+                        Filtrar
+                    </button>
+                    <p class="products-filter-note" id="catalogFilterNote">
+                        Categorías y proveedores no se inventan; sus filtros esperan catálogos aprobados.
+                    </p>
+                    <p class="products-feedback" id="productFeedback" role="status" aria-live="polite" aria-atomic="true"></p>
+                </form>
+
+                <div class="products-main-grid">
+                    <section class="card product-list-card" aria-labelledby="productListTitle">
+                        <header class="card__head product-panel-heading">
+                            <img src="../../assets/img/icons/productos.svg" alt="">
+                            <h2 id="productListTitle">Listado de productos</h2>
+                        </header>
+                        <p class="products-list-note" id="productListNote" aria-live="polite">
+                            El catálogo se mostrará cuando exista una fuente de productos aprobada.
+                        </p>
+                        <p class="products-list-note">
+                            El precio de compra se mantiene oculto hasta aprobar las reglas de acceso por rol.
+                        </p>
+                        <div
+                            class="product-table-scroll"
+                            role="region"
+                            aria-label="Listado de productos; desplazable horizontalmente"
+                            tabindex="0"
+                        >
+                            <table class="table product-table" id="productTable">
+                                <caption class="products-sr-only">Catálogo de productos</caption>
+                                <thead>
+                                    <tr>
+                                        <th scope="col">#</th>
+                                        <th scope="col">Código (SKU)</th>
+                                        <th scope="col">Producto</th>
+                                        <th scope="col">Categoría</th>
+                                        <th scope="col">Proveedor</th>
+                                        <th scope="col" data-sensitive="purchase-price" hidden>Precio de compra</th>
+                                        <th scope="col">Precio de venta</th>
+                                        <th scope="col">Estado</th>
+                                        <th scope="col" data-manager-only hidden>Acciones</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="productTableBody">
+                                    <tr>
+                                        <td colspan="7" class="product-empty-cell">
+                                            No hay productos cargados; no se muestran registros de ejemplo.
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <footer class="product-list-footer">
+                            <span id="productCount">— productos</span>
+                            <div class="product-pagination" aria-label="Paginación del catálogo">
+                                <button type="button" id="previousPage" disabled>Anterior</button>
+                                <span id="pageIndicator" aria-live="polite">—</span>
+                                <button type="button" id="nextPage" disabled>Siguiente</button>
+                            </div>
+                        </footer>
+                    </section>
+
+                    <section class="card product-detail-card" aria-labelledby="productDetailTitle">
+                        <header class="card__head product-panel-heading">
+                            <img src="../../assets/img/icons/info.svg" alt="">
+                            <h2 id="productDetailTitle">Detalle del producto</h2>
+                        </header>
+                        <div class="product-detail-empty" id="productDetailEmpty">
+                            <img src="../../assets/img/icons/productos.svg" alt="">
+                            <p>Selecciona un producto cuando el catálogo esté disponible.</p>
+                        </div>
+                        <div class="product-detail" id="productDetail" hidden>
+                            <div class="product-image-placeholder" id="productImagePlaceholder">
+                                <img src="../../assets/img/icons/productos.svg" alt="">
+                            </div>
+                            <dl class="product-detail-fields">
+                                <div><dt>Nombre</dt><dd data-product-field="name">—</dd></div>
+                                <div><dt>Código (SKU)</dt><dd data-product-field="sku">—</dd></div>
+                                <div><dt>Categoría</dt><dd data-product-field="category">—</dd></div>
+                                <div><dt>Proveedor</dt><dd data-product-field="supplier">—</dd></div>
+                                <div data-sensitive="purchase-price" hidden><dt>Precio de compra</dt><dd data-product-field="purchasePrice">—</dd></div>
+                                <div><dt>Precio de venta</dt><dd data-product-field="salePrice">—</dd></div>
+                                <div><dt>Estado</dt><dd data-product-field="status">—</dd></div>
+                                <div class="product-description"><dt>Descripción</dt><dd data-product-field="description">—</dd></div>
+                            </dl>
+                        </div>
+                    </section>
+                </div>
+
+                <aside class="card products-scope-note" aria-label="Alcance del módulo">
+                    <span class="products-info-icon" aria-hidden="true">i</span>
+                    <p>
+                        Este módulo gestiona la información comercial y administrativa del producto.
+                        El control de existencias, entradas, salidas y movimientos corresponde al módulo Inventario.
+                    </p>
+                </aside>
+
+                <footer class="products-footer">
+                    <span>VÉRTIGO</span>
+                    <span>Catálogo pendiente de integración</span>
+                </footer>
+            </main>
+        </div>
+    </div>
+</body>
+</html>

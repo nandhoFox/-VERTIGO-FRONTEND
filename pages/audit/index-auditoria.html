@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Consulta de auditoría de VÉRTIGO para el Propietario">
+    <title>Auditoría | VÉRTIGO</title>
+
+    <link rel="icon" type="image/svg+xml" href="../../assets/img/branding/favicon.svg">
+    <link rel="stylesheet" href="../../css/base/variables.css">
+    <link rel="stylesheet" href="../../css/base/reset.css">
+    <link rel="stylesheet" href="../../css/base/typography.css">
+    <link rel="stylesheet" href="../../css/components/cards.css">
+    <link rel="stylesheet" href="../../css/components/notifications.css">
+    <link rel="stylesheet" href="../../css/layouts/sidebar.css">
+    <link rel="stylesheet" href="../../css/layouts/header.css">
+    <link rel="stylesheet" href="../../css/layouts/dashboard.css">
+    <link rel="stylesheet" href="../../css/pages/dashboard.css">
+    <link rel="stylesheet" href="../../css/pages/auditoria.css">
+    <script type="module" src="../../js/components/sessionGuard.js"></script>
+    <script type="module" src="../../js/views/auditoria.js"></script>
+</head>
+<body class="audit-page" hidden>
+    <div class="app">
+        <aside class="sidebar" id="sidebar">
+            <a class="brand" href="../dashboards/index-propietario.html" aria-label="VÉRTIGO, Dashboard Propietario">
+                <img src="../../assets/img/branding/logo-v.svg" alt="Logotipo VÉRTIGO">
+                <span class="brand__text">
+                    <strong>VÉRTIGO</strong>
+                    <small>SISTEMA DE GESTIÓN</small>
+                </span>
+            </a>
+
+            <nav class="nav" aria-label="Navegación principal">
+                <a href="../dashboards/index-propietario.html">
+                    <img src="../../assets/img/icons/inicio.svg" alt="">
+                    <span>Dashboard</span>
+                </a>
+                <a href="../sales/index-ventas.html?role=propietario">
+                    <img src="../../assets/img/icons/carrito.svg" alt="">
+                    <span>Ventas</span>
+                </a>
+                <a href="../inventory/index-inventario.html?role=propietario">
+                    <img src="../../assets/img/icons/inventario-dashboard.svg" alt="">
+                    <span>Inventario</span>
+                </a>
+                <a href="../purchases/index-compras.html?role=propietario">
+                    <img src="../../assets/img/icons/compras.svg" alt="">
+                    <span>Compras</span>
+                </a>
+                <a href="../products/index-productos.html?role=propietario">
+                    <img src="../../assets/img/icons/productos.svg" alt="">
+                    <span>Productos</span>
+                </a>
+                <a href="../categories/index-categorias.html?role=propietario">
+                    <img src="../../assets/img/icons/categorias.svg" alt="">
+                    <span>Categorías</span>
+                </a>
+                <a href="../suppliers/index-proveedores.html?role=propietario">
+                    <img src="../../assets/img/icons/proveedores.svg" alt="">
+                    <span>Proveedores</span>
+                </a>
+                <a href="../users/index-usuarios.html">
+                    <img src="../../assets/img/icons/usuarios-blanco.svg" alt="">
+                    <span>Usuarios</span>
+                </a>
+                <a href="../reports/index-reportes.html?role=propietario">
+                    <img src="../../assets/img/icons/reportes.svg" alt="">
+                    <span>Reportes</span>
+                </a>
+                <a href="./index-auditoria.html" class="active" aria-current="page">
+                    <img src="../../assets/img/icons/auditoria.svg" alt="">
+                    <span>Auditoría</span>
+                </a>
+                <a aria-disabled="true">
+                    <img src="../../assets/img/icons/configuracion.svg" alt="">
+                    <span>Configuración</span>
+                </a>
+            </nav>
+
+            <div class="sidebar__banner" role="img" aria-label="Ambientación de VÉRTIGO"></div>
+            <div class="clock">
+                <img src="../../assets/img/icons/reloj.svg" alt="">
+                <div>
+                    <strong>--:--</strong>
+                    <span>Fecha no disponible</span>
+                </div>
+            </div>
+            <div class="account">
+                <span class="avatar avatar--orange">
+                    <img src="../../assets/img/icons/usuario-blanco.svg" alt="">
+                </span>
+                <div class="account__text">
+                    <strong>Propietario</strong>
+                    <span>Usuario sin conectar</span>
+                </div>
+                <img class="account__arrow" src="../../assets/img/icons/chevron-abajo.svg" alt="">
+            </div>
+        </aside>
+
+        <div class="main">
+            <header class="topbar">
+                <button
+                    type="button"
+                    class="icon-btn menu-btn"
+                    id="menuBtn"
+                    aria-label="Abrir menú"
+                    aria-expanded="false"
+                    aria-controls="sidebar"
+                >
+                    <img src="../../assets/img/icons/menu.svg" alt="">
+                </button>
+
+                <div class="topbar__right">
+                    <span class="online">
+                        <i class="dot" aria-hidden="true"></i>
+                        Auditoría pendiente de integración
+                    </span>
+                    <span class="topbar__sep" aria-hidden="true"></span>
+
+                    <div class="notification-menu">
+                        <button
+                            type="button"
+                            class="icon-btn bell"
+                            id="notificationBtn"
+                            aria-label="Notificaciones"
+                            aria-expanded="false"
+                            aria-controls="notificationPanel"
+                        >
+                            <img src="../../assets/img/icons/campana.svg" alt="">
+                        </button>
+                        <section
+                            class="notification-panel"
+                            id="notificationPanel"
+                            aria-labelledby="notificationTitle"
+                            hidden
+                        >
+                            <div class="notification-panel__header">
+                                <h2 id="notificationTitle">Notificaciones</h2>
+                            </div>
+                            <ul class="notification-list" aria-live="polite">
+                                <li class="notification-item">
+                                    <div class="notification-item__content">
+                                        <p>Las notificaciones estarán disponibles cuando exista una integración aprobada.</p>
+                                    </div>
+                                </li>
+                            </ul>
+                        </section>
+                    </div>
+
+                    <span class="topbar__sep" aria-hidden="true"></span>
+                    <div class="profile">
+                        <span class="avatar avatar--gray">
+                            <img src="../../assets/img/icons/usuario-gris.svg" alt="">
+                        </span>
+                        <div class="profile__text">
+                            <strong>Usuario</strong>
+                            <span>Propietario</span>
+                        </div>
+                        <img class="profile__arrow" src="../../assets/img/icons/chevron-abajo.svg" alt="">
+                    </div>
+                </div>
+            </header>
+
+            <main class="content audit-content">
+                <section class="hero audit-hero" aria-labelledby="auditTitle">
+                    <div class="hero__welcome">
+                        <img src="../../assets/img/icons/auditoria.svg" alt="">
+                        <h1 id="auditTitle">Auditoría</h1>
+                        <p>Registro y consulta de actividades del sistema</p>
+                    </div>
+                    <div class="hero__claim">
+                        <p>Solo consulta</p>
+                        <p class="hero__brand">VÉRTIGO</p>
+                    </div>
+                </section>
+
+                <section class="audit-kpis" aria-label="Indicadores de auditoría">
+                    <article class="card audit-kpi">
+                        <header>
+                            <span class="ico-box">
+                                <img src="../../assets/img/icons/auditoria.svg" alt="">
+                            </span>
+                            <h2>Total de registros</h2>
+                        </header>
+                        <p class="audit-kpi__value">—</p>
+                        <p class="audit-kpi__meta">Pendiente de integración</p>
+                    </article>
+                    <article class="card audit-kpi">
+                        <header>
+                            <span class="ico-box">
+                                <img src="../../assets/img/icons/usuarios-naranja.svg" alt="">
+                            </span>
+                            <h2>Usuarios activos</h2>
+                        </header>
+                        <p class="audit-kpi__value">—</p>
+                        <p class="audit-kpi__meta">Pendiente de fuente aprobada</p>
+                    </article>
+                    <article class="card audit-kpi">
+                        <header>
+                            <span class="ico-box">
+                                <img src="../../assets/img/icons/reloj.svg" alt="">
+                            </span>
+                            <h2>Último registro</h2>
+                        </header>
+                        <p class="audit-kpi__value">—</p>
+                        <p class="audit-kpi__meta">Fecha pendiente de integración</p>
+                    </article>
+                    <article class="card audit-kpi">
+                        <header>
+                            <span class="ico-box">
+                                <img src="../../assets/img/icons/escudo-naranja.svg" alt="">
+                            </span>
+                            <h2>Acciones del día</h2>
+                        </header>
+                        <p class="audit-kpi__value">—</p>
+                        <p class="audit-kpi__meta">Pendiente de consulta</p>
+                    </article>
+                </section>
+
+                <section class="card audit-filter-card" aria-labelledby="auditFiltersTitle">
+                    <header class="card__head">
+                        <img src="../../assets/img/icons/auditoria.svg" alt="">
+                        <h2 id="auditFiltersTitle">Consultar registros</h2>
+                    </header>
+
+                    <form id="auditFilters" class="audit-filters">
+                        <label class="audit-field" for="auditUser">
+                            Usuario
+                            <input
+                                type="search"
+                                id="auditUser"
+                                name="user"
+                                autocomplete="off"
+                                aria-describedby="auditFilterNote"
+                            >
+                        </label>
+
+                        <label class="audit-field" for="auditRole">
+                            Rol
+                            <select id="auditRole" name="role">
+                                <option value="">Todos los roles</option>
+                                <option value="propietario">Propietario</option>
+                                <option value="administrador">Administrador</option>
+                                <option value="vendedor">Vendedor</option>
+                            </select>
+                        </label>
+
+                        <label class="audit-field" for="auditModule">
+                            Módulo
+                            <select id="auditModule" name="module" disabled>
+                                <option value="">Opciones pendientes de catálogo aprobado</option>
+                            </select>
+                        </label>
+
+                        <label class="audit-field" for="auditAction">
+                            Acción
+                            <select id="auditAction" name="action" disabled>
+                                <option value="">Opciones pendientes de catálogo aprobado</option>
+                            </select>
+                        </label>
+
+                        <fieldset class="audit-date-range">
+                            <legend>Rango de fechas</legend>
+                            <label class="audit-field" for="auditStartDate">
+                                Fecha inicial
+                                <input type="date" id="auditStartDate" name="startDate">
+                            </label>
+                            <label class="audit-field" for="auditEndDate">
+                                Fecha final
+                                <input type="date" id="auditEndDate" name="endDate">
+                            </label>
+                        </fieldset>
+
+                        <div class="audit-filter-actions">
+                            <button type="submit" class="audit-button audit-button--primary">
+                                <img src="../../assets/img/icons/reportes.svg" alt="">
+                                Consultar
+                            </button>
+                            <button type="reset" class="audit-button audit-button--secondary">
+                                Limpiar filtros
+                            </button>
+                        </div>
+
+                        <p class="audit-filter-note" id="auditFilterNote">
+                            Los catálogos de módulos y acciones y la fuente de auditoría están pendientes de aprobación e integración.
+                        </p>
+                        <div class="audit-status" id="auditStatus" aria-live="polite">
+                            <p data-audit-state="pending" role="status">
+                                No se ha consultado una fuente de auditoría; no se envió ninguna solicitud ni se cargaron datos de ejemplo.
+                            </p>
+                            <p data-audit-state="loading" role="status" hidden>Consultando registros de auditoría…</p>
+                            <p data-audit-state="empty" role="status" hidden>No hay registros para los filtros seleccionados.</p>
+                            <p data-audit-state="error" role="alert" hidden>No se pudo consultar la fuente de auditoría.</p>
+                        </div>
+                    </form>
+                </section>
+
+                <section class="card audit-records" aria-labelledby="auditRecordsTitle">
+                    <header class="card__head">
+                        <img src="../../assets/img/icons/auditoria.svg" alt="">
+                        <h2 id="auditRecordsTitle">Registro de actividades</h2>
+                        <span class="audit-record-count">Conteo pendiente de integración</span>
+                    </header>
+
+                    <div
+                        class="audit-table-scroll"
+                        role="region"
+                        aria-label="Registro de actividades; desplazable horizontalmente"
+                        tabindex="0"
+                    >
+                        <table class="audit-table">
+                            <caption class="audit-sr-only">Registro histórico de actividades del sistema</caption>
+                            <thead>
+                                <tr>
+                                    <th scope="col">Número</th>
+                                    <th scope="col">Fecha y hora</th>
+                                    <th scope="col">Usuario</th>
+                                    <th scope="col">Rol</th>
+                                    <th scope="col">Módulo</th>
+                                    <th scope="col">Acción</th>
+                                    <th scope="col">Descripción</th>
+                                </tr>
+                            </thead>
+                            <tbody id="auditRecordsBody">
+                                <tr>
+                                    <td colspan="7" class="audit-empty-cell">
+                                        Los registros aparecerán cuando exista una fuente aprobada. No se muestran actividades de ejemplo.
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <section class="card audit-information" aria-labelledby="auditInfoTitle">
+                    <header class="card__head">
+                        <img src="../../assets/img/icons/info.svg" alt="">
+                        <h2 id="auditInfoTitle">Información del módulo</h2>
+                    </header>
+                    <div class="audit-info-grid">
+                        <article>
+                            <img src="../../assets/img/icons/auditoria.svg" alt="">
+                            <div>
+                                <h3>Trazabilidad</h3>
+                                <p>La auditoría conserva el historial de acciones relevantes del sistema.</p>
+                            </div>
+                        </article>
+                        <article>
+                            <img src="../../assets/img/icons/candado.svg" alt="">
+                            <div>
+                                <h3>Solo consulta</h3>
+                                <p>Los registros no pueden modificarse ni eliminarse desde este módulo.</p>
+                            </div>
+                        </article>
+                        <article>
+                            <img src="../../assets/img/icons/escudo-naranja.svg" alt="">
+                            <div>
+                                <h3>Acceso reservado</h3>
+                                <p>La consulta está disponible únicamente para el Propietario.</p>
+                            </div>
+                        </article>
+                    </div>
+                    <p class="audit-privacy-note">
+                        La interfaz no recopila ni muestra contraseñas, hashes, tokens o secretos. La autorización efectiva corresponde al Backend.
+                    </p>
+                </section>
+            </main>
+        </div>
+    </div>
+</body>
+</html>

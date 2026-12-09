@@ -66,7 +66,12 @@
     height: 15px;
 }
 
-.more:hover {
+.more:not([href]) {
+    color: var(--text-2);
+    cursor: default;
+}
+
+.more[href]:hover {
     color: var(--primary-hover);
 }
 
@@ -76,15 +81,4 @@
 .empty-state {
     color: var(--text-2);
     font-size: 13px;
-}
-
-
-/* adaptación a pantallas */
-
-@media (max-width: 960px) {
-
-    .card {
-        overflow-x: auto;
-    }
-
 }

@@ -105,7 +105,7 @@ export function initSidebar() {
 
     /* cerrar con Escape */
 
-    document.addEventListener("keydown", (event) => {
+    function handleEscape(event) {
 
         if (
             event.key === "Escape" &&
@@ -114,7 +114,9 @@ export function initSidebar() {
             closeSidebar(true);
         }
 
-    });
+    }
+
+    document.addEventListener("keydown", handleEscape);
 
 
     /* adaptación al cambiar de resolución */
@@ -140,6 +142,8 @@ export function initSidebar() {
     return function destroySidebar() {
 
         menuButton.removeEventListener("click", toggleSidebar);
+
+        document.removeEventListener("keydown", handleEscape);
 
         overlay.remove();
 

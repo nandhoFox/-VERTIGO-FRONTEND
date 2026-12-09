@@ -1,3 +1,13 @@
+import {
+    canPersistCsrf,
+    changePassword,
+    clearSessionCsrf,
+    getPermissions,
+    getSession,
+    login,
+    logout
+} from "../services/authService.js";
+import { dashboardForSession } from "../config/access.js";
 
 /* referencias del DOM */
 
@@ -20,6 +30,14 @@ const eyeIcon = document.getElementById("eyeIcon");
 
 const themeBtn = document.getElementById("themeBtn");
 const themeIcon = document.getElementById("themeIcon");
+const sessionPanel = document.getElementById("sessionPanel");
+const sessionStatus = document.getElementById("sessionStatus");
+const sessionMessage = document.getElementById("sessionMessage");
+const changePasswordForm = document.getElementById("changePasswordForm");
+const currentPassword = document.getElementById("currentPassword");
+const newPassword = document.getElementById("newPassword");
+const logoutBtn = document.getElementById("logoutBtn");
+const logoutAllBtn = document.getElementById("logoutAllBtn");
 
 
 /* estado del formulario */
@@ -79,8 +97,8 @@ function validateUser() {
         return false;
     }
 
-    if (!/^[a-zA-Z0-9]+$/.test(value)) {
-        eUser.textContent = "El usuario solo puede contener letras y números.";
+    if (value.length > 255) {
+        eUser.textContent = "El usuario no puede superar 255 caracteres.";
         fUser.classList.add("has-error");
         return false;
     }
@@ -132,7 +150,7 @@ function validateForm() {
 
 /* envio del formulario */
 
-function handleLogin(event) {
+async function handleLogin(event) {
 
     event.preventDefault();
 
@@ -153,18 +171,141 @@ function handleLogin(event) {
     submitBtn.disabled = true;
     submitBtn.textContent = "Validando...";
 
-    setTimeout(() => {
-
+    try {
+        await login(usuario.value.trim(), password.value);
+        password.value = "";
+        await showSession();
+    } catch (error) {
+        password.value = "";
+        if (!sessionPanel.hidden && error.status !== 401) {
+            sessionStatus.textContent = "No fue posible consultar los permisos.";
+            sessionMessage.textContent = error.message || "No fue posible validar la sesión.";
+        } else if (error.status === 401) {
+            sessionPanel.hidden = true;
+            loginForm.hidden = false;
+            loginMessage.textContent = "Usuario o contraseña incorrectos, o no se pudo mantener la sesión.";
+        } else if (error.status === 409 && error.code === "SESSION_LIMIT_REACHED") {
+            loginMessage.textContent = "Ya hay dos sesiones activas para esta cuenta.";
+        } else if (error.status === 429) {
+            loginMessage.textContent = "Demasiados intentos. Inténtalo más tarde.";
+        } else {
+            loginMessage.textContent = error.message || "No fue posible iniciar sesión.";
+        }
+    } finally {
         submitBtn.disabled = false;
         submitBtn.textContent = originalText;
-
-        loginMessage.textContent =
-            "La autenticación todavía no está conectada al Backend.";
-
-    }, 1000);
+    }
 
 }
 
+async function showSession() {
+    const user = await getSession();
+    loginForm.hidden = true;
+    sessionPanel.hidden = false;
+    logoutAllBtn.hidden = user.requiere_cambio_password;
+    sessionMessage.textContent = "";
+    if (!canPersistCsrf()) {
+        sessionMessage.textContent = "El token CSRF no se conservará al navegar porque el almacenamiento de esta pestaña está bloqueado.";
+    }
+
+    if (user.requiere_cambio_password) {
+        sessionStatus.textContent = "Debes cambiar tu contraseña antes de continuar.";
+        return;
+    }
+
+    sessionStatus.textContent = "Consultando permisos...";
+    const permissions = await getPermissions();
+    const dashboard = dashboardForSession(user, permissions);
+    if (dashboard) {
+        location.replace(new URL(dashboard, import.meta.url).href);
+        return;
+    }
+    sessionStatus.textContent =
+        "Sesión validada. El acceso a los módulos está pendiente de la asignación aprobada de roles y permisos.";
+}
+
+function showLogin(message) {
+    clearSessionCsrf();
+    sessionPanel.hidden = true;
+    loginForm.hidden = false;
+    loginMessage.textContent = message;
+}
+
+async function initializeSession() {
+    submitBtn.disabled = true;
+    try {
+        await showSession();
+    } catch (error) {
+        if (error.status === 401) {
+            showLogin("Inicia sesión para continuar.");
+        } else if (!sessionPanel.hidden) {
+            sessionStatus.textContent = "No fue posible consultar los permisos.";
+            sessionMessage.textContent = error.message || "No fue posible validar la sesión.";
+        } else {
+            loginMessage.textContent = error.message || "No fue posible validar la sesión.";
+        }
+    } finally {
+        submitBtn.disabled = false;
+    }
+}
+
+changePasswordForm.addEventListener("submit", async event => {
+    event.preventDefault();
+    sessionMessage.textContent = "";
+    if (!currentPassword.value || Array.from(newPassword.value).length < 12 ||
+        Array.from(newPassword.value).length > 128) {
+        sessionMessage.textContent = "Ingresa la contraseña actual y una nueva de 12 a 128 caracteres.";
+        return;
+    }
+    const button = changePasswordForm.querySelector('button[type="submit"]');
+    button.disabled = true;
+    let changed = false;
+    try {
+        await changePassword(currentPassword.value, newPassword.value);
+        changed = true;
+        changePasswordForm.reset();
+        await showSession();
+        sessionMessage.textContent = canPersistCsrf()
+            ? "Contraseña actualizada."
+            : "Contraseña actualizada. El token CSRF no se conservará al navegar.";
+    } catch (error) {
+        changePasswordForm.reset();
+        if (error.status === 401) {
+            showLogin("Tu sesión terminó. Inicia sesión nuevamente.");
+        } else if (changed) {
+            sessionStatus.textContent = "Contraseña actualizada; no fue posible consultar los permisos.";
+            sessionMessage.textContent = error.message || "No fue posible validar la sesión.";
+        } else if (error.status === 400) {
+            sessionMessage.textContent = "No se pudo cambiar la contraseña. Verifica los datos y evita reutilizar la actual.";
+        } else {
+            sessionMessage.textContent = error.message || "No se pudo cambiar la contraseña.";
+        }
+    } finally {
+        button.disabled = false;
+    }
+});
+
+async function closeSession(all) {
+    sessionMessage.textContent = "";
+    logoutBtn.disabled = true;
+    logoutAllBtn.disabled = true;
+    try {
+        await logout(all);
+        showLogin(all ? "Se cerraron todas las sesiones." : "Sesión cerrada.");
+    } catch (error) {
+        if (error.status === 401) {
+            showLogin("Tu sesión terminó. Inicia sesión nuevamente.");
+        } else {
+            sessionMessage.textContent = error.message || "No se pudo cerrar la sesión.";
+        }
+    } finally {
+        logoutBtn.disabled = false;
+        logoutAllBtn.disabled = false;
+    }
+}
+
+logoutBtn.addEventListener("click", () => void closeSession(false));
+logoutAllBtn.addEventListener("click", () => void closeSession(true));
 
 /* actualizar validaciones al escribir */
 
@@ -201,3 +342,5 @@ loginForm.addEventListener("submit", handleLogin);
 usuario.addEventListener("input", handleUserInput);
 
 password.addEventListener("input", handlePasswordInput);
+
+void initializeSession();

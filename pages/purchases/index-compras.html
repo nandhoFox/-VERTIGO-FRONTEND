@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Historial y detalle de compras de VÉRTIGO">
+    <title>Compras | VÉRTIGO</title>
+
+    <link rel="icon" type="image/svg+xml" href="../../assets/img/branding/favicon.svg">
+    <link rel="stylesheet" href="../../css/base/variables.css">
+    <link rel="stylesheet" href="../../css/base/reset.css">
+    <link rel="stylesheet" href="../../css/base/typography.css">
+    <link rel="stylesheet" href="../../css/components/cards.css">
+    <link rel="stylesheet" href="../../css/components/notifications.css">
+    <link rel="stylesheet" href="../../css/layouts/sidebar.css">
+    <link rel="stylesheet" href="../../css/layouts/header.css">
+    <link rel="stylesheet" href="../../css/layouts/dashboard.css">
+    <link rel="stylesheet" href="../../css/pages/dashboard.css">
+    <link rel="stylesheet" href="../../css/pages/compras.css">
+    <script type="module" src="../../js/components/sessionGuard.js"></script>
+    <script type="module" src="../../js/views/compras.js"></script>
+</head>
+<body class="purchases-page" hidden>
+    <div class="app">
+        <aside class="sidebar" id="sidebar">
+            <a class="brand" id="dashboardBrand" href="../dashboards/index-propietario.html" aria-label="VERTIGO">
+                <img src="../../assets/img/branding/logo-v.svg" alt="Logotipo VÉRTIGO">
+                <span class="brand__text">
+                    <strong>VERTIGO</strong>
+                    <small>SISTEMA DE GESTIÓN</small>
+                </span>
+            </a>
+            <nav class="nav" id="purchaseNav" aria-label="Navegación principal">
+                <a href="./index-compras.html" class="active" aria-current="page">
+                    <img src="../../assets/img/icons/compras.svg" alt="">
+                    <span>Compras</span>
+                </a>
+            </nav>
+            <div class="sidebar__banner" role="img" aria-label="Ambientación de VÉRTIGO"></div>
+            <div class="clock">
+                <img src="../../assets/img/icons/reloj.svg" alt="">
+                <div>
+                    <strong>--:--</strong>
+                    <span>Fecha no disponible</span>
+                </div>
+            </div>
+            <div class="account">
+                <span class="avatar avatar--orange">
+                    <img src="../../assets/img/icons/usuario-blanco.svg" alt="">
+                </span>
+                <div class="account__text">
+                    <strong id="sidebarRole">Rol no disponible</strong>
+                    <span>Contexto de sesión pendiente</span>
+                </div>
+                <img class="account__arrow" src="../../assets/img/icons/chevron-abajo.svg" alt="">
+            </div>
+        </aside>
+
+        <div class="main">
+            <header class="topbar">
+                <button
+                    type="button"
+                    class="icon-btn menu-btn"
+                    id="menuBtn"
+                    aria-label="Abrir menú"
+                    aria-expanded="false"
+                    aria-controls="sidebar"
+                >
+                    <img src="../../assets/img/icons/menu.svg" alt="">
+                </button>
+                <div class="topbar__right">
+                    <span class="online">
+                        <i class="dot" aria-hidden="true"></i>
+                        Datos de compras pendientes
+                    </span>
+                    <span class="topbar__sep" aria-hidden="true"></span>
+                    <div class="notification-menu">
+                        <button
+                            type="button"
+                            class="icon-btn bell"
+                            id="notificationBtn"
+                            aria-label="Notificaciones"
+                            aria-expanded="false"
+                            aria-controls="notificationPanel"
+                        >
+                            <img src="../../assets/img/icons/campana.svg" alt="">
+                        </button>
+                        <section
+                            class="notification-panel"
+                            id="notificationPanel"
+                            aria-labelledby="notificationTitle"
+                            hidden
+                        >
+                            <div class="notification-panel__header">
+                                <h2 id="notificationTitle">Notificaciones</h2>
+                            </div>
+                            <ul class="notification-list" aria-live="polite">
+                                <li class="notification-item">
+                                    <div class="notification-item__content">
+                                        <p>Las notificaciones estarán disponibles cuando exista una integración aprobada.</p>
+                                    </div>
+                                </li>
+                            </ul>
+                        </section>
+                    </div>
+                    <span class="topbar__sep" aria-hidden="true"></span>
+                    <div class="profile">
+                        <span class="avatar avatar--gray">
+                            <img src="../../assets/img/icons/usuario-gris.svg" alt="">
+                        </span>
+                        <div class="profile__text">
+                            <strong>Usuario</strong>
+                            <span id="profileRole">Rol no disponible</span>
+                        </div>
+                        <img class="profile__arrow" src="../../assets/img/icons/chevron-abajo.svg" alt="">
+                    </div>
+                </div>
+            </header>
+
+            <main class="content purchases-content">
+                <section class="hero purchases-hero" aria-labelledby="purchasesTitle">
+                    <div class="hero__welcome">
+                        <img src="../../assets/img/icons/compras.svg" alt="">
+                        <h1 id="purchasesTitle">Compras</h1>
+                        <p>Historial y detalle de compras</p>
+                    </div>
+                    <div class="hero__claim">
+                        <p id="purchasesRoleHeading">Contexto de rol pendiente</p>
+                        <p class="hero__brand">VÉRTIGO</p>
+                    </div>
+                </section>
+
+                <p class="purchases-role-note" id="roleContextNote" aria-live="polite">
+                    El contexto de rol no está disponible. Este módulo espera una integración aprobada.
+                </p>
+
+                <section class="purchases-kpis" aria-label="Indicadores de compras">
+                    <article class="card kpi purchase-kpi">
+                        <header>
+                            <span class="ico-box">
+                                <img src="../../assets/img/icons/carrito-naranja.svg" alt="">
+                            </span>
+                            <h2>Total de compras</h2>
+                        </header>
+                        <p class="kpi__value">—</p>
+                        <p class="kpi__meta">Pendiente de fuente de datos</p>
+                    </article>
+                    <article class="card kpi purchase-kpi">
+                        <header>
+                            <span class="ico-box">
+                                <img src="../../assets/img/icons/bolsa-naranja.svg" alt="">
+                            </span>
+                            <h2>Compras del mes</h2>
+                        </header>
+                        <p class="kpi__value">—</p>
+                        <p class="kpi__meta">Periodo y cálculo pendientes</p>
+                    </article>
+                    <article class="card kpi purchase-kpi">
+                        <header>
+                            <span class="ico-box">
+                                <img src="../../assets/img/icons/capas-naranja.svg" alt="">
+                            </span>
+                            <h2>Valor total comprado</h2>
+                        </header>
+                        <p class="kpi__value">—</p>
+                        <p class="kpi__meta">Definición financiera pendiente</p>
+                    </article>
+                    <article class="card kpi purchase-kpi">
+                        <header>
+                            <span class="ico-box">
+                                <img src="../../assets/img/icons/escudo-naranja.svg" alt="">
+                            </span>
+                            <h2>Compras confirmadas</h2>
+                        </header>
+                        <p class="kpi__value">—</p>
+                        <p class="kpi__meta">Estados pendientes de aprobación</p>
+                    </article>
+                </section>
+
+                <nav class="purchase-sections" aria-label="Secciones de Compras">
+                    <button
+                        type="button"
+                        class="purchase-section-button"
+                        data-purchase-tab="registration"
+                        aria-controls="purchasePanelRegistration"
+                        aria-pressed="false"
+                    >
+                        <img src="../../assets/img/icons/mas-circulo-naranja.svg" alt="">
+                        Registrar compra
+                    </button>
+                    <button
+                        type="button"
+                        class="purchase-section-button is-active"
+                        data-purchase-tab="history"
+                        aria-controls="purchasePanelHistory"
+                        aria-pressed="true"
+                    >
+                        <img src="../../assets/img/icons/compras.svg" alt="">
+                        Historial de compras
+                    </button>
+                    <button
+                        type="button"
+                        class="purchase-section-button"
+                        data-purchase-tab="reports"
+                        aria-controls="purchasePanelReports"
+                        aria-pressed="false"
+                    >
+                        <img src="../../assets/img/icons/grafico-barras-naranja.svg" alt="">
+                        Reporte de compras
+                    </button>
+                    <button
+                        type="button"
+                        class="purchase-section-button"
+                        data-purchase-tab="movements"
+                        aria-controls="purchasePanelMovements"
+                        aria-pressed="false"
+                    >
+                        <img src="../../assets/img/icons/inventario.svg" alt="">
+                        Movimientos de inventario
+                    </button>
+                </nav>
+
+                <section
+                    class="purchase-panel"
+                    id="purchasePanelRegistration"
+                    data-purchase-panel="registration"
+                    aria-labelledby="registrationTitle"
+                    hidden
+                >
+                    <article class="card purchase-form-card">
+                        <header class="card__head purchase-panel-heading">
+                            <img src="../../assets/img/icons/compras.svg" alt="">
+                            <h2 id="registrationTitle">Registrar compra</h2>
+                        </header>
+                        <p class="purchase-note">
+                            Estructura preparada. Campos, permisos, reglas, cálculos y envío esperan contratos aprobados.
+                            No se guardará ni simulará ninguna compra.
+                        </p>
+                        <form id="purchaseRegistrationForm">
+                            <fieldset class="purchase-form-fields" disabled aria-describedby="registrationPendingNote">
+                                <legend class="purchases-sr-only">Datos propuestos para una compra, pendientes de aprobación</legend>
+                                <label class="purchase-field" for="purchaseSupplier">
+                                    Proveedor
+                                    <select id="purchaseSupplier">
+                                        <option value="">Catálogo de proveedores pendiente</option>
+                                    </select>
+                                </label>
+                                <label class="purchase-field" for="purchaseDate">
+                                    Fecha de compra
+                                    <input type="date" id="purchaseDate">
+                                </label>
+                                <label class="purchase-field" for="purchaseDocument">
+                                    Documento asociado
+                                    <input type="text" id="purchaseDocument" placeholder="Campo pendiente de definición">
+                                </label>
+                                <label class="purchase-field" for="purchaseStatus">
+                                    Estado inicial
+                                    <select id="purchaseStatus">
+                                        <option value="">Reglas de estado pendientes</option>
+                                    </select>
+                                </label>
+                            </fieldset>
+
+                            <div class="purchase-lines">
+                                <header class="purchase-lines-heading">
+                                    <h3>Productos de la compra</h3>
+                                    <button type="button" class="purchase-secondary-button" disabled>
+                                        <img src="../../assets/img/icons/mas-circulo-naranja.svg" alt="">
+                                        Agregar producto
+                                    </button>
+                                </header>
+                                <div
+                                    class="purchase-table-scroll"
+                                    role="region"
+                                    aria-label="Detalle de productos de la compra; desplazable horizontalmente"
+                                    tabindex="0"
+                                >
+                                    <table class="table purchase-table purchase-lines-table">
+                                        <caption class="purchases-sr-only">Productos propuestos para el detalle de compra</caption>
+                                        <thead>
+                                            <tr>
+                                                <th scope="col">Código</th>
+                                                <th scope="col">Producto</th>
+                                                <th scope="col">Cantidad</th>
+                                                <th scope="col">Costo unitario</th>
+                                                <th scope="col">Subtotal</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td colspan="5" class="purchase-empty-cell">
+                                                    Catálogo, campos y cálculos pendientes de definición.
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+
+                            <div class="purchase-registration-footer">
+                                <p id="registrationPendingNote" class="purchase-note">
+                                    No se aplican descuentos, impuestos, validaciones comerciales ni totales sin reglas aprobadas.
+                                </p>
+                                <div class="purchase-total-box">
+                                    <span>Total de la compra</span>
+                                    <strong>—</strong>
+                                </div>
+                                <button type="submit" class="purchase-submit-button" disabled>
+                                    Registrar compra
+                                </button>
+                            </div>
+                        </form>
+                    </article>
+                </section>
+
+                <section
+                    class="purchase-panel"
+                    id="purchasePanelHistory"
+                    data-purchase-panel="history"
+                    aria-labelledby="historyTitle"
+                >
+                    <form class="card purchase-filters" id="purchaseFilters">
+                        <label class="purchases-sr-only" for="purchaseSearch">
+                            Buscar por número de compra, proveedor o documento
+                        </label>
+                        <input
+                            type="search"
+                            id="purchaseSearch"
+                            placeholder="Buscar por N.º de compra, proveedor o documento..."
+                            disabled
+                            aria-describedby="purchaseFilterNote"
+                        >
+                        <label class="purchases-sr-only" for="historyStatus">Filtrar por estado</label>
+                        <select id="historyStatus" disabled aria-describedby="purchaseFilterNote">
+                            <option value="">Estados pendientes de aprobación</option>
+                        </select>
+                        <label class="purchases-sr-only" for="historySupplier">Filtrar por proveedor</label>
+                        <select id="historySupplier" disabled aria-describedby="purchaseFilterNote">
+                            <option value="">Catálogo de proveedores pendiente</option>
+                        </select>
+                        <label class="purchase-date-filter" for="purchaseStartDate">
+                            <span>Fecha inicial</span>
+                            <input type="date" id="purchaseStartDate" disabled>
+                        </label>
+                        <label class="purchase-date-filter" for="purchaseEndDate">
+                            <span>Fecha final</span>
+                            <input type="date" id="purchaseEndDate" disabled>
+                        </label>
+                        <button type="submit" class="purchase-filter-button" disabled>
+                            <img src="../../assets/img/icons/alerta-naranja.svg" alt="">
+                            Filtrar
+                        </button>
+                        <p class="purchase-filter-note" id="purchaseFilterNote">
+                            Búsqueda y filtros esperan contratos, estados aprobados y el catálogo de proveedores.
+                        </p>
+                    </form>
+
+                    <div class="purchase-history-grid">
+                        <section class="card purchase-history-card" aria-labelledby="historyTitle">
+                            <header class="card__head purchase-panel-heading">
+                                <img src="../../assets/img/icons/compras.svg" alt="">
+                                <h2 id="historyTitle">Historial de compras</h2>
+                            </header>
+                            <p class="purchase-note" id="purchaseHistoryState" aria-live="polite">
+                                El historial no está conectado; no se muestran registros de ejemplo ni se puede confirmar si existen compras.
+                            </p>
+                            <div
+                                class="purchase-table-scroll"
+                                role="region"
+                                aria-label="Historial de compras; desplazable horizontalmente"
+                                tabindex="0"
+                            >
+                                <table class="table purchase-table" id="purchaseHistoryTable">
+                                    <caption class="purchases-sr-only">Historial de compras</caption>
+                                    <thead>
+                                        <tr>
+                                            <th scope="col">N.º Compra</th>
+                                            <th scope="col">Proveedor</th>
+                                            <th scope="col">Fecha</th>
+                                            <th scope="col">Total</th>
+                                            <th scope="col">Estado</th>
+                                            <th scope="col" data-manager-only hidden>Acciones</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="purchaseHistoryBody">
+                                        <tr>
+                                            <td colspan="6" class="purchase-empty-cell">
+                                                Pendiente de integración con una fuente aprobada de compras.
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <footer class="purchase-list-footer">
+                                <span id="purchaseCount">Total: —</span>
+                                <nav class="purchase-pagination" aria-label="Paginación del historial de compras">
+                                    <button type="button" disabled>‹ Anterior</button>
+                                    <span aria-live="polite">—</span>
+                                    <button type="button" disabled>Siguiente ›</button>
+                                </nav>
+                            </footer>
+                        </section>
+
+                        <section class="card purchase-detail-card" aria-labelledby="purchaseDetailTitle">
+                            <header class="card__head purchase-panel-heading">
+                                <img src="../../assets/img/icons/info.svg" alt="">
+                                <h2 id="purchaseDetailTitle">Detalle de la compra</h2>
+                            </header>
+                            <div class="purchase-detail-empty" id="purchaseDetailEmpty">
+                                <img src="../../assets/img/icons/compras.svg" alt="">
+                                <p>Selecciona una compra cuando el historial esté disponible.</p>
+                            </div>
+                            <div class="purchase-detail" id="purchaseDetail" hidden>
+                                <div class="purchase-detail-status">
+                                    <strong>N.º de compra</strong>
+                                    <span data-purchase-field="number">—</span>
+                                    <span class="purchase-status-pending">Estado pendiente de consulta</span>
+                                </div>
+                                <dl class="purchase-detail-fields">
+                                    <div><dt>Proveedor</dt><dd data-purchase-field="supplier">Pendiente de integración</dd></div>
+                                    <div><dt>N.º documento</dt><dd data-purchase-field="document">Pendiente de integración</dd></div>
+                                    <div><dt>Fecha de compra</dt><dd data-purchase-field="date">Pendiente de integración</dd></div>
+                                    <div><dt>Registrada por</dt><dd data-purchase-field="registeredBy">Pendiente de integración</dd></div>
+                                    <div><dt>Total de ítems</dt><dd data-purchase-field="itemsCount">—</dd></div>
+                                    <div><dt>Total de unidades</dt><dd data-purchase-field="unitsCount">—</dd></div>
+                                    <div><dt>Valor total</dt><dd data-purchase-field="total">—</dd></div>
+                                </dl>
+                                <div
+                                    class="purchase-table-scroll"
+                                    role="region"
+                                    aria-label="Detalle de productos de la compra; desplazable horizontalmente"
+                                    tabindex="0"
+                                >
+                                    <table class="table purchase-table purchase-detail-table">
+                                        <caption class="purchases-sr-only">Detalle de productos de la compra seleccionada</caption>
+                                        <thead>
+                                            <tr>
+                                                <th scope="col">Código</th>
+                                                <th scope="col">Producto</th>
+                                                <th scope="col">Cantidad</th>
+                                                <th scope="col">Costo unitario</th>
+                                                <th scope="col">Subtotal</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td colspan="5" class="purchase-empty-cell">
+                                                    Detalle pendiente de integración.
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                            <p class="purchase-note purchase-detail-dependency">
+                                Proveedor, documento, fecha, usuario, unidades y valores requieren datos y contratos aprobados.
+                            </p>
+                        </section>
+                    </div>
+
+                    <section class="card purchase-trace-card" aria-labelledby="purchaseTraceTitle">
+                        <header class="purchase-trace-heading">
+                            <img src="../../assets/img/icons/info.svg" alt="">
+                            <div>
+                                <h2 id="purchaseTraceTitle">Trazabilidad de la compra</h2>
+                                <p>La secuencia representa el flujo esperado; no confirma operaciones realizadas.</p>
+                            </div>
+                        </header>
+                        <ol class="purchase-trace">
+                            <li>
+                                <span class="purchase-trace-icon"><img src="../../assets/img/icons/compras.svg" alt=""></span>
+                                <strong>Compra registrada</strong>
+                                <span>Pendiente de consulta</span>
+                            </li>
+                            <li>
+                                <span class="purchase-trace-icon"><img src="../../assets/img/icons/capas-naranja.svg" alt=""></span>
+                                <strong>Detalle de compra</strong>
+                                <span>Pendiente de consulta</span>
+                            </li>
+                            <li>
+                                <span class="purchase-trace-icon"><img src="../../assets/img/icons/inventario.svg" alt=""></span>
+                                <strong>Movimiento de inventario</strong>
+                                <span>Pendiente de consulta</span>
+                            </li>
+                            <li>
+                                <span class="purchase-trace-icon"><img src="../../assets/img/icons/productos.svg" alt=""></span>
+                                <strong>Inventario actualizado</strong>
+                                <span>Pendiente de consulta</span>
+                            </li>
+                        </ol>
+                    </section>
+                </section>
+
+                <section
+                    class="purchase-panel"
+                    id="purchasePanelReports"
+                    data-purchase-panel="reports"
+                    aria-labelledby="purchaseReportsTitle"
+                    hidden
+                >
+                    <section class="card purchase-placeholder-card">
+                        <header class="card__head purchase-panel-heading">
+                            <img src="../../assets/img/icons/grafico-barras-naranja.svg" alt="">
+                            <h2 id="purchaseReportsTitle">Reporte de compras</h2>
+                        </header>
+                        <p>
+                            La sección está preparada, pero no se muestran indicadores ni resultados hasta que se aprueben
+                            periodos, filtros, agrupaciones, totales y fórmulas.
+                        </p>
+                        <p class="purchase-note">
+                            El módulo Reportes existente conserva su propio alcance. No se duplica aquí su lógica ni se generan exportaciones.
+                        </p>
+                    </section>
+                </section>
+
+                <section
+                    class="purchase-panel"
+                    id="purchasePanelMovements"
+                    data-purchase-panel="movements"
+                    aria-labelledby="purchaseMovementsTitle"
+                    hidden
+                >
+                    <section class="card purchase-placeholder-card">
+                        <header class="card__head purchase-panel-heading">
+                            <img src="../../assets/img/icons/inventario.svg" alt="">
+                            <h2 id="purchaseMovementsTitle">Movimientos de inventario relacionados con compras</h2>
+                        </header>
+                        <p>
+                            Esta sección consultará únicamente movimientos asociados a compras cuando exista una fuente aprobada.
+                        </p>
+                        <p class="purchase-note">
+                            No registra movimientos ni modifica existencias. Los campos y el contrato de consulta están pendientes.
+                        </p>
+                        <div class="purchase-empty-state" role="status">
+                            No hay movimientos conectados para mostrar; no se puede confirmar si existen movimientos relacionados.
+                        </div>
+                    </section>
+                </section>
+
+                <aside class="card purchases-info" aria-label="Alcance del módulo Compras">
+                    <span class="purchases-info-icon" aria-hidden="true">i</span>
+                    <p>
+                        Compras registra y consulta adquisiciones. La integridad entre compra, detalle, movimientos y existencias
+                        corresponde al Backend dentro de su transacción; este módulo no modifica el inventario.
+                    </p>
+                </aside>
+
+                <footer class="purchases-footer">
+                    <span>VÉRTIGO</span>
+                    <span>Módulo Compras pendiente de integración</span>
+                </footer>
+            </main>
+        </div>
+    </div>
+</body>
+</html>

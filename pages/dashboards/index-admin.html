@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta
+        name="description"
+        content="Dashboard del Administrador de VERTIGO"
+    >
+
+    <title>Dashboard Administrador | VERTIGO</title>
+
+    <link rel="icon" type="image/svg+xml" href="../../assets/img/branding/favicon.svg">
+    <link rel="stylesheet" href="../../css/base/variables.css">
+    <link rel="stylesheet" href="../../css/base/reset.css">
+    <link rel="stylesheet" href="../../css/base/typography.css">
+    <link rel="stylesheet" href="../../css/components/cards.css">
+    <link rel="stylesheet" href="../../css/components/notifications.css">
+    <link rel="stylesheet" href="../../css/layouts/sidebar.css">
+    <link rel="stylesheet" href="../../css/layouts/header.css">
+    <link rel="stylesheet" href="../../css/layouts/dashboard.css">
+    <link rel="stylesheet" href="../../css/pages/dashboard.css">
+    <link rel="stylesheet" href="../../css/pages/admin-dashboard.css">
+
+    <script type="module" src="../../js/components/sessionGuard.js"></script>
+    <script type="module" src="../../js/views/administrador.js"></script>
+</head>
+
+<body class="admin-dashboard" hidden>
+    <div class="app">
+        <aside class="sidebar" id="sidebar">
+            <a class="brand" href="./index-admin.html" aria-label="VERTIGO, Dashboard Administrador">
+                <img src="../../assets/img/branding/logo-v.svg" alt="Logotipo VERTIGO">
+                <span class="brand__text">
+                    <strong>VERTIGO</strong>
+                    <small>SISTEMA DE GESTIÓN</small>
+                </span>
+            </a>
+
+            <nav class="nav" aria-label="Navegación principal">
+                <a href="./index-admin.html" class="active" aria-current="page">
+                    <img src="../../assets/img/icons/inicio.svg" alt="">
+                    <span>Dashboard</span>
+                </a>
+                <a href="../sales/index-ventas.html?role=administrador">
+                    <img src="../../assets/img/icons/carrito.svg" alt="">
+                    <span>Ventas</span>
+                </a>
+                <a href="../inventory/index-inventario.html?role=administrador">
+                    <img src="../../assets/img/icons/inventario-dashboard.svg" alt="">
+                    <span>Inventario</span>
+                </a>
+                <a href="../purchases/index-compras.html?role=administrador">
+                    <img src="../../assets/img/icons/compras.svg" alt="">
+                    <span>Compras</span>
+                </a>
+                <a href="../products/index-productos.html?role=administrador">
+                    <img src="../../assets/img/icons/productos.svg" alt="">
+                    <span>Productos</span>
+                </a>
+                <a href="../categories/index-categorias.html?role=administrador">
+                    <img src="../../assets/img/icons/categorias.svg" alt="">
+                    <span>Categorías</span>
+                </a>
+                <a href="../suppliers/index-proveedores.html?role=administrador">
+                    <img src="../../assets/img/icons/proveedores.svg" alt="">
+                    <span>Proveedores</span>
+                </a>
+                <a aria-disabled="true" tabindex="-1" aria-label="Usuarios, módulo pendiente" title="Módulo pendiente">
+                    <img src="../../assets/img/icons/usuarios-blanco.svg" alt="">
+                    <span>Usuarios — pendiente</span>
+                </a>
+                <a href="../reports/index-reportes.html?role=administrador">
+                    <img src="../../assets/img/icons/reportes.svg" alt="">
+                    <span>Reportes</span>
+                </a>
+                <a aria-disabled="true" tabindex="-1" aria-label="Auditoría, acceso limitado pendiente de definición" title="Acceso limitado pendiente de definición">
+                    <img src="../../assets/img/icons/auditoria.svg" alt="">
+                    <span>Auditoría — acceso limitado</span>
+                </a>
+            </nav>
+
+            <div
+                class="sidebar__banner"
+                role="img"
+                aria-label="Ambientación de VERTIGO"
+            ></div>
+
+            <div class="account">
+                <span class="avatar avatar--orange">
+                    <img src="../../assets/img/icons/usuario-blanco.svg" alt="">
+                </span>
+                <div class="account__text">
+                    <strong>Administrador</strong>
+                    <span>Usuario sin conectar</span>
+                </div>
+            </div>
+        </aside>
+
+        <div class="main">
+            <header class="topbar">
+                <button
+                    type="button"
+                    class="icon-btn menu-btn"
+                    id="menuBtn"
+                    aria-label="Abrir menú"
+                    aria-expanded="false"
+                    aria-controls="sidebar"
+                >
+                    <img src="../../assets/img/icons/menu.svg" alt="">
+                </button>
+
+                <div class="topbar__right">
+                    <span class="online" id="systemConnection">
+                        <i class="dot" aria-hidden="true"></i>
+                        Estado de datos pendiente
+                    </span>
+
+                    <span class="topbar__sep" aria-hidden="true"></span>
+
+                    <div class="notification-menu">
+                        <button
+                            type="button"
+                            class="icon-btn bell"
+                            id="notificationBtn"
+                            aria-label="Notificaciones"
+                            aria-expanded="false"
+                            aria-controls="notificationPanel"
+                        >
+                            <img src="../../assets/img/icons/campana.svg" alt="">
+                        </button>
+
+                        <section
+                            class="notification-panel"
+                            id="notificationPanel"
+                            aria-labelledby="notificationTitle"
+                            hidden
+                        >
+                            <div class="notification-panel__header">
+                                <h2 id="notificationTitle">Notificaciones</h2>
+                            </div>
+                            <ul class="notification-list" aria-live="polite">
+                                <li class="notification-item" data-notification-state="disconnected">
+                                    <div class="notification-item__content">
+                                        <p>Las notificaciones estarán disponibles cuando exista una integración aprobada.</p>
+                                    </div>
+                                </li>
+                                <li class="notification-item" data-notification-state="empty" hidden>
+                                    <div class="notification-item__content">
+                                        <p>No hay notificaciones.</p>
+                                    </div>
+                                </li>
+                            </ul>
+                        </section>
+                    </div>
+
+                    <span class="topbar__sep" aria-hidden="true"></span>
+
+                    <div class="profile">
+                        <span class="avatar avatar--gray">
+                            <img src="../../assets/img/icons/usuario-gris.svg" alt="">
+                        </span>
+                        <div class="profile__text">
+                            <strong>Administrador</strong>
+                            <span>Usuario sin conectar</span>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <main class="content" id="mainContent">
+                <section class="hero" aria-labelledby="welcomeTitle">
+                    <div class="hero__welcome">
+                        <img src="../../assets/img/icons/usuarios-naranja.svg" alt="">
+                        <h1 id="welcomeTitle">Dashboard</h1>
+                        <p>Panel de control del Administrador</p>
+                    </div>
+                    <div class="hero__claim" aria-hidden="true">
+                        <p>TU DISCOTECA,<br>BAJO CONTROL</p>
+                        <p class="hero__brand">VERTIGO</p>
+                    </div>
+                </section>
+
+                <section class="kpis" aria-label="Indicadores del Administrador">
+                    <article class="card kpi">
+                        <header>
+                            <span class="ico-box">
+                                <img src="../../assets/img/icons/carrito-naranja.svg" alt="">
+                            </span>
+                            <h2>Ventas del día</h2>
+                        </header>
+                        <p class="kpi__value" id="dailySales">—</p>
+                        <p class="kpi__meta">Datos pendientes de integración.</p>
+                    </article>
+
+                    <article class="card kpi">
+                        <header>
+                            <span class="ico-box">
+                                <img src="../../assets/img/icons/caja-naranja.svg" alt="">
+                            </span>
+                            <h2>Productos en stock</h2>
+                        </header>
+                        <p class="kpi__value" id="stockTotal">—</p>
+                        <p class="kpi__meta">Datos pendientes de integración.</p>
+                    </article>
+
+                    <article class="card kpi">
+                        <header>
+                            <span class="ico-box">
+                                <img src="../../assets/img/icons/usuarios-naranja.svg" alt="">
+                            </span>
+                            <h2>Usuarios del sistema</h2>
+                        </header>
+                        <p class="kpi__value" id="usersTotal">—</p>
+                        <p class="kpi__meta">Datos pendientes de integración.</p>
+                    </article>
+
+                    <article class="card kpi">
+                        <header>
+                            <span class="ico-box">
+                                <img src="../../assets/img/icons/bolsa-naranja.svg" alt="">
+                            </span>
+                            <h2>Compras del mes</h2>
+                        </header>
+                        <p class="kpi__value" id="monthlyPurchases">—</p>
+                        <p class="kpi__meta">Datos pendientes de integración.</p>
+                    </article>
+                </section>
+
+                <section class="row row--charts" aria-label="Resumen visual">
+                    <article class="card">
+                        <header class="card__head">
+                            <img src="../../assets/img/icons/grafico-barras-naranja.svg" alt="">
+                            <h2 id="salesChartTitle">Gráfico de ventas</h2>
+                        </header>
+                        <div class="chart" id="salesChart" aria-labelledby="salesChartTitle" aria-live="polite">
+                            <p class="empty-state">Gráfico pendiente: no hay datos conectados.</p>
+                        </div>
+                    </article>
+
+                    <article class="card">
+                        <header class="card__head">
+                            <img src="../../assets/img/icons/maletin-naranja.svg" alt="">
+                            <h2 id="inventoryStatusTitle">Estado del inventario</h2>
+                        </header>
+                        <div class="stock" id="inventoryStatus" aria-labelledby="inventoryStatusTitle" aria-live="polite">
+                            <p class="empty-state">Sin datos conectados. No se muestran cantidades, porcentajes ni umbrales.</p>
+                        </div>
+                    </article>
+
+                    <article class="card">
+                        <header class="card__head">
+                            <img src="../../assets/img/icons/rayo-naranja.svg" alt="">
+                            <h2>Accesos rápidos</h2>
+                        </header>
+                        <div class="quick">
+                            <div class="admin-quick-item">
+                                <span class="quick__ico">
+                                    <img src="../../assets/img/icons/usuarios-naranja.svg" alt="">
+                                </span>
+                                <span>
+                                    <strong>Administrar usuarios</strong>
+                                    <small>Pendiente de ruta y permisos aprobados.</small>
+                                </span>
+                            </div>
+                            <div class="admin-quick-item">
+                                <span class="quick__ico">
+                                    <img src="../../assets/img/icons/caja-naranja.svg" alt="">
+                                </span>
+                                <span>
+                                    <strong>Registrar compra</strong>
+                                    <small>Pendiente de módulo y permisos aprobados.</small>
+                                </span>
+                            </div>
+                            <div class="admin-quick-item">
+                                <span class="quick__ico">
+                                    <img src="../../assets/img/icons/mas-circulo-naranja.svg" alt="">
+                                </span>
+                                <span>
+                                    <strong>Añadir producto</strong>
+                                    <small>Pendiente de módulo y permisos aprobados.</small>
+                                </span>
+                            </div>
+                        </div>
+                    </article>
+                </section>
+
+                <section class="row row--tables" aria-label="Actividad del sistema">
+                    <article class="card">
+                        <header class="card__head">
+                            <img src="../../assets/img/icons/alerta-naranja.svg" alt="">
+                            <h2 id="lowStockTitle">Productos con stock bajo</h2>
+                        </header>
+                        <table class="table" aria-labelledby="lowStockTitle">
+                            <caption>Productos con stock bajo</caption>
+                            <thead>
+                                <tr>
+                                    <th scope="col">Producto</th>
+                                    <th scope="col">Categoría</th>
+                                    <th scope="col">Stock</th>
+                                    <th scope="col">Estado</th>
+                                </tr>
+                            </thead>
+                            <tbody id="lowStockTable">
+                                <tr>
+                                    <td colspan="4" class="empty-state">Datos de inventario pendientes de integración.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </article>
+
+                    <article class="card">
+                        <header class="card__head">
+                            <img src="../../assets/img/icons/carrito-naranja.svg" alt="">
+                            <h2 id="recentSalesTitle">Últimas ventas</h2>
+                        </header>
+                        <table class="table table--sales" aria-labelledby="recentSalesTitle">
+                            <caption>Últimas ventas</caption>
+                            <thead>
+                                <tr>
+                                    <th scope="col">Producto</th>
+                                    <th scope="col">Cant.</th>
+                                    <th scope="col">Total</th>
+                                    <th scope="col">Fecha</th>
+                                </tr>
+                            </thead>
+                            <tbody id="recentSalesTable">
+                                <tr>
+                                    <td colspan="4" class="empty-state">Datos de ventas pendientes de integración.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </article>
+
+                    <article class="card">
+                        <header class="card__head">
+                            <img src="../../assets/img/icons/escudo-naranja.svg" alt="">
+                            <h2 id="recentActivityTitle">Actividad reciente</h2>
+                        </header>
+                        <ul class="timeline" id="recentActivity" aria-labelledby="recentActivityTitle">
+                            <li class="empty-state">Sin actividad conectada.</li>
+                        </ul>
+                    </article>
+                </section>
+
+                <section class="card admin-audit" aria-labelledby="auditTitle">
+                    <header class="card__head">
+                        <img src="../../assets/img/icons/auditoria.svg" alt="">
+                        <h2 id="auditTitle">Auditoría limitada</h2>
+                        <span class="admin-audit__badge">Alcance pendiente de definición</span>
+                    </header>
+                    <p class="admin-audit__notice">
+                        No se muestran registros ni filtros. La visibilidad y el alcance requieren definición aprobada;
+                        esta vista no concede acceso a auditoría.
+                    </p>
+                </section>
+
+                <section class="card status" aria-labelledby="systemStatusTitle">
+                    <div class="status__title">
+                        <img src="../../assets/img/icons/capas-naranja.svg" alt="">
+                        <h2 id="systemStatusTitle">Estado del sistema</h2>
+                    </div>
+                    <div class="status__item">
+                        <i class="dot" aria-hidden="true"></i>
+                        <span>Conexión de datos<b>Sin conectar</b></span>
+                    </div>
+                    <div class="status__item">
+                        <i class="dot" aria-hidden="true"></i>
+                        <span>Disponibilidad<b>No verificada</b></span>
+                    </div>
+                    <div class="status__item">
+                        <i class="dot" aria-hidden="true"></i>
+                        <span>Indicadores<b>Pendientes de API</b></span>
+                    </div>
+                    <div class="status__demo">
+                        <span class="badge-demo">
+                            <img src="../../assets/img/icons/info.svg" alt="">
+                            Estado ilustrativo
+                        </span>
+                    </div>
+                </section>
+
+                <footer class="footer">
+                    <p>
+                        <strong>VERTIGO</strong>
+                        <i class="vsep" aria-hidden="true"></i>
+                        Interfaz de Administrador sin datos conectados
+                    </p>
+                </footer>
+            </main>
+        </div>
+    </div>
+</body>
+</html>

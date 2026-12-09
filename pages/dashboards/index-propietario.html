@@ -28,10 +28,11 @@
     <link rel="stylesheet" href="../../css/pages/dashboard.css">
 
     <!-- JavaScript -->
+    <script type="module" src="../../js/components/sessionGuard.js"></script>
     <script type="module" src="../../js/views/propietario.js"></script>
 </head>
 
-<body>
+<body hidden>
 
     <!-- estructura principal -->
     <div class="app">
@@ -62,52 +63,52 @@
                     <span>Dashboard</span>
                 </a>
 
-                <a aria-disabled="true">
+                <a href="../sales/index-ventas.html?role=propietario">
                     <img src="../../assets/img/icons/carrito.svg" alt="">
                     <span>Ventas</span>
                 </a>
 
-                <a aria-disabled="true">
+                <a href="../inventory/index-inventario.html?role=propietario">
                     <img src="../../assets/img/icons/inventario-dashboard.svg" alt="">
                     <span>Inventario</span>
                 </a>
 
-                <a aria-disabled="true">
+                <a href="../purchases/index-compras.html?role=propietario">
                     <img src="../../assets/img/icons/compras.svg" alt="">
                     <span>Compras</span>
                 </a>
 
-                <a aria-disabled="true">
+                <a href="../products/index-productos.html?role=propietario">
                     <img src="../../assets/img/icons/productos.svg" alt="">
                     <span>Productos</span>
                 </a>
 
-                <a aria-disabled="true">
+                <a href="../categories/index-categorias.html?role=propietario">
                     <img src="../../assets/img/icons/categorias.svg" alt="">
                     <span>Categorías</span>
                 </a>
 
-                <a aria-disabled="true">
+                <a href="../suppliers/index-proveedores.html?role=propietario">
                     <img src="../../assets/img/icons/proveedores.svg" alt="">
                     <span>Proveedores</span>
                 </a>
 
-                <a aria-disabled="true">
+                <a href="../users/index-usuarios.html">
                     <img src="../../assets/img/icons/usuarios-blanco.svg" alt="">
                     <span>Usuarios</span>
                 </a>
 
-                <a aria-disabled="true">
+                <a href="../reports/index-reportes.html?role=propietario">
                     <img src="../../assets/img/icons/reportes.svg" alt="">
                     <span>Reportes</span>
                 </a>
 
-                <a aria-disabled="true">
+                <a href="../audit/index-auditoria.html">
                     <img src="../../assets/img/icons/auditoria.svg" alt="">
                     <span>Auditoría</span>
                 </a>
 
-                <a aria-disabled="true">
+                <a href="../settings/index-configuracion.html">
                     <img src="../../assets/img/icons/configuracion.svg" alt="">
                     <span>Configuración</span>
                 </a>
@@ -222,61 +223,20 @@
 
             <h2 id="notificationTitle">Notificaciones</h2>
 
-            <span class="notification-panel__count">3</span>
-
         </div>
 
         <!-- listado de notificaciones -->
-        <ul class="notification-list">
-
-            <li class="notification-item notification-item--unread">
-
-                <span class="notification-item__indicator" aria-hidden="true"></span>
-
+        <ul class="notification-list" aria-live="polite">
+            <li class="notification-item" data-notification-state="disconnected">
                 <div class="notification-item__content">
-
-                    <strong>Notificación de prueba</strong>
-
-                    <p>Este es un ejemplo de notificación sin conectar al backend.</p>
-
-                    <time datetime="2026-12-03">Ejemplo</time>
-
+                    <p>Las notificaciones estarán disponibles cuando exista una integración aprobada.</p>
                 </div>
-
             </li>
-
-            <li class="notification-item notification-item--unread">
-
-                <span class="notification-item__indicator" aria-hidden="true"></span>
-
+            <li class="notification-item" data-notification-state="empty" hidden>
                 <div class="notification-item__content">
-
-                    <strong>Notificación de prueba</strong>
-
-                    <p>Este es un ejemplo de notificación sin conectar al backend.</p>
-
-                    <time datetime="2026-12-03">Ejemplo</time>
-
+                    <p>No hay notificaciones.</p>
                 </div>
-
             </li>
-
-            <li class="notification-item">
-
-                <span class="notification-item__indicator" aria-hidden="true"></span>
-
-                <div class="notification-item__content">
-
-                    <strong>Notificación de prueba</strong>
-
-                    <p>Este es un ejemplo de notificación sin conectar al backend.</p>
-
-                    <time datetime="2026-12-03">Ejemplo</time>
-
-                </div>
-
-            </li>
-
         </ul>
 
     </section>
@@ -536,7 +496,7 @@
 
                         <div class="quick">
 
-                            <a aria-disabled="true">
+                            <a href="../sales/index-ventas.html?role=propietario&view=pos">
                                 <span class="quick__ico">
                                     <img
                                         src="../../assets/img/icons/carrito-naranja.svg"
@@ -581,7 +541,7 @@
                             </a>
 
 
-                            <a aria-disabled="true">
+                            <a href="../reports/index-reportes.html?role=propietario">
                                 <span class="quick__ico">
                                     <img
                                         src="../../assets/img/icons/grafico-linea-naranja.svg"
@@ -617,14 +577,14 @@
 
                             <h2>Productos con stock bajo</h2>
 
-                            <a class="more" aria-disabled="true">
+                            <span class="more">
                                 Ver todos
 
                                 <img
                                     src="../../assets/img/icons/flecha-naranja.svg"
                                     alt=""
                                 >
-                            </a>
+                            </span>
 
                         </header>
 
@@ -668,14 +628,14 @@
 
                             <h2>Últimas ventas</h2>
 
-                            <a class="more" aria-disabled="true">
+                            <span class="more">
                                 Ver todas
 
                                 <img
                                     src="../../assets/img/icons/flecha-naranja.svg"
                                     alt=""
                                 >
-                            </a>
+                            </span>
 
                         </header>
 
@@ -719,7 +679,7 @@
 
                             <h2>Actividad reciente (Auditoría)</h2>
 
-                            <a class="more" aria-disabled="true">
+                            <a class="more" href="../audit/index-auditoria.html">
                                 Ver auditoría
 
                                 <img
@@ -841,6 +801,5 @@
     </div>
 
     <script type="module" src="../../js/views/propietario.js"></script>
-
 </body>
 </html>

@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Administración de proveedores de VÉRTIGO">
+    <title>Proveedores | VÉRTIGO</title>
+
+    <link rel="icon" type="image/svg+xml" href="../../assets/img/branding/favicon.svg">
+    <link rel="stylesheet" href="../../css/base/variables.css">
+    <link rel="stylesheet" href="../../css/base/reset.css">
+    <link rel="stylesheet" href="../../css/base/typography.css">
+    <link rel="stylesheet" href="../../css/components/cards.css">
+    <link rel="stylesheet" href="../../css/components/notifications.css">
+    <link rel="stylesheet" href="../../css/layouts/sidebar.css">
+    <link rel="stylesheet" href="../../css/layouts/header.css">
+    <link rel="stylesheet" href="../../css/layouts/dashboard.css">
+    <link rel="stylesheet" href="../../css/pages/dashboard.css">
+    <link rel="stylesheet" href="../../css/pages/proveedores.css">
+    <script type="module" src="../../js/components/sessionGuard.js"></script>
+    <script type="module" src="../../js/views/proveedores.js"></script>
+</head>
+<body class="suppliers-page" hidden>
+    <div class="app">
+        <aside class="sidebar" id="sidebar">
+            <a class="brand" id="dashboardBrand" href="../dashboards/index-propietario.html" aria-label="VERTIGO">
+                <img src="../../assets/img/branding/logo-v.svg" alt="Logotipo VÉRTIGO">
+                <span class="brand__text">
+                    <strong>VERTIGO</strong>
+                    <small>SISTEMA DE GESTIÓN</small>
+                </span>
+            </a>
+            <nav class="nav" id="supplierNav" aria-label="Navegación principal">
+                <a href="./index-proveedores.html" class="active" aria-current="page">
+                    <img src="../../assets/img/icons/proveedores.svg" alt="">
+                    <span>Proveedores</span>
+                </a>
+            </nav>
+            <div class="sidebar__banner" role="img" aria-label="Ambientación de VÉRTIGO"></div>
+            <div class="clock">
+                <img src="../../assets/img/icons/reloj.svg" alt="">
+                <div>
+                    <strong>--:--</strong>
+                    <span>Fecha no disponible</span>
+                </div>
+            </div>
+            <div class="account">
+                <span class="avatar avatar--orange">
+                    <img src="../../assets/img/icons/usuario-blanco.svg" alt="">
+                </span>
+                <div class="account__text">
+                    <strong id="sidebarRole">Rol no disponible</strong>
+                    <span>Contexto de sesión pendiente</span>
+                </div>
+                <img class="account__arrow" src="../../assets/img/icons/chevron-abajo.svg" alt="">
+            </div>
+        </aside>
+
+        <div class="main">
+            <header class="topbar">
+                <button
+                    type="button"
+                    class="icon-btn menu-btn"
+                    id="menuBtn"
+                    aria-label="Abrir menú"
+                    aria-expanded="false"
+                    aria-controls="sidebar"
+                >
+                    <img src="../../assets/img/icons/menu.svg" alt="">
+                </button>
+                <div class="topbar__right">
+                    <span class="online">
+                        <i class="dot" aria-hidden="true"></i>
+                        Datos pendientes de integración
+                    </span>
+                    <span class="topbar__sep" aria-hidden="true"></span>
+                    <div class="notification-menu">
+                        <button
+                            type="button"
+                            class="icon-btn bell"
+                            id="notificationBtn"
+                            aria-label="Notificaciones"
+                            aria-expanded="false"
+                            aria-controls="notificationPanel"
+                        >
+                            <img src="../../assets/img/icons/campana.svg" alt="">
+                        </button>
+                        <section
+                            class="notification-panel"
+                            id="notificationPanel"
+                            aria-labelledby="notificationTitle"
+                            hidden
+                        >
+                            <div class="notification-panel__header">
+                                <h2 id="notificationTitle">Notificaciones</h2>
+                            </div>
+                            <ul class="notification-list" aria-live="polite">
+                                <li class="notification-item">
+                                    <div class="notification-item__content">
+                                        <p>Las notificaciones estarán disponibles cuando exista una integración aprobada.</p>
+                                    </div>
+                                </li>
+                            </ul>
+                        </section>
+                    </div>
+                    <span class="topbar__sep" aria-hidden="true"></span>
+                    <div class="profile">
+                        <span class="avatar avatar--gray">
+                            <img src="../../assets/img/icons/usuario-gris.svg" alt="">
+                        </span>
+                        <div class="profile__text">
+                            <strong>Usuario</strong>
+                            <span id="profileRole">Rol no disponible</span>
+                        </div>
+                        <img class="profile__arrow" src="../../assets/img/icons/chevron-abajo.svg" alt="">
+                    </div>
+                </div>
+            </header>
+
+            <main class="content suppliers-content">
+                <section class="hero suppliers-hero" aria-labelledby="suppliersTitle">
+                    <div class="hero__welcome">
+                        <img src="../../assets/img/icons/proveedores.svg" alt="">
+                        <h1 id="suppliersTitle">Proveedores</h1>
+                        <p>Administración y control de proveedores</p>
+                    </div>
+                    <div class="hero__claim">
+                        <p id="suppliersRoleHeading">Contexto de rol pendiente</p>
+                        <p class="hero__brand">VÉRTIGO</p>
+                    </div>
+                </section>
+
+                <p class="suppliers-role-note" id="roleContextNote" aria-live="polite">
+                    El contexto de rol no está disponible. Este módulo espera una integración aprobada.
+                </p>
+
+                <section class="suppliers-kpis" aria-label="Indicadores de proveedores">
+                    <article class="card kpi supplier-kpi">
+                        <header>
+                            <span class="ico-box">
+                                <img src="../../assets/img/icons/usuarios-naranja.svg" alt="">
+                            </span>
+                            <h2>Total de proveedores</h2>
+                        </header>
+                        <p class="kpi__value">—</p>
+                        <p class="kpi__meta">Pendiente de fuente de datos</p>
+                    </article>
+                    <article class="card kpi supplier-kpi">
+                        <header>
+                            <span class="ico-box">
+                                <img src="../../assets/img/icons/escudo-naranja.svg" alt="">
+                            </span>
+                            <h2>Activos</h2>
+                        </header>
+                        <p class="kpi__value">—</p>
+                        <p class="kpi__meta">Pendiente de fuente de datos</p>
+                    </article>
+                    <article class="card kpi supplier-kpi">
+                        <header>
+                            <span class="ico-box">
+                                <img src="../../assets/img/icons/alerta-naranja.svg" alt="">
+                            </span>
+                            <h2>Inactivos</h2>
+                        </header>
+                        <p class="kpi__value">—</p>
+                        <p class="kpi__meta">Pendiente de fuente de datos</p>
+                    </article>
+                    <article class="card kpi supplier-kpi">
+                        <header>
+                            <span class="ico-box">
+                                <img src="../../assets/img/icons/productos.svg" alt="">
+                            </span>
+                            <h2>Productos asociados</h2>
+                        </header>
+                        <p class="kpi__value">—</p>
+                        <p class="kpi__meta">Fuente y cálculo pendientes</p>
+                    </article>
+                </section>
+
+                <section
+                    class="card supplier-actions"
+                    id="supplierManagementActions"
+                    aria-label="Acciones de proveedores"
+                    hidden
+                >
+                    <button
+                        type="button"
+                        class="supplier-action supplier-action--create"
+                        disabled
+                        aria-describedby="supplierActionNote"
+                        title="Pendiente de permisos, esquema y contrato aprobados"
+                    >
+                        <span aria-hidden="true">+</span>
+                        Nuevo proveedor
+                    </button>
+                    <button
+                        type="button"
+                        class="supplier-action supplier-action--edit"
+                        disabled
+                        aria-describedby="supplierActionNote"
+                        title="Pendiente de permisos, esquema y contrato aprobados"
+                    >
+                        <img src="../../assets/img/icons/rayo-naranja.svg" alt="">
+                        Editar proveedor
+                    </button>
+                    <button
+                        type="button"
+                        class="supplier-action supplier-action--status"
+                        disabled
+                        aria-describedby="supplierActionNote"
+                        title="Pendiente de reglas de negocio y permisos aprobados"
+                    >
+                        <img src="../../assets/img/icons/alerta-naranja.svg" alt="">
+                        Desactivar / Activar
+                    </button>
+                    <button
+                        type="button"
+                        class="supplier-action supplier-action--io supplier-action--import"
+                        disabled
+                        aria-describedby="supplierActionNote"
+                        title="Pendiente de especificación CSV aprobada"
+                    >
+                        <img src="../../assets/img/icons/flecha-naranja.svg" alt="">
+                        Importar (CSV)
+                    </button>
+                    <button
+                        type="button"
+                        class="supplier-action supplier-action--io supplier-action--export"
+                        disabled
+                        aria-describedby="supplierActionNote"
+                        title="Pendiente de especificación CSV aprobada"
+                    >
+                        <img src="../../assets/img/icons/flecha-naranja.svg" alt="">
+                        Exportar (CSV)
+                    </button>
+                    <p class="supplier-action-note" id="supplierActionNote">
+                        No hay permisos, contratos ni formato CSV aprobados para ejecutar estas operaciones.
+                    </p>
+                </section>
+
+                <form class="card supplier-filters" id="supplierFilters">
+                    <label class="suppliers-sr-only" for="supplierSearch">
+                        Buscar por nombre, NIT/documento o contacto
+                    </label>
+                    <input
+                        type="search"
+                        id="supplierSearch"
+                        name="search"
+                        placeholder="Buscar por nombre, NIT o contacto..."
+                        autocomplete="off"
+                        aria-describedby="supplierFilterNote"
+                    >
+                    <label class="suppliers-sr-only" for="supplierStatus">Filtrar por estado</label>
+                    <select id="supplierStatus" name="status" aria-describedby="supplierFilterNote">
+                        <option value="">Todos los estados</option>
+                        <option value="active">Activos</option>
+                        <option value="inactive">Inactivos</option>
+                    </select>
+                    <button type="submit" class="supplier-filter-button">
+                        <img src="../../assets/img/icons/alerta-naranja.svg" alt="">
+                        Filtrar
+                    </button>
+                    <p class="supplier-filter-note" id="supplierFilterNote">
+                        La búsqueda y el filtro quedan pendientes mientras no exista un catálogo aprobado.
+                    </p>
+                    <p
+                        class="supplier-feedback"
+                        id="supplierFeedback"
+                        role="status"
+                        aria-live="polite"
+                        aria-atomic="true"
+                    ></p>
+                </form>
+
+                <div class="suppliers-main-grid">
+                    <section class="card supplier-list-card" aria-labelledby="supplierListTitle">
+                        <header class="card__head supplier-panel-heading">
+                            <img src="../../assets/img/icons/proveedores.svg" alt="">
+                            <h2 id="supplierListTitle">Listado de proveedores</h2>
+                        </header>
+                        <p class="supplier-list-note" id="supplierListNote" aria-live="polite">
+                            El catálogo no está conectado; no se muestran registros de ejemplo ni se puede confirmar si existen proveedores.
+                        </p>
+                        <div
+                            class="supplier-table-scroll"
+                            role="region"
+                            aria-label="Listado de proveedores; desplazable horizontalmente"
+                            tabindex="0"
+                        >
+                            <table class="table supplier-table" id="supplierTable">
+                                <caption class="suppliers-sr-only">Catálogo de proveedores</caption>
+                                <thead>
+                                    <tr>
+                                        <th scope="col">#</th>
+                                        <th scope="col">Proveedor</th>
+                                        <th scope="col">NIT / Documento</th>
+                                        <th scope="col">Teléfono</th>
+                                        <th scope="col">Correo</th>
+                                        <th scope="col">Estado</th>
+                                        <th scope="col" data-manager-only hidden>Acciones</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="supplierTableBody">
+                                    <tr>
+                                        <td colspan="7" class="supplier-empty-cell">
+                                            Pendiente de integración con una fuente aprobada de proveedores.
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <footer class="supplier-list-footer">
+                            <span id="supplierCount">Total: —</span>
+                            <nav class="supplier-pagination" aria-label="Paginación del catálogo de proveedores">
+                                <button type="button" id="previousPage" disabled>‹ Anterior</button>
+                                <span id="pageIndicator" aria-live="polite">—</span>
+                                <button type="button" id="nextPage" disabled>Siguiente ›</button>
+                            </nav>
+                        </footer>
+                    </section>
+
+                    <section class="card supplier-detail-card" aria-labelledby="supplierDetailTitle">
+                        <header class="card__head supplier-panel-heading">
+                            <img src="../../assets/img/icons/info.svg" alt="">
+                            <h2 id="supplierDetailTitle">Detalle del proveedor</h2>
+                        </header>
+                        <div class="supplier-detail-empty" id="supplierDetailEmpty">
+                            <img src="../../assets/img/icons/proveedores.svg" alt="">
+                            <p>El detalle estará disponible cuando se conecte un catálogo aprobado.</p>
+                        </div>
+                        <div class="supplier-detail" id="supplierDetail" hidden>
+                            <dl class="supplier-detail-fields">
+                                <div><dt>Proveedor</dt><dd data-supplier-field="name">—</dd></div>
+                                <div><dt>Estado</dt><dd data-supplier-field="status">—</dd></div>
+                                <div><dt>NIT / Documento</dt><dd data-supplier-field="document">Pendiente de integración</dd></div>
+                                <div><dt>Teléfono</dt><dd data-supplier-field="phone">Pendiente de integración</dd></div>
+                                <div><dt>Correo</dt><dd data-supplier-field="email">Pendiente de integración</dd></div>
+                                <div><dt>Dirección</dt><dd data-supplier-field="address">Pendiente de integración</dd></div>
+                                <div><dt>Ciudad</dt><dd data-supplier-field="city">Pendiente de integración</dd></div>
+                                <div><dt>Fecha de registro</dt><dd data-supplier-field="createdAt">Pendiente de integración</dd></div>
+                                <div><dt>Productos asociados</dt><dd data-supplier-field="productsCount">Pendiente de integración</dd></div>
+                            </dl>
+                        </div>
+                    </section>
+                </div>
+
+                <aside class="card suppliers-info" aria-label="Información sobre proveedores">
+                    <span class="suppliers-info-icon" aria-hidden="true">i</span>
+                    <div>
+                        <strong>Importante</strong>
+                        <p>
+                            Los proveedores son las entidades que suministran los productos al establecimiento.
+                            Se utilizan en los módulos de Compras, Productos e Inventario.
+                        </p>
+                    </div>
+                </aside>
+
+                <footer class="suppliers-footer">
+                    <span>VÉRTIGO</span>
+                    <span>Catálogo de proveedores pendiente de integración</span>
+                </footer>
+            </main>
+        </div>
+    </div>
+</body>
+</html>

@@ -75,6 +75,10 @@
     border-bottom: 1px solid var(--border);
 }
 
+.notification-item[hidden] {
+    display: none;
+}
+
 .notification-item:last-child {
     border-bottom: none;
 }
@@ -129,7 +133,11 @@
 /* adaptación a pantallas pequeñas */
 @media (max-width: 480px) {
     .notification-panel {
-        right: -48px;
-        width: min(360px, calc(100vw - 24px));
+        position: fixed;
+        top: 76px;
+        right: 12px;
+        width: min(360px, calc(100vw - 36px));
+        max-height: calc(100vh - 88px);
+        overflow-y: auto;
     }
 }

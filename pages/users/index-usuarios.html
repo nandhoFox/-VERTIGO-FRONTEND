@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Gestión de usuarios de VERTIGO">
+    <title>Usuarios | VERTIGO</title>
+
+    <link rel="icon" type="image/svg+xml" href="../../assets/img/branding/favicon.svg">
+    <link rel="stylesheet" href="../../css/base/variables.css">
+    <link rel="stylesheet" href="../../css/base/reset.css">
+    <link rel="stylesheet" href="../../css/base/typography.css">
+    <link rel="stylesheet" href="../../css/components/cards.css">
+    <link rel="stylesheet" href="../../css/components/notifications.css">
+    <link rel="stylesheet" href="../../css/layouts/sidebar.css">
+    <link rel="stylesheet" href="../../css/layouts/header.css">
+    <link rel="stylesheet" href="../../css/layouts/dashboard.css">
+    <link rel="stylesheet" href="../../css/pages/dashboard.css">
+    <link rel="stylesheet" href="../../css/pages/usuarios.css">
+    <script type="module" src="../../js/components/sessionGuard.js"></script>
+    <script type="module" src="../../js/views/usuarios.js"></script>
+</head>
+<body class="users-page" hidden>
+    <div class="app">
+        <aside class="sidebar" id="sidebar">
+            <a class="brand" href="../dashboards/index-propietario.html" aria-label="VERTIGO, Dashboard del Propietario">
+                <img src="../../assets/img/branding/logo-v.svg" alt="Logotipo VERTIGO">
+                <span class="brand__text">
+                    <strong>VERTIGO</strong>
+                    <small>SISTEMA DE GESTIÓN</small>
+                </span>
+            </a>
+
+            <nav class="nav" aria-label="Navegación principal">
+                <a href="../dashboards/index-propietario.html">
+                    <img src="../../assets/img/icons/inicio.svg" alt="">
+                    <span>Dashboard</span>
+                </a>
+                <a aria-disabled="true">
+                    <img src="../../assets/img/icons/carrito.svg" alt="">
+                    <span>Ventas</span>
+                </a>
+                <a aria-disabled="true">
+                    <img src="../../assets/img/icons/inventario-dashboard.svg" alt="">
+                    <span>Inventario</span>
+                </a>
+                <a aria-disabled="true">
+                    <img src="../../assets/img/icons/compras.svg" alt="">
+                    <span>Compras</span>
+                </a>
+                <a aria-disabled="true">
+                    <img src="../../assets/img/icons/productos.svg" alt="">
+                    <span>Productos</span>
+                </a>
+                <a aria-disabled="true">
+                    <img src="../../assets/img/icons/categorias.svg" alt="">
+                    <span>Categorías</span>
+                </a>
+                <a aria-disabled="true">
+                    <img src="../../assets/img/icons/proveedores.svg" alt="">
+                    <span>Proveedores</span>
+                </a>
+                <a href="./index-usuarios.html" class="active" aria-current="page">
+                    <img src="../../assets/img/icons/usuarios-blanco.svg" alt="">
+                    <span>Usuarios</span>
+                </a>
+                <a href="../reports/index-reportes.html?role=propietario">
+                    <img src="../../assets/img/icons/reportes.svg" alt="">
+                    <span>Reportes</span>
+                </a>
+                <a aria-disabled="true">
+                    <img src="../../assets/img/icons/auditoria.svg" alt="">
+                    <span>Auditoría</span>
+                </a>
+                <a aria-disabled="true">
+                    <img src="../../assets/img/icons/configuracion.svg" alt="">
+                    <span>Configuración</span>
+                </a>
+            </nav>
+
+            <div class="sidebar__banner" role="img" aria-label="Ambientación de VERTIGO"></div>
+            <div class="clock">
+                <img src="../../assets/img/icons/reloj.svg" alt="">
+                <div>
+                    <strong>--:--</strong>
+                    <span>Fecha no disponible</span>
+                </div>
+            </div>
+            <div class="account">
+                <span class="avatar avatar--orange">
+                    <img src="../../assets/img/icons/usuario-blanco.svg" alt="">
+                </span>
+                <div class="account__text">
+                    <strong>Propietario</strong>
+                    <span>Usuario sin conectar</span>
+                </div>
+                <img class="account__arrow" src="../../assets/img/icons/chevron-abajo.svg" alt="">
+            </div>
+        </aside>
+
+        <div class="main">
+            <header class="topbar">
+                <button
+                    type="button"
+                    class="icon-btn menu-btn"
+                    id="menuBtn"
+                    aria-label="Abrir menú"
+                    aria-expanded="false"
+                    aria-controls="sidebar"
+                >
+                    <img src="../../assets/img/icons/menu.svg" alt="">
+                </button>
+                <div class="topbar__right">
+                    <span class="online">
+                        <i class="dot" aria-hidden="true"></i>
+                        Datos pendientes de integración
+                    </span>
+                    <span class="topbar__sep" aria-hidden="true"></span>
+                    <div class="notification-menu">
+                        <button
+                            type="button"
+                            class="icon-btn bell"
+                            id="notificationBtn"
+                            aria-label="Notificaciones"
+                            aria-expanded="false"
+                            aria-controls="notificationPanel"
+                        >
+                            <img src="../../assets/img/icons/campana.svg" alt="">
+                        </button>
+                        <section
+                            class="notification-panel"
+                            id="notificationPanel"
+                            aria-labelledby="notificationTitle"
+                            hidden
+                        >
+                            <div class="notification-panel__header">
+                                <h2 id="notificationTitle">Notificaciones</h2>
+                            </div>
+                            <ul class="notification-list" aria-live="polite">
+                                <li class="notification-item">
+                                    <div class="notification-item__content">
+                                        <p>Las notificaciones estarán disponibles cuando exista una integración aprobada.</p>
+                                    </div>
+                                </li>
+                            </ul>
+                        </section>
+                    </div>
+                    <span class="topbar__sep" aria-hidden="true"></span>
+                    <div class="profile">
+                        <span class="avatar avatar--gray">
+                            <img src="../../assets/img/icons/usuario-gris.svg" alt="">
+                        </span>
+                        <div class="profile__text">
+                            <strong>Usuario</strong>
+                            <span>Propietario</span>
+                        </div>
+                        <img class="profile__arrow" src="../../assets/img/icons/chevron-abajo.svg" alt="">
+                    </div>
+                </div>
+            </header>
+
+            <main class="content users-content">
+                <section class="hero users-hero" aria-labelledby="usersTitle">
+                    <div class="hero__welcome">
+                        <img src="../../assets/img/icons/usuarios-naranja.svg" alt="">
+                        <h1 id="usersTitle">Usuarios</h1>
+                        <p>Gestión de usuarios del sistema</p>
+                    </div>
+                    <div class="hero__claim">
+                        <p>Administración de Usuarios</p>
+                        <p class="hero__brand">VÉRTIGO</p>
+                    </div>
+                </section>
+
+                <section class="users-kpis" aria-label="Indicadores de usuarios">
+                    <article class="card kpi users-kpi">
+                        <header>
+                            <span class="ico-box"><img src="../../assets/img/icons/usuarios-naranja.svg" alt=""></span>
+                            <h2>Total de usuarios</h2>
+                        </header>
+                        <p class="kpi__value">—</p>
+                        <p class="kpi__meta">Pendiente de integración</p>
+                    </article>
+                    <article class="card kpi users-kpi">
+                        <header>
+                            <span class="ico-box"><img src="../../assets/img/icons/usuario.svg" alt=""></span>
+                            <h2>Usuarios activos</h2>
+                        </header>
+                        <p class="kpi__value">—</p>
+                        <p class="kpi__meta">Pendiente de integración</p>
+                    </article>
+                    <article class="card kpi users-kpi">
+                        <header>
+                            <span class="ico-box"><img src="../../assets/img/icons/usuario-gris.svg" alt=""></span>
+                            <h2>Usuarios inactivos</h2>
+                        </header>
+                        <p class="kpi__value">—</p>
+                        <p class="kpi__meta">Pendiente de integración</p>
+                    </article>
+                    <article class="card kpi users-kpi">
+                        <header>
+                            <span class="ico-box"><img src="../../assets/img/icons/escudo-naranja.svg" alt=""></span>
+                            <h2>Roles del sistema</h2>
+                        </header>
+                        <p class="kpi__value">3</p>
+                        <p class="kpi__meta">Propietario, Administrador y Vendedor</p>
+                    </article>
+                </section>
+
+                <div class="users-tabs" role="tablist" aria-label="Secciones de gestión de usuarios">
+                    <button
+                        type="button"
+                        class="users-tab is-active"
+                        id="tab-manage"
+                        role="tab"
+                        aria-selected="true"
+                        aria-controls="panel-manage"
+                        data-user-tab="manage"
+                    >
+                        <img src="../../assets/img/icons/usuarios-naranja.svg" alt="">
+                        Gestionar usuarios
+                    </button>
+                    <button
+                        type="button"
+                        class="users-tab"
+                        id="tab-roles"
+                        role="tab"
+                        aria-selected="false"
+                        aria-controls="panel-roles"
+                        data-user-tab="roles"
+                        tabindex="-1"
+                    >
+                        <img src="../../assets/img/icons/escudo.svg" alt="">
+                        Roles y permisos
+                    </button>
+                    <button
+                        type="button"
+                        class="users-tab"
+                        id="tab-history"
+                        role="tab"
+                        aria-selected="false"
+                        aria-controls="panel-history"
+                        data-user-tab="history"
+                        tabindex="-1"
+                    >
+                        <img src="../../assets/img/icons/reloj.svg" alt="">
+                        Historial de usuarios
+                    </button>
+                    <button
+                        type="button"
+                        class="users-tab"
+                        id="tab-recovery"
+                        role="tab"
+                        aria-selected="false"
+                        aria-controls="panel-recovery"
+                        data-user-tab="recovery"
+                        tabindex="-1"
+                    >
+                        <img src="../../assets/img/icons/ojo.svg" alt="">
+                        Recuperación de contraseña
+                    </button>
+                </div>
+
+                <section
+                    class="users-panel"
+                    id="panel-manage"
+                    role="tabpanel"
+                    aria-labelledby="tab-manage"
+                    data-user-panel="manage"
+                >
+                    <div class="users-main-grid">
+                        <section class="card users-list-card" aria-labelledby="listTitle">
+                            <header class="card__head users-panel-heading">
+                                <img src="../../assets/img/icons/usuarios-naranja.svg" alt="">
+                                <h2 id="listTitle">Listado de usuarios</h2>
+                            </header>
+                            <form class="users-search" id="usersSearch" role="search">
+                                <label class="users-sr-only" for="userQuery">Buscar usuarios por nombre, usuario o correo</label>
+                                <input
+                                    type="search"
+                                    id="userQuery"
+                                    name="query"
+                                    placeholder="Buscar por nombre, usuario o correo..."
+                                    autocomplete="off"
+                                >
+                                <label class="users-sr-only" for="roleFilter">Filtrar usuarios por rol</label>
+                                <select id="roleFilter" name="role">
+                                    <option value="">Todos los roles</option>
+                                    <option value="propietario">Propietario</option>
+                                    <option value="administrador">Administrador</option>
+                                    <option value="vendedor">Vendedor</option>
+                                </select>
+                            </form>
+                            <p class="users-list-note" id="usersListNote" aria-live="polite">
+                                El listado se completará cuando exista una fuente de usuarios aprobada.
+                            </p>
+                            <div
+                                class="users-table-scroll"
+                                role="region"
+                                aria-label="Listado de usuarios; desplazable horizontalmente"
+                                tabindex="0"
+                            >
+                                <table class="table users-table">
+                                    <caption class="users-sr-only">Usuarios del sistema</caption>
+                                    <thead>
+                                        <tr>
+                                            <th scope="col">#</th>
+                                            <th scope="col">Nombre completo</th>
+                                            <th scope="col">Usuario</th>
+                                            <th scope="col">Rol</th>
+                                            <th scope="col">Estado</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="usersTableBody">
+                                        <tr>
+                                            <td colspan="5" class="users-empty-cell" id="usersEmptyState">
+                                                No hay registros disponibles; no se muestran usuarios de ejemplo.
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <footer class="users-list-footer">
+                                <span id="usersCount">— usuarios</span>
+                                <div class="users-pagination" aria-label="Paginación del listado">
+                                    <button type="button" id="previousPage" disabled>Anterior</button>
+                                    <span id="pageIndicator" aria-live="polite">—</span>
+                                    <button type="button" id="nextPage" disabled>Siguiente</button>
+                                </div>
+                            </footer>
+                        </section>
+
+                        <section class="card users-register-card" aria-labelledby="registerTitle">
+                            <header class="card__head users-panel-heading">
+                                <img src="../../assets/img/icons/mas-circulo-naranja.svg" alt="">
+                                <h2 id="registerTitle">Registrar nuevo usuario</h2>
+                            </header>
+                            <p class="users-notice">
+                                El registro no se ejecutará hasta contar con una integración aprobada.
+                            </p>
+                            <form id="userRegistrationForm" class="users-form">
+                                <div class="users-form-grid">
+                                    <div class="users-field">
+                                        <label for="fullName">Nombre completo <span aria-hidden="true">*</span></label>
+                                        <input id="fullName" name="fullName" type="text" autocomplete="name" required>
+                                    </div>
+                                    <div class="users-field">
+                                        <label for="email">Correo electrónico <span aria-hidden="true">*</span></label>
+                                        <input id="email" name="email" type="email" autocomplete="email" required>
+                                    </div>
+                                    <div class="users-field">
+                                        <label for="username">Usuario (login) <span aria-hidden="true">*</span></label>
+                                        <input id="username" name="username" type="text" autocomplete="username" required>
+                                    </div>
+                                    <div class="users-field">
+                                        <label for="newUserRole">Rol <span aria-hidden="true">*</span></label>
+                                        <select id="newUserRole" name="role" required>
+                                            <option value="">Selecciona un rol</option>
+                                            <option value="administrador">Administrador</option>
+                                            <option value="vendedor">Vendedor</option>
+                                        </select>
+                                    </div>
+                                    <div class="users-field users-field--password">
+                                        <label for="newPassword">Contraseña <span aria-hidden="true">*</span></label>
+                                        <div class="users-password-control">
+                                            <input id="newPassword" name="password" type="password" autocomplete="new-password" required>
+                                            <button
+                                                type="button"
+                                                class="users-password-toggle"
+                                                id="togglePassword"
+                                                aria-label="Mostrar contraseña"
+                                                aria-pressed="false"
+                                            >
+                                                <img src="../../assets/img/icons/ojo.svg" alt="">
+                                            </button>
+                                        </div>
+                                        <small>No se aplica una política de contraseña no aprobada.</small>
+                                    </div>
+                                </div>
+                                <p class="users-role-note" id="roleAssignmentNote">
+                                    El Propietario puede asignar Administrador o Vendedor. No se permite crear otro Propietario.
+                                </p>
+                                <div class="users-form-actions">
+                                    <button type="reset" class="users-button users-button--secondary" id="clearRegistration">
+                                        <img src="../../assets/img/icons/rayo-naranja.svg" alt="">
+                                        Limpiar
+                                    </button>
+                                    <button type="submit" class="users-button users-button--primary">
+                                        <img src="../../assets/img/icons/mas-circulo-naranja.svg" alt="">
+                                        Registrar usuario
+                                    </button>
+                                </div>
+                                <p class="users-feedback" id="registrationFeedback" role="status" aria-live="polite" aria-atomic="true"></p>
+                            </form>
+                        </section>
+                    </div>
+                </section>
+
+                <section
+                    class="users-panel"
+                    id="panel-roles"
+                    role="tabpanel"
+                    aria-labelledby="tab-roles"
+                    data-user-panel="roles"
+                    hidden
+                >
+                    <section class="card users-roles-card">
+                        <header class="card__head users-panel-heading">
+                            <img src="../../assets/img/icons/escudo-naranja.svg" alt="">
+                            <h2>Jerarquía de roles en VÉRTIGO</h2>
+                        </header>
+                        <div class="users-role-grid">
+                            <article class="users-role-card users-role-card--owner">
+                                <h3><img src="../../assets/img/icons/corona.svg" alt=""> Propietario</h3>
+                                <p>Nivel máximo. Puede registrar y gestionar Administradores y Vendedores, y es el único que puede solicitar el restablecimiento de sus contraseñas.</p>
+                            </article>
+                            <article class="users-role-card users-role-card--admin">
+                                <h3><img src="../../assets/img/icons/escudo.svg" alt=""> Administrador</h3>
+                                <p>Puede registrar únicamente usuarios con rol Vendedor. No puede crear Propietarios o Administradores ni restablecer contraseñas mediante la función reservada al Propietario.</p>
+                            </article>
+                            <article class="users-role-card users-role-card--seller">
+                                <h3><img src="../../assets/img/icons/usuario.svg" alt=""> Vendedor</h3>
+                                <p>No tiene acceso a la gestión de usuarios ni puede registrar usuarios, modificar roles o administrar cuentas.</p>
+                            </article>
+                        </div>
+                        <p class="users-security-note">
+                            La autorización efectiva debe validarse en el Backend; esta interfaz no protege operaciones.
+                        </p>
+                    </section>
+                </section>
+
+                <section
+                    class="users-panel"
+                    id="panel-history"
+                    role="tabpanel"
+                    aria-labelledby="tab-history"
+                    data-user-panel="history"
+                    hidden
+                >
+                    <section class="card users-pending-card">
+                        <header class="card__head users-panel-heading">
+                            <img src="../../assets/img/icons/reloj.svg" alt="">
+                            <h2>Historial de usuarios</h2>
+                        </header>
+                        <p>No hay una fuente de historial ni tipos de eventos aprobados para mostrar. El contenido quedará disponible tras definir el contrato y su origen.</p>
+                    </section>
+                </section>
+
+                <section
+                    class="users-panel"
+                    id="panel-recovery"
+                    role="tabpanel"
+                    aria-labelledby="tab-recovery"
+                    data-user-panel="recovery"
+                    hidden
+                >
+                    <section class="card users-pending-card">
+                        <header class="card__head users-panel-heading">
+                            <img src="../../assets/img/icons/candado.svg" alt="">
+                            <h2>Recuperación de contraseña</h2>
+                        </header>
+                        <p>Función reservada al Propietario y pendiente del contrato de Backend. No se generan, almacenan ni envían contraseñas desde esta interfaz.</p>
+                        <div class="users-recovery-controls">
+                            <label for="recoveryAccount">Cuenta</label>
+                            <select id="recoveryAccount" disabled aria-describedby="recoveryNote">
+                                <option>Usuarios disponibles tras la integración</option>
+                            </select>
+                            <button type="button" class="users-button users-button--secondary" disabled>
+                                Solicitar restablecimiento
+                            </button>
+                        </div>
+                        <p class="users-list-note" id="recoveryNote">El mecanismo, entrega de contraseña temporal y cambio obligatorio deben definirse e implementarse en Backend.</p>
+                    </section>
+                </section>
+
+                <footer class="users-footer">
+                    <span>VÉRTIGO</span>
+                    <span>Administración de usuarios · Datos pendientes de integración</span>
+                </footer>
+            </main>
+        </div>
+    </div>
+</body>
+</html>

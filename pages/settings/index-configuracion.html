@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Datos del negocio de VÉRTIGO para el Propietario">
+    <title>Datos del negocio | VÉRTIGO</title>
+
+    <link rel="icon" type="image/svg+xml" href="../../assets/img/branding/favicon.svg">
+    <link rel="stylesheet" href="../../css/base/variables.css">
+    <link rel="stylesheet" href="../../css/base/reset.css">
+    <link rel="stylesheet" href="../../css/base/typography.css">
+    <link rel="stylesheet" href="../../css/components/cards.css">
+    <link rel="stylesheet" href="../../css/components/notifications.css">
+    <link rel="stylesheet" href="../../css/layouts/sidebar.css">
+    <link rel="stylesheet" href="../../css/layouts/header.css">
+    <link rel="stylesheet" href="../../css/layouts/dashboard.css">
+    <link rel="stylesheet" href="../../css/pages/dashboard.css">
+    <link rel="stylesheet" href="../../css/pages/configuracion.css">
+    <script type="module" src="../../js/components/sessionGuard.js"></script>
+    <script type="module" src="../../js/views/configuracion.js"></script>
+</head>
+<body class="settings-page" hidden>
+    <div class="app">
+        <aside class="sidebar" id="sidebar">
+            <a class="brand" href="../dashboards/index-propietario.html" aria-label="VÉRTIGO, Dashboard Propietario">
+                <img src="../../assets/img/branding/logo-v.svg" alt="Logotipo VÉRTIGO">
+                <span class="brand__text">
+                    <strong>VÉRTIGO</strong>
+                    <small>SISTEMA DE GESTIÓN</small>
+                </span>
+            </a>
+
+            <nav class="nav" aria-label="Navegación principal">
+                <a href="../dashboards/index-propietario.html">
+                    <img src="../../assets/img/icons/inicio.svg" alt="">
+                    <span>Dashboard</span>
+                </a>
+                <a href="../sales/index-ventas.html?role=propietario">
+                    <img src="../../assets/img/icons/carrito.svg" alt="">
+                    <span>Ventas</span>
+                </a>
+                <a href="../inventory/index-inventario.html?role=propietario">
+                    <img src="../../assets/img/icons/inventario-dashboard.svg" alt="">
+                    <span>Inventario</span>
+                </a>
+                <a href="../purchases/index-compras.html?role=propietario">
+                    <img src="../../assets/img/icons/compras.svg" alt="">
+                    <span>Compras</span>
+                </a>
+                <a href="../products/index-productos.html?role=propietario">
+                    <img src="../../assets/img/icons/productos.svg" alt="">
+                    <span>Productos</span>
+                </a>
+                <a href="../categories/index-categorias.html?role=propietario">
+                    <img src="../../assets/img/icons/categorias.svg" alt="">
+                    <span>Categorías</span>
+                </a>
+                <a href="../suppliers/index-proveedores.html?role=propietario">
+                    <img src="../../assets/img/icons/proveedores.svg" alt="">
+                    <span>Proveedores</span>
+                </a>
+                <a href="../users/index-usuarios.html">
+                    <img src="../../assets/img/icons/usuarios-blanco.svg" alt="">
+                    <span>Usuarios</span>
+                </a>
+                <a href="../reports/index-reportes.html?role=propietario">
+                    <img src="../../assets/img/icons/reportes.svg" alt="">
+                    <span>Reportes</span>
+                </a>
+                <a href="../audit/index-auditoria.html">
+                    <img src="../../assets/img/icons/auditoria.svg" alt="">
+                    <span>Auditoría</span>
+                </a>
+                <a href="./index-configuracion.html" class="active" aria-current="page">
+                    <img src="../../assets/img/icons/configuracion.svg" alt="">
+                    <span>Configuración</span>
+                </a>
+            </nav>
+
+            <div class="sidebar__banner" role="img" aria-label="Ambientación de VÉRTIGO"></div>
+            <div class="clock">
+                <img src="../../assets/img/icons/reloj.svg" alt="">
+                <div>
+                    <strong>--:--</strong>
+                    <span>Fecha no disponible</span>
+                </div>
+            </div>
+            <div class="account">
+                <span class="avatar avatar--orange">
+                    <img src="../../assets/img/icons/usuario-blanco.svg" alt="">
+                </span>
+                <div class="account__text">
+                    <strong>Propietario</strong>
+                    <span>Usuario sin conectar</span>
+                </div>
+                <img class="account__arrow" src="../../assets/img/icons/chevron-abajo.svg" alt="">
+            </div>
+        </aside>
+
+        <div class="main">
+            <header class="topbar">
+                <button
+                    type="button"
+                    class="icon-btn menu-btn"
+                    id="menuBtn"
+                    aria-label="Abrir menú"
+                    aria-expanded="false"
+                    aria-controls="sidebar"
+                >
+                    <img src="../../assets/img/icons/menu.svg" alt="">
+                </button>
+
+                <div class="topbar__right">
+                    <span class="online">
+                        <i class="dot" aria-hidden="true"></i>
+                        Datos del negocio pendientes de integración
+                    </span>
+                    <span class="topbar__sep" aria-hidden="true"></span>
+
+                    <div class="notification-menu">
+                        <button
+                            type="button"
+                            class="icon-btn bell"
+                            id="notificationBtn"
+                            aria-label="Notificaciones"
+                            aria-expanded="false"
+                            aria-controls="notificationPanel"
+                        >
+                            <img src="../../assets/img/icons/campana.svg" alt="">
+                        </button>
+                        <section
+                            class="notification-panel"
+                            id="notificationPanel"
+                            aria-labelledby="notificationTitle"
+                            hidden
+                        >
+                            <div class="notification-panel__header">
+                                <h2 id="notificationTitle">Notificaciones</h2>
+                            </div>
+                            <ul class="notification-list" aria-live="polite">
+                                <li class="notification-item">
+                                    <div class="notification-item__content">
+                                        <p>Las notificaciones estarán disponibles cuando exista una integración aprobada.</p>
+                                    </div>
+                                </li>
+                            </ul>
+                        </section>
+                    </div>
+
+                    <span class="topbar__sep" aria-hidden="true"></span>
+                    <div class="profile">
+                        <span class="avatar avatar--gray">
+                            <img src="../../assets/img/icons/usuario-gris.svg" alt="">
+                        </span>
+                        <div class="profile__text">
+                            <strong>Usuario</strong>
+                            <span>Propietario</span>
+                        </div>
+                        <img class="profile__arrow" src="../../assets/img/icons/chevron-abajo.svg" alt="">
+                    </div>
+                </div>
+            </header>
+
+            <main class="content settings-content">
+                <section class="hero settings-hero" aria-labelledby="settingsTitle">
+                    <div class="hero__welcome">
+                        <img src="../../assets/img/icons/configuracion.svg" alt="">
+                        <h1 id="settingsTitle">Datos del negocio</h1>
+                        <p>Información identificativa y de contacto</p>
+                    </div>
+                    <div class="hero__claim">
+                        <p>Configuración</p>
+                        <p class="hero__brand">VÉRTIGO</p>
+                    </div>
+                </section>
+
+                <section class="card business-card" aria-labelledby="businessDataTitle">
+                    <header class="card__head business-card__heading">
+                        <img src="../../assets/img/icons/usuarios-naranja.svg" alt="">
+                        <h2 id="businessDataTitle">Datos del negocio</h2>
+                        <span class="business-owner-badge">Propietario</span>
+                    </header>
+
+                    <section class="business-read" id="businessReadMode" aria-label="Consulta de datos del negocio">
+                        <p class="business-note" id="businessReadStatus" role="status">
+                            La información se mostrará cuando exista una fuente aprobada. No hay datos consultados.
+                        </p>
+
+                        <dl class="business-read-grid">
+                            <div class="business-read-field">
+                                <dt>Nombre comercial <span>Obligatorio</span></dt>
+                                <dd>Pendiente de consulta</dd>
+                            </div>
+                            <div class="business-read-field">
+                                <dt>Razón social <span>Opcional</span></dt>
+                                <dd>Pendiente de consulta</dd>
+                            </div>
+                            <div class="business-read-field">
+                                <dt>NIT <span>Opcional</span></dt>
+                                <dd>Pendiente de consulta</dd>
+                            </div>
+                            <div class="business-read-field">
+                                <dt>Dirección <span>Obligatorio</span></dt>
+                                <dd>Pendiente de consulta</dd>
+                            </div>
+                            <div class="business-read-field">
+                                <dt>Teléfono <span>Obligatorio</span></dt>
+                                <dd>Pendiente de consulta</dd>
+                            </div>
+                            <div class="business-read-field">
+                                <dt>Correo electrónico <span>Obligatorio</span></dt>
+                                <dd>Pendiente de consulta</dd>
+                            </div>
+                        </dl>
+
+                        <button type="button" class="settings-button settings-button--primary" id="editBusinessButton">
+                            Editar datos
+                        </button>
+                    </section>
+
+                    <form id="businessForm" class="business-form" novalidate hidden>
+                        <p class="business-note">
+                            No hay datos cargados. Los valores ingresados serán borradores y no reemplazan información guardada.
+                        </p>
+
+                        <div class="business-form-grid">
+                            <div class="settings-field">
+                                <label for="businessName">Nombre comercial <span>Obligatorio</span></label>
+                                <input
+                                    type="text"
+                                    id="businessName"
+                                    name="businessName"
+                                    autocomplete="organization"
+                                    required
+                                    aria-describedby="businessNameError"
+                                >
+                                <p class="field-error" id="businessNameError"></p>
+                            </div>
+
+                            <div class="settings-field">
+                                <label for="legalName">Razón social <span>Opcional</span></label>
+                                <input
+                                    type="text"
+                                    id="legalName"
+                                    name="legalName"
+                                    autocomplete="organization"
+                                    aria-describedby="legalNameError"
+                                >
+                                <p class="field-error" id="legalNameError"></p>
+                            </div>
+
+                            <div class="settings-field">
+                                <label for="businessNit">NIT <span>Opcional</span></label>
+                                <input
+                                    type="text"
+                                    id="businessNit"
+                                    name="nit"
+                                    aria-describedby="businessNitError"
+                                >
+                                <p class="field-error" id="businessNitError"></p>
+                            </div>
+
+                            <div class="settings-field">
+                                <label for="businessAddress">Dirección <span>Obligatorio</span></label>
+                                <input
+                                    type="text"
+                                    id="businessAddress"
+                                    name="address"
+                                    autocomplete="street-address"
+                                    required
+                                    aria-describedby="businessAddressError"
+                                >
+                                <p class="field-error" id="businessAddressError"></p>
+                            </div>
+
+                            <div class="settings-field">
+                                <label for="businessPhone">Teléfono <span>Obligatorio</span></label>
+                                <input
+                                    type="tel"
+                                    id="businessPhone"
+                                    name="phone"
+                                    autocomplete="tel"
+                                    required
+                                    aria-describedby="businessPhoneError"
+                                >
+                                <p class="field-error" id="businessPhoneError"></p>
+                            </div>
+
+                            <div class="settings-field">
+                                <label for="businessEmail">Correo electrónico <span>Obligatorio</span></label>
+                                <input
+                                    type="email"
+                                    id="businessEmail"
+                                    name="email"
+                                    autocomplete="email"
+                                    required
+                                    aria-describedby="businessEmailError"
+                                >
+                                <p class="field-error" id="businessEmailError"></p>
+                            </div>
+                        </div>
+
+                        <p class="form-feedback form-feedback--error" id="businessValidationSummary" role="alert" hidden></p>
+                        <p class="form-feedback form-feedback--pending" id="businessSaveNotice" role="status" hidden></p>
+
+                        <div class="business-form-actions">
+                            <button type="button" class="settings-button settings-button--secondary" id="cancelBusinessEdit">
+                                Cancelar
+                            </button>
+                            <button type="submit" class="settings-button settings-button--primary">
+                                Guardar
+                            </button>
+                        </div>
+                    </form>
+                </section>
+
+                <section class="business-dependencies" aria-label="Dependencias de integración">
+                    <article class="card business-dependency">
+                        <img src="../../assets/img/icons/info.svg" alt="">
+                        <div>
+                            <h2>Persistencia pendiente</h2>
+                            <p>Guardar valida los campos, pero no persiste ni envía cambios. Aún no existe un mecanismo aprobado.</p>
+                        </div>
+                    </article>
+                    <article class="card business-dependency">
+                        <img src="../../assets/img/icons/auditoria.svg" alt="">
+                        <div>
+                            <h2>Registro en auditoría</h2>
+                            <p>La integración Backend deberá registrar cada modificación confirmada de los datos del negocio.</p>
+                        </div>
+                    </article>
+                </section>
+            </main>
+        </div>
+    </div>
+</body>
+</html>

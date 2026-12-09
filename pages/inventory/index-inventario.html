@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Consulta y gestión de inventario de VÉRTIGO">
+    <title>Inventario | VÉRTIGO</title>
+
+    <link rel="icon" type="image/svg+xml" href="../../assets/img/branding/favicon.svg">
+    <link rel="stylesheet" href="../../css/base/variables.css">
+    <link rel="stylesheet" href="../../css/base/reset.css">
+    <link rel="stylesheet" href="../../css/base/typography.css">
+    <link rel="stylesheet" href="../../css/components/cards.css">
+    <link rel="stylesheet" href="../../css/components/notifications.css">
+    <link rel="stylesheet" href="../../css/layouts/sidebar.css">
+    <link rel="stylesheet" href="../../css/layouts/header.css">
+    <link rel="stylesheet" href="../../css/layouts/dashboard.css">
+    <link rel="stylesheet" href="../../css/pages/dashboard.css">
+    <link rel="stylesheet" href="../../css/pages/inventario.css">
+    <script type="module" src="../../js/components/sessionGuard.js"></script>
+    <script type="module" src="../../js/views/inventario.js"></script>
+</head>
+<body class="inventory-page" hidden>
+    <div class="app">
+        <aside class="sidebar" id="sidebar">
+            <a class="brand" id="dashboardBrand" href="../dashboards/index-propietario.html" aria-label="VERTIGO">
+                <img src="../../assets/img/branding/logo-v.svg" alt="Logotipo VÉRTIGO">
+                <span class="brand__text">
+                    <strong>VERTIGO</strong>
+                    <small>SISTEMA DE GESTIÓN</small>
+                </span>
+            </a>
+            <nav class="nav" id="inventoryNav" aria-label="Navegación principal">
+                <a href="./index-inventario.html" class="active" aria-current="page">
+                    <img src="../../assets/img/icons/inventario-dashboard.svg" alt="">
+                    <span>Inventario</span>
+                </a>
+            </nav>
+            <div class="sidebar__banner" role="img" aria-label="Ambientación de VÉRTIGO"></div>
+            <div class="clock">
+                <img src="../../assets/img/icons/reloj.svg" alt="">
+                <div>
+                    <strong>--:--</strong>
+                    <span>Fecha no disponible</span>
+                </div>
+            </div>
+            <div class="account">
+                <span class="avatar avatar--orange">
+                    <img src="../../assets/img/icons/usuario-blanco.svg" alt="">
+                </span>
+                <div class="account__text">
+                    <strong id="sidebarRole">Rol no disponible</strong>
+                    <span>Contexto de sesión pendiente</span>
+                </div>
+                <img class="account__arrow" src="../../assets/img/icons/chevron-abajo.svg" alt="">
+            </div>
+        </aside>
+
+        <div class="main">
+            <header class="topbar">
+                <button
+                    type="button"
+                    class="icon-btn menu-btn"
+                    id="menuBtn"
+                    aria-label="Abrir menú"
+                    aria-expanded="false"
+                    aria-controls="sidebar"
+                >
+                    <img src="../../assets/img/icons/menu.svg" alt="">
+                </button>
+                <div class="topbar__right">
+                    <span class="online">
+                        <i class="dot" aria-hidden="true"></i>
+                        Datos de inventario pendientes
+                    </span>
+                    <span class="topbar__sep" aria-hidden="true"></span>
+                    <div class="notification-menu">
+                        <button
+                            type="button"
+                            class="icon-btn bell"
+                            id="notificationBtn"
+                            aria-label="Notificaciones"
+                            aria-expanded="false"
+                            aria-controls="notificationPanel"
+                        >
+                            <img src="../../assets/img/icons/campana.svg" alt="">
+                        </button>
+                        <section
+                            class="notification-panel"
+                            id="notificationPanel"
+                            aria-labelledby="notificationTitle"
+                            hidden
+                        >
+                            <div class="notification-panel__header">
+                                <h2 id="notificationTitle">Notificaciones</h2>
+                            </div>
+                            <ul class="notification-list" aria-live="polite">
+                                <li class="notification-item">
+                                    <div class="notification-item__content">
+                                        <p>Las notificaciones de inventario estarán disponibles cuando exista una integración aprobada.</p>
+                                    </div>
+                                </li>
+                            </ul>
+                        </section>
+                    </div>
+                    <span class="topbar__sep" aria-hidden="true"></span>
+                    <div class="profile">
+                        <span class="avatar avatar--gray">
+                            <img src="../../assets/img/icons/usuario-gris.svg" alt="">
+                        </span>
+                        <div class="profile__text">
+                            <strong>Usuario</strong>
+                            <span id="profileRole">Rol no disponible</span>
+                        </div>
+                        <img class="profile__arrow" src="../../assets/img/icons/chevron-abajo.svg" alt="">
+                    </div>
+                </div>
+            </header>
+
+            <main class="content inventory-content">
+                <section class="hero inventory-hero" aria-labelledby="inventoryTitle">
+                    <div class="hero__welcome">
+                        <img src="../../assets/img/icons/inventario-dashboard.svg" alt="">
+                        <h1 id="inventoryTitle">Inventario</h1>
+                        <p id="inventoryDescription">Gestión y control de existencias</p>
+                    </div>
+                    <div class="hero__claim">
+                        <p id="inventoryRoleHeading">Contexto de rol pendiente</p>
+                        <p class="hero__brand">VÉRTIGO</p>
+                    </div>
+                </section>
+
+                <p class="inventory-role-note" id="roleContextNote" aria-live="polite">
+                    El inventario requiere una fuente de datos e integración aprobadas.
+                </p>
+
+                <section class="inventory-kpis" aria-label="Indicadores del inventario">
+                    <article class="card kpi inventory-kpi">
+                        <header>
+                            <span class="ico-box">
+                                <img src="../../assets/img/icons/caja-naranja.svg" alt="">
+                            </span>
+                            <h2>Total de productos</h2>
+                        </header>
+                        <p class="kpi__value" id="totalProductCount">—</p>
+                        <p class="kpi__meta">Pendiente de consulta</p>
+                    </article>
+                    <article class="card kpi inventory-kpi">
+                        <header>
+                            <span class="ico-box">
+                                <img src="../../assets/img/icons/capas-naranja.svg" alt="">
+                            </span>
+                            <h2 id="availableProductsLabel">Disponibles</h2>
+                        </header>
+                        <p class="kpi__value" id="availableProductCount">—</p>
+                        <p class="kpi__meta">Criterio y datos pendientes</p>
+                    </article>
+                    <article class="card kpi inventory-kpi">
+                        <header>
+                            <span class="ico-box">
+                                <img src="../../assets/img/icons/alerta-naranja.svg" alt="">
+                            </span>
+                            <h2>Stock bajo</h2>
+                        </header>
+                        <p class="kpi__value" id="lowStockCount">—</p>
+                        <p class="kpi__meta">Umbral pendiente de aprobación</p>
+                    </article>
+                    <article class="card kpi inventory-kpi">
+                        <header>
+                            <span class="ico-box">
+                                <img src="../../assets/img/icons/alerta.svg" alt="">
+                            </span>
+                            <h2>Agotados</h2>
+                        </header>
+                        <p class="kpi__value" id="outOfStockCount">—</p>
+                        <p class="kpi__meta">Pendiente de consulta</p>
+                    </article>
+                </section>
+
+                <section
+                    class="card inventory-actions"
+                    id="inventoryManagementActions"
+                    aria-label="Acciones de inventario"
+                    data-inventory-manager
+                    hidden
+                >
+                    <button
+                        type="button"
+                        class="inventory-action inventory-action--entry"
+                        disabled
+                        title="Pendiente de reglas y contrato aprobados"
+                    >
+                        <img src="../../assets/img/icons/mas-circulo-naranja.svg" alt="">
+                        Registrar entrada
+                    </button>
+                    <button
+                        type="button"
+                        class="inventory-action inventory-action--exit"
+                        disabled
+                        title="Pendiente de reglas y contrato aprobados"
+                    >
+                        <img src="../../assets/img/icons/flecha-naranja.svg" alt="">
+                        Registrar salida
+                    </button>
+                    <button
+                        type="button"
+                        class="inventory-action inventory-action--adjust"
+                        disabled
+                        title="Pendiente de motivos, permisos y contrato aprobados"
+                    >
+                        <img src="../../assets/img/icons/alerta-naranja.svg" alt="">
+                        Ajuste de inventario
+                    </button>
+                    <button type="button" class="inventory-action" id="viewInventoryMovements">
+                        <img src="../../assets/img/icons/grafico-barras-naranja.svg" alt="">
+                        Ver movimientos
+                    </button>
+                    <p class="inventory-action-note">
+                        Entradas, salidas y ajustes permanecen deshabilitados hasta contar con reglas, permisos y contratos aprobados.
+                    </p>
+                </section>
+
+                <form class="card inventory-filters" id="inventoryFilters">
+                    <label class="inventory-sr-only" for="inventorySearch">
+                        Buscar producto por nombre, código SKU o categoría
+                    </label>
+                    <input
+                        type="search"
+                        id="inventorySearch"
+                        name="search"
+                        placeholder="Buscar por nombre, código (SKU) o categoría..."
+                        autocomplete="off"
+                    >
+                    <label class="inventory-sr-only" for="inventoryCategory">
+                        Filtrar por categoría
+                    </label>
+                    <select id="inventoryCategory" name="category" disabled aria-describedby="inventoryFilterNote">
+                        <option value="">Categorías pendientes de catálogo aprobado</option>
+                    </select>
+                    <label class="inventory-sr-only" for="inventoryStatus">
+                        Filtrar por estado de inventario
+                    </label>
+                    <select id="inventoryStatus" name="status" disabled aria-describedby="inventoryFilterNote">
+                        <option value="">Estados pendientes de aprobación</option>
+                    </select>
+                    <button type="submit" class="inventory-filter-button">
+                        <img src="../../assets/img/icons/alerta-naranja.svg" alt="">
+                        Filtrar
+                    </button>
+                    <p class="inventory-filter-note" id="inventoryFilterNote">
+                        Categorías, estados y resultados requieren catálogos y criterios aprobados.
+                    </p>
+                    <p
+                        class="inventory-feedback"
+                        id="inventoryFilterFeedback"
+                        role="status"
+                        aria-live="polite"
+                        aria-atomic="true"
+                    ></p>
+                </form>
+
+                <div class="inventory-main-grid">
+                    <section class="card inventory-list-card" aria-labelledby="inventoryListTitle">
+                        <header class="card__head inventory-panel-heading">
+                            <img src="../../assets/img/icons/inventario-dashboard.svg" alt="">
+                            <h2 id="inventoryListTitle">Listado de productos (Inventario)</h2>
+                        </header>
+                        <p class="inventory-list-note" id="inventoryListNote" aria-live="polite">
+                            Sin conexión a una fuente aprobada; no se muestran productos de ejemplo.
+                        </p>
+                        <div
+                            class="inventory-table-scroll"
+                            role="region"
+                            aria-label="Listado de productos; desplazable horizontalmente"
+                            tabindex="0"
+                        >
+                            <table class="table inventory-table" id="inventoryProductTable">
+                                <caption class="inventory-sr-only">Productos y existencias del inventario</caption>
+                                <thead>
+                                    <tr>
+                                        <th scope="col">#</th>
+                                        <th scope="col">Código (SKU)</th>
+                                        <th scope="col">Producto</th>
+                                        <th scope="col">Categoría</th>
+                                        <th scope="col">Precio de venta</th>
+                                        <th scope="col">Stock</th>
+                                        <th scope="col">Estado</th>
+                                        <th scope="col" data-inventory-manager hidden>Acciones</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="inventoryTableBody">
+                                    <tr>
+                                        <td colspan="7" class="inventory-empty-cell">
+                                            No hay productos cargados; no se muestran registros de ejemplo.
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <footer class="inventory-list-footer">
+                            <span id="inventoryProductCount">— productos</span>
+                            <div class="inventory-pagination" aria-label="Paginación del inventario">
+                                <button type="button" disabled>‹ Anterior</button>
+                                <span aria-live="polite">—</span>
+                                <button type="button" disabled>Siguiente ›</button>
+                            </div>
+                        </footer>
+                    </section>
+
+                    <section class="card inventory-detail-card" aria-labelledby="inventoryDetailTitle">
+                        <header class="card__head inventory-panel-heading">
+                            <img src="../../assets/img/icons/info.svg" alt="">
+                            <h2 id="inventoryDetailTitle">Detalle del producto</h2>
+                        </header>
+                        <div class="inventory-detail-empty" id="inventoryDetailEmpty">
+                            <img src="../../assets/img/icons/productos.svg" alt="">
+                            <p>Selecciona un producto cuando exista un catálogo conectado.</p>
+                        </div>
+                        <div class="inventory-product-detail" id="inventoryProductDetail" hidden>
+                            <div class="inventory-product-image">
+                                <img src="../../assets/img/icons/productos.svg" alt="">
+                            </div>
+                            <dl class="inventory-detail-fields">
+                                <div><dt>Nombre</dt><dd id="detailProductName">—</dd></div>
+                                <div><dt>Código (SKU)</dt><dd id="detailProductSku">—</dd></div>
+                                <div><dt>Categoría</dt><dd id="detailProductCategory">—</dd></div>
+                                <div><dt>Precio de venta</dt><dd id="detailSalePrice">—</dd></div>
+                                <div><dt>Existencia actual</dt><dd id="detailCurrentStock">—</dd></div>
+                                <div><dt>Stock mínimo</dt><dd id="detailMinimumStock">—</dd></div>
+                                <div><dt>Stock máximo</dt><dd id="detailMaximumStock">—</dd></div>
+                            </dl>
+                        </div>
+                        <section
+                            class="inventory-level"
+                            id="inventoryLevel"
+                            aria-labelledby="inventoryLevelTitle"
+                            data-inventory-seller
+                            hidden
+                        >
+                            <header>
+                                <h3 id="inventoryLevelTitle">Nivel de inventario</h3>
+                                <span id="inventoryLevelValue">Pendiente</span>
+                            </header>
+                            <div class="inventory-level-track" aria-hidden="true">
+                                <span></span>
+                            </div>
+                            <p>Umbrales y cálculo pendientes de reglas aprobadas.</p>
+                        </section>
+                    </section>
+                </div>
+
+                <section
+                    class="inventory-movements-grid"
+                    id="inventoryMovements"
+                    aria-label="Movimientos de inventario"
+                    data-inventory-manager
+                    hidden
+                >
+                    <section class="card inventory-movements-card" aria-labelledby="inventoryMovementsTitle">
+                        <header class="card__head inventory-panel-heading">
+                            <img src="../../assets/img/icons/grafico-barras-naranja.svg" alt="">
+                            <h2 id="inventoryMovementsTitle">Movimientos de inventario</h2>
+                        </header>
+                        <p class="inventory-list-note">
+                            La consulta de movimientos está pendiente; no se muestran registros históricos ficticios.
+                        </p>
+                        <div
+                            class="inventory-table-scroll"
+                            role="region"
+                            aria-label="Movimientos de inventario; desplazable horizontalmente"
+                            tabindex="0"
+                        >
+                            <table class="table inventory-table inventory-movement-table">
+                                <caption class="inventory-sr-only">Historial de movimientos de inventario</caption>
+                                <thead>
+                                    <tr>
+                                        <th scope="col">Fecha y hora</th>
+                                        <th scope="col">Tipo de movimiento</th>
+                                        <th scope="col">Referencia</th>
+                                        <th scope="col">Cantidad</th>
+                                        <th scope="col">Stock resultante</th>
+                                        <th scope="col">Usuario</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td colspan="6" class="inventory-empty-cell">
+                                            Movimientos pendientes de integración aprobada.
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </section>
+
+                    <section class="card inventory-summary-card" aria-labelledby="inventorySummaryTitle">
+                        <header class="card__head inventory-panel-heading">
+                            <img src="../../assets/img/icons/capas-naranja.svg" alt="">
+                            <h2 id="inventorySummaryTitle">Resumen del producto</h2>
+                        </header>
+                        <dl class="inventory-summary">
+                            <div><dt>Entradas</dt><dd>—</dd></div>
+                            <div><dt>Salidas</dt><dd>—</dd></div>
+                            <div><dt>Ajustes</dt><dd>—</dd></div>
+                            <div class="inventory-summary-total"><dt>Existencia actual</dt><dd>—</dd></div>
+                        </dl>
+                        <p class="inventory-list-note">
+                            Periodo y reglas del resumen pendientes de definición.
+                        </p>
+                    </section>
+                </section>
+
+                <aside
+                    class="card inventory-scope-note"
+                    aria-label="Alcance del módulo Inventario"
+                    data-inventory-seller
+                    hidden
+                >
+                    <span class="inventory-info-icon" aria-hidden="true">i</span>
+                    <p>
+                        Este módulo es de solo consulta para el Vendedor. La gestión de entradas, salidas y ajustes corresponde a Propietario y Administrador.
+                        Aquí podrá verificar la disponibilidad antes de registrar una venta.
+                    </p>
+                </aside>
+
+                <footer class="inventory-footer">
+                    <span>VÉRTIGO</span>
+                    <span>Existencias pendientes de integración</span>
+                </footer>
+            </main>
+        </div>
+    </div>
+</body>
+</html>

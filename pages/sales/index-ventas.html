@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Punto de venta e historial de ventas de VÉRTIGO">
+    <title>Ventas | VÉRTIGO</title>
+
+    <link rel="icon" type="image/svg+xml" href="../../assets/img/branding/favicon.svg">
+    <link rel="stylesheet" href="../../css/base/variables.css">
+    <link rel="stylesheet" href="../../css/base/reset.css">
+    <link rel="stylesheet" href="../../css/base/typography.css">
+    <link rel="stylesheet" href="../../css/components/cards.css">
+    <link rel="stylesheet" href="../../css/components/notifications.css">
+    <link rel="stylesheet" href="../../css/layouts/sidebar.css">
+    <link rel="stylesheet" href="../../css/layouts/header.css">
+    <link rel="stylesheet" href="../../css/layouts/dashboard.css">
+    <link rel="stylesheet" href="../../css/pages/dashboard.css">
+    <link rel="stylesheet" href="../../css/pages/ventas.css">
+    <script type="module" src="../../js/components/sessionGuard.js"></script>
+    <script type="module" src="../../js/views/ventas.js"></script>
+</head>
+<body class="sales-page" hidden>
+    <div class="app">
+        <aside class="sidebar" id="sidebar">
+            <a class="brand" id="dashboardBrand" href="../dashboards/index-propietario.html" aria-label="VERTIGO">
+                <img src="../../assets/img/branding/logo-v.svg" alt="Logotipo VÉRTIGO">
+                <span class="brand__text">
+                    <strong>VERTIGO</strong>
+                    <small>SISTEMA DE GESTIÓN</small>
+                </span>
+            </a>
+            <nav class="nav" id="salesNav" aria-label="Navegación principal">
+                <a href="./index-ventas.html" class="active" aria-current="page">
+                    <img src="../../assets/img/icons/carrito.svg" alt="">
+                    <span>Ventas</span>
+                </a>
+            </nav>
+            <div class="sidebar__banner" role="img" aria-label="Ambientación de VÉRTIGO"></div>
+            <div class="clock">
+                <img src="../../assets/img/icons/reloj.svg" alt="">
+                <div>
+                    <strong>--:--</strong>
+                    <span>Fecha no disponible</span>
+                </div>
+            </div>
+            <div class="account">
+                <span class="avatar avatar--orange">
+                    <img src="../../assets/img/icons/usuario-blanco.svg" alt="">
+                </span>
+                <div class="account__text">
+                    <strong id="sidebarRole">Rol no disponible</strong>
+                    <span>Contexto de sesión pendiente</span>
+                </div>
+                <img class="account__arrow" src="../../assets/img/icons/chevron-abajo.svg" alt="">
+            </div>
+        </aside>
+
+        <div class="main">
+            <header class="topbar">
+                <button
+                    type="button"
+                    class="icon-btn menu-btn"
+                    id="menuBtn"
+                    aria-label="Abrir menú"
+                    aria-expanded="false"
+                    aria-controls="sidebar"
+                >
+                    <img src="../../assets/img/icons/menu.svg" alt="">
+                </button>
+                <div class="topbar__right">
+                    <span class="online">
+                        <i class="dot" aria-hidden="true"></i>
+                        Ventas pendientes de integración
+                    </span>
+                    <span class="topbar__sep" aria-hidden="true"></span>
+                    <div class="notification-menu">
+                        <button
+                            type="button"
+                            class="icon-btn bell"
+                            id="notificationBtn"
+                            aria-label="Notificaciones"
+                            aria-expanded="false"
+                            aria-controls="notificationPanel"
+                        >
+                            <img src="../../assets/img/icons/campana.svg" alt="">
+                        </button>
+                        <section
+                            class="notification-panel"
+                            id="notificationPanel"
+                            aria-labelledby="notificationTitle"
+                            hidden
+                        >
+                            <div class="notification-panel__header">
+                                <h2 id="notificationTitle">Notificaciones</h2>
+                            </div>
+                            <ul class="notification-list" aria-live="polite">
+                                <li class="notification-item">
+                                    <div class="notification-item__content">
+                                        <p>Las notificaciones de ventas estarán disponibles cuando exista una integración aprobada.</p>
+                                    </div>
+                                </li>
+                            </ul>
+                        </section>
+                    </div>
+                    <span class="topbar__sep" aria-hidden="true"></span>
+                    <div class="profile">
+                        <span class="avatar avatar--gray">
+                            <img src="../../assets/img/icons/usuario-gris.svg" alt="">
+                        </span>
+                        <div class="profile__text">
+                            <strong>Usuario</strong>
+                            <span id="profileRole">Rol no disponible</span>
+                        </div>
+                        <img class="profile__arrow" src="../../assets/img/icons/chevron-abajo.svg" alt="">
+                    </div>
+                </div>
+            </header>
+
+            <main class="content sales-content">
+                <section class="hero sales-hero" aria-labelledby="salesTitle">
+                    <div class="hero__welcome">
+                        <img src="../../assets/img/icons/carrito.svg" alt="">
+                        <h1 id="salesTitle">Nueva Venta (POS)</h1>
+                        <p id="salesDescription">Registrar venta de productos</p>
+                    </div>
+                    <div class="hero__claim">
+                        <p id="salesRoleHeading">Contexto de rol pendiente</p>
+                        <p class="hero__brand">VÉRTIGO</p>
+                    </div>
+                </section>
+
+                <p class="sales-role-note" id="roleContextNote" aria-live="polite">
+                    El contexto de rol no autoriza operaciones. El catálogo, los precios y las ventas requieren integración aprobada.
+                </p>
+
+                <nav class="sales-sections" id="salesSections" aria-label="Secciones de ventas">
+                    <button
+                        type="button"
+                        class="sales-section-button is-active"
+                        data-sales-tab="pos"
+                        aria-controls="salesPanelPos"
+                        aria-pressed="true"
+                    >
+                        <img src="../../assets/img/icons/carrito.svg" alt="">
+                        Punto de venta
+                    </button>
+                    <button
+                        type="button"
+                        class="sales-section-button"
+                        data-sales-tab="history"
+                        aria-controls="salesPanelHistory"
+                        aria-pressed="false"
+                    >
+                        <img src="../../assets/img/icons/ventas.svg" alt="">
+                        <span id="salesHistoryTabLabel">Historial de ventas</span>
+                    </button>
+                    <button
+                        type="button"
+                        class="sales-section-button"
+                        data-sales-tab="reports"
+                        data-global-only
+                        aria-controls="salesPanelReports"
+                        aria-pressed="false"
+                    >
+                        <img src="../../assets/img/icons/grafico-barras-naranja.svg" alt="">
+                        Reportes administrativos
+                    </button>
+                </nav>
+
+                <section
+                    class="sales-panel"
+                    id="salesPanelPos"
+                    data-sales-panel="pos"
+                    aria-labelledby="posTitle"
+                >
+                    <div class="pos-layout">
+                        <section class="card pos-catalog" aria-labelledby="posTitle">
+                            <header class="card__head sales-panel-heading">
+                                <img src="../../assets/img/icons/productos.svg" alt="">
+                                <h2 id="posTitle">Productos</h2>
+                            </header>
+                            <form class="pos-filters" id="posFilters">
+                                <label class="sales-sr-only" for="productSearch">
+                                    Buscar por nombre, código SKU o categoría
+                                </label>
+                                <input
+                                    type="search"
+                                    id="productSearch"
+                                    name="search"
+                                    placeholder="Buscar por nombre, código SKU o categoría..."
+                                    autocomplete="off"
+                                >
+                                <label class="sales-sr-only" for="productCategory">
+                                    Filtrar productos por categoría
+                                </label>
+                                <select id="productCategory" name="category" disabled aria-describedby="catalogNote">
+                                    <option value="">Categorías pendientes de catálogo aprobado</option>
+                                </select>
+                                <button type="submit" class="sales-filter-button">
+                                    <img src="../../assets/img/icons/alerta-naranja.svg" alt="">
+                                    Buscar
+                                </button>
+                                <p class="pos-filter-note" id="catalogNote">
+                                    El catálogo y las categorías requieren una fuente aprobada; no se muestran productos de ejemplo.
+                                </p>
+                                <p class="pos-feedback" id="catalogFeedback" role="status" aria-live="polite" aria-atomic="true"></p>
+                            </form>
+
+                            <div class="pos-product-grid" id="posProductGrid" aria-live="polite">
+                                <div class="pos-empty-state" id="catalogEmptyState">
+                                    <img src="../../assets/img/icons/productos.svg" alt="">
+                                    <h3>Catálogo pendiente de integración</h3>
+                                    <p>
+                                        Las tarjetas de producto, precios y disponibilidad aparecerán cuando exista una consulta aprobada.
+                                    </p>
+                                </div>
+                            </div>
+                        </section>
+
+                        <section class="card pos-cart" aria-labelledby="cartTitle">
+                            <header class="card__head sales-panel-heading pos-cart-heading">
+                                <img src="../../assets/img/icons/caja-naranja.svg" alt="">
+                                <h2 id="cartTitle">Detalle de la venta</h2>
+                                <span class="pos-sale-number">N.º de venta: pendiente</span>
+                            </header>
+                            <div
+                                class="sales-table-scroll"
+                                role="region"
+                                aria-label="Productos de la venta; desplazable horizontalmente"
+                                tabindex="0"
+                            >
+                                <table class="table sales-table pos-cart-table">
+                                    <caption class="sales-sr-only">Detalle de la venta actual</caption>
+                                    <thead>
+                                        <tr>
+                                            <th scope="col">#</th>
+                                            <th scope="col">Producto</th>
+                                            <th scope="col">Cantidad</th>
+                                            <th scope="col">P. unitario</th>
+                                            <th scope="col">Subtotal</th>
+                                            <th scope="col" aria-label="Acciones"></th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="cartItems">
+                                        <tr>
+                                            <td colspan="6" class="sales-empty-cell">
+                                                La venta está vacía. No se cargan productos ni importes ficticios.
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+
+                            <fieldset class="sales-discount" disabled>
+                                <label for="saleDiscount">Descuento</label>
+                                <input
+                                    type="text"
+                                    id="saleDiscount"
+                                    placeholder="Pendiente de reglas y autorización aprobadas"
+                                    aria-describedby="discountNote"
+                                >
+                                <p id="discountNote">
+                                    Los descuentos requieren reglas, límites y permisos aprobados; no se aplican automáticamente.
+                                </p>
+                            </fieldset>
+
+                            <dl class="sales-totals">
+                                <div><dt>Subtotal</dt><dd id="saleSubtotal">—</dd></div>
+                                <div><dt>Descuento</dt><dd id="saleDiscountTotal">—</dd></div>
+                                <div class="sales-grand-total"><dt>Total a pagar</dt><dd id="saleTotal">—</dd></div>
+                            </dl>
+
+                            <fieldset class="sales-payment" disabled>
+                                <legend>Método de pago</legend>
+                                <label class="sales-payment-cash">
+                                    <input type="radio" name="paymentMethod" value="cash" checked>
+                                    <img src="../../assets/img/icons/caja-naranja.svg" alt="">
+                                    Efectivo
+                                </label>
+                                <div class="sales-cash-fields">
+                                    <label for="cashReceived">Recibido</label>
+                                    <input
+                                        type="number"
+                                        id="cashReceived"
+                                        min="0"
+                                        step="1"
+                                        inputmode="decimal"
+                                        placeholder="Pendiente de integración"
+                                    >
+                                    <span>Cambio:</span>
+                                    <output id="cashChange" aria-live="polite">—</output>
+                                </div>
+                                <p>
+                                    El cambio requiere un total calculado a partir de productos y precios autorizados.
+                                </p>
+                            </fieldset>
+
+                            <div class="pos-sale-actions">
+                                <button
+                                    type="button"
+                                    class="sales-action sales-action--cancel"
+                                    id="cancelSale"
+                                    disabled
+                                    title="El carrito y las reglas de cancelación están pendientes"
+                                >
+                                    <img src="../../assets/img/icons/alerta.svg" alt="">
+                                    Cancelar venta
+                                </button>
+                                <button
+                                    type="button"
+                                    class="sales-action sales-action--finish"
+                                    id="finishSale"
+                                    disabled
+                                    title="Se requiere integración transaccional aprobada"
+                                >
+                                    <img src="../../assets/img/icons/escudo.svg" alt="">
+                                    Finalizar venta
+                                </button>
+                            </div>
+                            <p class="pos-pending-note" id="saleStatus" role="status" aria-live="polite">
+                                No se registrará ni confirmará una venta desde esta interfaz sin respuesta real del Backend.
+                            </p>
+                        </section>
+                    </div>
+
+                    <aside class="card sales-scope-note" aria-label="Reglas del Punto de Venta">
+                        <span class="sales-info-icon" aria-hidden="true">i</span>
+                        <p>
+                            La disponibilidad se consulta desde Inventario. La venta confirmada y su descuento de existencias corresponden al Backend;
+                            no se duplican movimientos de inventario.
+                        </p>
+                    </aside>
+                </section>
+
+                <section
+                    class="sales-panel"
+                    id="salesPanelHistory"
+                    data-sales-panel="history"
+                    aria-labelledby="salesHistoryTitle"
+                    hidden
+                >
+                    <section class="sales-history-kpis" aria-label="Indicadores del historial">
+                        <article class="card kpi sales-history-kpi">
+                            <header>
+                                <span class="ico-box">
+                                    <img src="../../assets/img/icons/ventas.svg" alt="">
+                                </span>
+                                <h2 id="salesCountLabel">Ventas registradas</h2>
+                            </header>
+                            <p class="kpi__value">—</p>
+                            <p class="kpi__meta">Datos y periodo pendientes</p>
+                        </article>
+                        <article class="card kpi sales-history-kpi">
+                            <header>
+                                <span class="ico-box">
+                                    <img src="../../assets/img/icons/grafico-barras-naranja.svg" alt="">
+                                </span>
+                                <h2 id="salesAmountLabel">Importe de ventas</h2>
+                            </header>
+                            <p class="kpi__value">—</p>
+                            <p class="kpi__meta">Definición e integración pendientes</p>
+                        </article>
+                    </section>
+
+                    <form class="card sales-history-filters" id="salesHistoryFilters">
+                        <label class="sales-sr-only" for="saleNumberSearch">Buscar por número de venta</label>
+                        <input
+                            type="search"
+                            id="saleNumberSearch"
+                            name="saleNumber"
+                            placeholder="Buscar por número de venta..."
+                            autocomplete="off"
+                        >
+                        <label class="sales-sr-only" for="saleSellerFilter">Filtrar por vendedor</label>
+                        <select id="saleSellerFilter" name="seller" data-global-only disabled>
+                            <option value="">Vendedores pendientes de catálogo aprobado</option>
+                        </select>
+                        <label class="sales-sr-only" for="saleStatusFilter">Filtrar por estado de venta</label>
+                        <select id="saleStatusFilter" name="status" disabled>
+                            <option value="">Estados pendientes de aprobación</option>
+                        </select>
+                        <label class="sales-date-filter" for="saleDateFrom">
+                            Fecha inicial
+                            <input type="date" id="saleDateFrom" name="dateFrom" disabled>
+                        </label>
+                        <label class="sales-date-filter" for="saleDateTo">
+                            Fecha final
+                            <input type="date" id="saleDateTo" name="dateTo" disabled>
+                        </label>
+                        <button type="submit" class="sales-filter-button">
+                            <img src="../../assets/img/icons/alerta-naranja.svg" alt="">
+                            Filtrar
+                        </button>
+                        <p class="sales-filter-note" id="historyFilterNote">
+                            Los filtros esperan una fuente de ventas, catálogo de vendedores, estados y criterios aprobados.
+                        </p>
+                        <p class="sales-feedback" id="historyFeedback" role="status" aria-live="polite" aria-atomic="true"></p>
+                    </form>
+
+                    <div class="sales-history-grid">
+                        <section class="card sales-history-card" aria-labelledby="salesHistoryTitle">
+                            <header class="card__head sales-panel-heading">
+                                <img src="../../assets/img/icons/ventas.svg" alt="">
+                                <h2 id="salesHistoryTitle">Historial de ventas</h2>
+                            </header>
+                            <p class="sales-history-note" id="salesHistoryNote">
+                                No hay ventas conectadas; no se muestran registros de ejemplo ni se ha consultado una fuente.
+                            </p>
+                            <div
+                                class="sales-table-scroll"
+                                role="region"
+                                aria-label="Historial de ventas; desplazable horizontalmente"
+                                tabindex="0"
+                            >
+                                <table class="table sales-table" id="salesHistoryTable">
+                                    <caption class="sales-sr-only">Historial de ventas</caption>
+                                    <thead>
+                                        <tr>
+                                            <th scope="col">N.º de venta</th>
+                                            <th scope="col" data-global-only>Vendedor</th>
+                                            <th scope="col">Fecha</th>
+                                            <th scope="col">Productos</th>
+                                            <th scope="col">Total</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="salesHistoryBody">
+                                        <tr>
+                                            <td colspan="5" class="sales-empty-cell">
+                                                Historial pendiente de integración aprobada.
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <footer class="sales-list-footer">
+                                <span id="salesHistoryCount">— ventas</span>
+                                <div class="sales-pagination" aria-label="Paginación del historial de ventas">
+                                    <button type="button" disabled>‹ Anterior</button>
+                                    <span aria-live="polite">—</span>
+                                    <button type="button" disabled>Siguiente ›</button>
+                                </div>
+                            </footer>
+                        </section>
+
+                        <section class="card sales-detail-card" aria-labelledby="saleDetailTitle">
+                            <header class="card__head sales-panel-heading">
+                                <img src="../../assets/img/icons/info.svg" alt="">
+                                <h2 id="saleDetailTitle">Detalle de la venta</h2>
+                            </header>
+                            <div class="sales-detail-empty" id="saleDetailEmpty">
+                                <img src="../../assets/img/icons/ventas.svg" alt="">
+                                <p>Selecciona una operación cuando el historial esté disponible.</p>
+                            </div>
+                            <div class="sales-detail-content" id="saleDetailContent" hidden>
+                                <p>Los productos, cantidades, precios y totales requieren información real del sistema.</p>
+                            </div>
+                            <p class="sales-detail-note">
+                                Las ventas confirmadas no se editan ni eliminan desde esta interfaz.
+                            </p>
+                        </section>
+                    </div>
+                </section>
+
+                <section
+                    class="sales-panel"
+                    id="salesPanelReports"
+                    data-sales-panel="reports"
+                    data-global-only
+                    aria-labelledby="salesReportsTitle"
+                    hidden
+                >
+                    <section class="card sales-reports-card">
+                        <header class="card__head sales-panel-heading">
+                            <img src="../../assets/img/icons/grafico-barras-naranja.svg" alt="">
+                            <h2 id="salesReportsTitle">Reportes administrativos de ventas</h2>
+                        </header>
+                        <p>
+                            Los indicadores, periodos, definiciones financieras y filtros administrativos requieren contratos y reglas aprobados.
+                            No se calculan totales ni se presentan gráficos con información ilustrativa.
+                        </p>
+                        <div class="sales-report-placeholders" aria-label="Indicadores pendientes">
+                            <article><span>Ventas globales</span><strong>—</strong></article>
+                            <article><span>Importes por periodo</span><strong>—</strong></article>
+                            <article><span>Reportes comparativos</span><strong>—</strong></article>
+                        </div>
+                    </section>
+                </section>
+
+                <footer class="sales-footer">
+                    <span>VÉRTIGO</span>
+                    <span>Ventas pendientes de integración</span>
+                </footer>
+            </main>
+        </div>
+    </div>
+</body>
+</html>

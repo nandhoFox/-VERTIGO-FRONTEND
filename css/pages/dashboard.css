@@ -177,6 +177,10 @@
     background: var(--bg-2);
 }
 
+.select:disabled {
+    cursor: not-allowed;
+}
+
 /* gráfica de ventas */
 
 .chart {

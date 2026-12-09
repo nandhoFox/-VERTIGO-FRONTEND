@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Administración de categorías de productos de VÉRTIGO">
+    <title>Categorías | VÉRTIGO</title>
+
+    <link rel="icon" type="image/svg+xml" href="../../assets/img/branding/favicon.svg">
+    <link rel="stylesheet" href="../../css/base/variables.css">
+    <link rel="stylesheet" href="../../css/base/reset.css">
+    <link rel="stylesheet" href="../../css/base/typography.css">
+    <link rel="stylesheet" href="../../css/components/cards.css">
+    <link rel="stylesheet" href="../../css/components/notifications.css">
+    <link rel="stylesheet" href="../../css/layouts/sidebar.css">
+    <link rel="stylesheet" href="../../css/layouts/header.css">
+    <link rel="stylesheet" href="../../css/layouts/dashboard.css">
+    <link rel="stylesheet" href="../../css/pages/dashboard.css">
+    <link rel="stylesheet" href="../../css/pages/categorias.css">
+    <script type="module" src="../../js/components/sessionGuard.js"></script>
+    <script type="module" src="../../js/views/categorias.js"></script>
+</head>
+<body class="categories-page" hidden>
+    <div class="app">
+        <aside class="sidebar" id="sidebar">
+            <a class="brand" id="dashboardBrand" href="../dashboards/index-propietario.html" aria-label="VERTIGO">
+                <img src="../../assets/img/branding/logo-v.svg" alt="Logotipo VÉRTIGO">
+                <span class="brand__text">
+                    <strong>VERTIGO</strong>
+                    <small>SISTEMA DE GESTIÓN</small>
+                </span>
+            </a>
+            <nav class="nav" id="categoryNav" aria-label="Navegación principal">
+                <a href="./index-categorias.html" class="active" aria-current="page">
+                    <img src="../../assets/img/icons/categorias.svg" alt="">
+                    <span>Categorías</span>
+                </a>
+            </nav>
+            <div class="sidebar__banner" role="img" aria-label="Ambientación de VÉRTIGO"></div>
+            <div class="clock">
+                <img src="../../assets/img/icons/reloj.svg" alt="">
+                <div>
+                    <strong>--:--</strong>
+                    <span>Fecha no disponible</span>
+                </div>
+            </div>
+            <div class="account">
+                <span class="avatar avatar--orange">
+                    <img src="../../assets/img/icons/usuario-blanco.svg" alt="">
+                </span>
+                <div class="account__text">
+                    <strong id="sidebarRole">Rol no disponible</strong>
+                    <span>Contexto de sesión pendiente</span>
+                </div>
+                <img class="account__arrow" src="../../assets/img/icons/chevron-abajo.svg" alt="">
+            </div>
+        </aside>
+
+        <div class="main">
+            <header class="topbar">
+                <button
+                    type="button"
+                    class="icon-btn menu-btn"
+                    id="menuBtn"
+                    aria-label="Abrir menú"
+                    aria-expanded="false"
+                    aria-controls="sidebar"
+                >
+                    <img src="../../assets/img/icons/menu.svg" alt="">
+                </button>
+                <div class="topbar__right">
+                    <span class="online">
+                        <i class="dot" aria-hidden="true"></i>
+                        Datos pendientes de integración
+                    </span>
+                    <span class="topbar__sep" aria-hidden="true"></span>
+                    <div class="notification-menu">
+                        <button
+                            type="button"
+                            class="icon-btn bell"
+                            id="notificationBtn"
+                            aria-label="Notificaciones"
+                            aria-expanded="false"
+                            aria-controls="notificationPanel"
+                        >
+                            <img src="../../assets/img/icons/campana.svg" alt="">
+                        </button>
+                        <section
+                            class="notification-panel"
+                            id="notificationPanel"
+                            aria-labelledby="notificationTitle"
+                            hidden
+                        >
+                            <div class="notification-panel__header">
+                                <h2 id="notificationTitle">Notificaciones</h2>
+                            </div>
+                            <ul class="notification-list" aria-live="polite">
+                                <li class="notification-item">
+                                    <div class="notification-item__content">
+                                        <p>Las notificaciones estarán disponibles cuando exista una integración aprobada.</p>
+                                    </div>
+                                </li>
+                            </ul>
+                        </section>
+                    </div>
+                    <span class="topbar__sep" aria-hidden="true"></span>
+                    <div class="profile">
+                        <span class="avatar avatar--gray">
+                            <img src="../../assets/img/icons/usuario-gris.svg" alt="">
+                        </span>
+                        <div class="profile__text">
+                            <strong>Usuario</strong>
+                            <span id="profileRole">Rol no disponible</span>
+                        </div>
+                        <img class="profile__arrow" src="../../assets/img/icons/chevron-abajo.svg" alt="">
+                    </div>
+                </div>
+            </header>
+
+            <main class="content categories-content">
+                <section class="hero categories-hero" aria-labelledby="categoriesTitle">
+                    <div class="hero__welcome">
+                        <img src="../../assets/img/icons/categorias.svg" alt="">
+                        <h1 id="categoriesTitle">Categorías</h1>
+                        <p>Administración de categorías de productos</p>
+                    </div>
+                    <div class="hero__claim">
+                        <p id="categoriesRoleHeading">Contexto de rol pendiente</p>
+                        <p class="hero__brand">VÉRTIGO</p>
+                    </div>
+                </section>
+
+                <p class="categories-role-note" id="roleContextNote" aria-live="polite">
+                    El contexto de rol no está disponible. Este módulo espera una integración aprobada.
+                </p>
+
+                <section class="categories-kpis" aria-label="Indicadores de categorías">
+                    <article class="card kpi category-kpi">
+                        <header>
+                            <span class="ico-box">
+                                <img src="../../assets/img/icons/categorias.svg" alt="">
+                            </span>
+                            <h2>Total de categorías</h2>
+                        </header>
+                        <p class="kpi__value">—</p>
+                        <p class="kpi__meta">Pendiente de fuente de datos</p>
+                    </article>
+                    <article class="card kpi category-kpi">
+                        <header>
+                            <span class="ico-box">
+                                <img src="../../assets/img/icons/escudo-naranja.svg" alt="">
+                            </span>
+                            <h2>Activas</h2>
+                        </header>
+                        <p class="kpi__value">—</p>
+                        <p class="kpi__meta">Pendiente de fuente de datos</p>
+                    </article>
+                    <article class="card kpi category-kpi">
+                        <header>
+                            <span class="ico-box">
+                                <img src="../../assets/img/icons/alerta-naranja.svg" alt="">
+                            </span>
+                            <h2>Inactivas</h2>
+                        </header>
+                        <p class="kpi__value">—</p>
+                        <p class="kpi__meta">Pendiente de fuente de datos</p>
+                    </article>
+                </section>
+
+                <section
+                    class="card category-actions"
+                    id="categoryManagementActions"
+                    aria-label="Acciones de categorías"
+                    hidden
+                >
+                    <button
+                        type="button"
+                        class="category-action category-action--create"
+                        disabled
+                        aria-describedby="categoryActionNote"
+                        title="Pendiente de permisos, esquema y contrato aprobados"
+                    >
+                        <span aria-hidden="true">+</span>
+                        Nueva categoría
+                    </button>
+                    <button
+                        type="button"
+                        class="category-action category-action--edit"
+                        disabled
+                        aria-describedby="categoryActionNote"
+                        title="Pendiente de permisos, esquema y contrato aprobados"
+                    >
+                        <img src="../../assets/img/icons/rayo-naranja.svg" alt="">
+                        Editar categoría
+                    </button>
+                    <button
+                        type="button"
+                        class="category-action category-action--status"
+                        disabled
+                        aria-describedby="categoryActionNote"
+                        title="Pendiente de reglas de negocio y permisos aprobados"
+                    >
+                        <img src="../../assets/img/icons/alerta-naranja.svg" alt="">
+                        Desactivar / Activar
+                    </button>
+                    <p class="category-action-note" id="categoryActionNote">
+                        Las operaciones esperan reglas de negocio, permisos por rol y contratos aprobados.
+                    </p>
+                </section>
+
+                <form class="card category-filters" id="categoryFilters">
+                    <label class="categories-sr-only" for="categorySearch">Buscar por nombre de categoría</label>
+                    <input
+                        type="search"
+                        id="categorySearch"
+                        name="search"
+                        placeholder="Buscar por nombre de categoría..."
+                        autocomplete="off"
+                        aria-describedby="categoryFilterNote"
+                    >
+                    <label class="categories-sr-only" for="categoryStatus">Filtrar por estado</label>
+                    <select id="categoryStatus" name="status" aria-describedby="categoryFilterNote">
+                        <option value="">Todos los estados</option>
+                        <option value="active">Activas</option>
+                        <option value="inactive">Inactivas</option>
+                    </select>
+                    <button type="submit" class="category-filter-button">
+                        <img src="../../assets/img/icons/alerta-naranja.svg" alt="">
+                        Filtrar
+                    </button>
+                    <p class="category-filter-note" id="categoryFilterNote">
+                        La búsqueda y el filtro quedan pendientes mientras no exista un catálogo aprobado.
+                    </p>
+                    <p
+                        class="category-feedback"
+                        id="categoryFeedback"
+                        role="status"
+                        aria-live="polite"
+                        aria-atomic="true"
+                    ></p>
+                </form>
+
+                <div class="categories-main-grid">
+                    <section class="card category-list-card" aria-labelledby="categoryListTitle">
+                        <header class="card__head category-panel-heading">
+                            <img src="../../assets/img/icons/categorias.svg" alt="">
+                            <h2 id="categoryListTitle">Listado de categorías</h2>
+                        </header>
+                        <p class="category-list-note" id="categoryListNote" aria-live="polite">
+                            El catálogo no está conectado; no se muestran registros de ejemplo ni se puede confirmar si existen categorías.
+                        </p>
+                        <div
+                            class="category-table-scroll"
+                            role="region"
+                            aria-label="Listado de categorías; desplazable horizontalmente"
+                            tabindex="0"
+                        >
+                            <table class="table category-table" id="categoryTable">
+                                <caption class="categories-sr-only">Catálogo de categorías</caption>
+                                <thead>
+                                    <tr>
+                                        <th scope="col">#</th>
+                                        <th scope="col">Categoría</th>
+                                        <th scope="col">Descripción</th>
+                                        <th scope="col">Estado</th>
+                                        <th scope="col">Productos</th>
+                                        <th scope="col" data-manager-only hidden>Acciones</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="categoryTableBody">
+                                    <tr>
+                                        <td colspan="6" class="category-empty-cell">
+                                            Pendiente de integración con una fuente aprobada de categorías.
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <footer class="category-list-footer">
+                            <span id="categoryCount">Total: —</span>
+                            <nav class="category-pagination" aria-label="Paginación del catálogo de categorías">
+                                <button type="button" id="previousPage" disabled>‹ Anterior</button>
+                                <span id="pageIndicator" aria-live="polite">—</span>
+                                <button type="button" id="nextPage" disabled>Siguiente ›</button>
+                            </nav>
+                        </footer>
+                    </section>
+
+                    <section class="card category-detail-card" aria-labelledby="categoryDetailTitle">
+                        <header class="card__head category-panel-heading">
+                            <img src="../../assets/img/icons/info.svg" alt="">
+                            <h2 id="categoryDetailTitle">Detalle de la categoría</h2>
+                        </header>
+                        <div class="category-detail-empty" id="categoryDetailEmpty">
+                            <img src="../../assets/img/icons/categorias.svg" alt="">
+                            <p>El detalle estará disponible cuando se conecte un catálogo aprobado.</p>
+                        </div>
+                        <div class="category-detail" id="categoryDetail" hidden>
+                            <dl class="category-detail-fields">
+                                <div><dt>Categoría</dt><dd data-category-field="name">—</dd></div>
+                                <div><dt>Estado</dt><dd data-category-field="status">—</dd></div>
+                                <div><dt>Productos asociados</dt><dd data-category-field="productsCount">—</dd></div>
+                                <div><dt>Fecha de creación</dt><dd data-category-field="createdAt">Pendiente de integración</dd></div>
+                                <div><dt>Creado por</dt><dd data-category-field="createdBy">Pendiente de integración</dd></div>
+                                <div><dt>Última actualización</dt><dd data-category-field="updatedAt">Pendiente de integración</dd></div>
+                                <div class="category-description"><dt>Descripción</dt><dd data-category-field="description">—</dd></div>
+                            </dl>
+                        </div>
+                    </section>
+                </div>
+
+                <aside class="card categories-info" aria-label="Información sobre categorías">
+                    <span class="categories-info-icon" aria-hidden="true">i</span>
+                    <div>
+                        <strong>Importante</strong>
+                        <p>
+                            Las categorías permiten organizar y clasificar los productos del sistema.
+                            Esta información se utiliza en los módulos de Productos, Inventario, Compras y Ventas.
+                        </p>
+                    </div>
+                </aside>
+
+                <footer class="categories-footer">
+                    <span>VÉRTIGO</span>
+                    <span>Catálogo de categorías pendiente de integración</span>
+                </footer>
+            </main>
+        </div>
+    </div>
+</body>
+</html>

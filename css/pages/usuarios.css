@@ -1,0 +1,664 @@
+.users-content {
+    gap: 14px;
+}
+
+.users-hero .hero__welcome > img {
+    filter: none;
+}
+
+.users-kpis {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.users-kpi {
+    min-width: 0;
+    min-height: 116px;
+    padding: 14px 16px;
+}
+
+.users-kpi header {
+    gap: 8px;
+    margin-bottom: 8px;
+}
+
+.users-kpi .ico-box {
+    width: 32px;
+    height: 32px;
+}
+
+.users-kpi .ico-box img {
+    width: 27px;
+    height: 27px;
+}
+
+.users-kpi h2 {
+    min-width: 0;
+    font-size: 13px;
+}
+
+.users-kpi .kpi__value {
+    font-size: 24px;
+}
+
+.users-kpi .kpi__meta {
+    font-size: 10px;
+    line-height: 1.4;
+}
+
+.users-tabs {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 8px;
+}
+
+.users-tab {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-width: 0;
+    min-height: 44px;
+    padding: 9px 10px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    color: var(--text);
+    background: linear-gradient(145deg, var(--surface), var(--bg-2));
+    font-size: 12px;
+    font-weight: 600;
+    text-align: center;
+    transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.users-tab img {
+    width: 22px;
+    height: 22px;
+    flex: none;
+    object-fit: contain;
+}
+
+.users-tab:hover,
+.users-tab:focus-visible {
+    border-color: var(--primary);
+}
+
+.users-tab.is-active {
+    border-color: var(--primary);
+    color: var(--text);
+    background: linear-gradient(100deg, var(--accent), var(--primary));
+}
+
+.users-tab.is-active img {
+    filter: brightness(0) invert(1);
+}
+
+.users-panel[hidden] {
+    display: none;
+}
+
+.users-main-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    align-items: start;
+    gap: 14px;
+}
+
+.users-list-card,
+.users-register-card,
+.users-roles-card,
+.users-pending-card {
+    min-width: 0;
+}
+
+.users-panel-heading {
+    min-width: 0;
+    gap: 9px;
+    margin-bottom: 12px;
+}
+
+.users-panel-heading > img {
+    width: 26px;
+    height: 26px;
+    flex: none;
+    object-fit: contain;
+}
+
+.users-panel-heading h2 {
+    min-width: 0;
+    font-size: 17px;
+    line-height: 1.3;
+}
+
+.users-search {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(125px, 0.52fr);
+    gap: 8px;
+    margin-bottom: 8px;
+}
+
+.users-search input,
+.users-search select,
+.users-field input,
+.users-field select,
+.users-recovery-controls select {
+    width: 100%;
+    min-width: 0;
+    min-height: 38px;
+    padding: 8px 10px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    color: var(--text);
+    background: var(--bg-2);
+    font-size: 12px;
+}
+
+.users-search input:focus-visible,
+.users-search select:focus-visible,
+.users-field input:focus-visible,
+.users-field select:focus-visible,
+.users-recovery-controls select:focus-visible,
+.users-button:focus-visible,
+.users-pagination button:focus-visible,
+.users-password-toggle:focus-visible {
+    outline: 2px solid var(--primary-hover);
+    outline-offset: 2px;
+}
+
+.users-search select option,
+.users-field select option {
+    color: var(--text);
+    background: var(--bg-2);
+}
+
+.users-list-note,
+.users-notice,
+.users-role-note,
+.users-security-note,
+.users-pending-card > p,
+.users-field small {
+    color: var(--text-2);
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+.users-list-note {
+    margin: 0 0 10px;
+}
+
+.users-table-scroll {
+    min-width: 0;
+    overflow-x: auto;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    scrollbar-color: var(--accent) var(--bg-2);
+}
+
+.users-table {
+    min-width: 550px;
+    margin: 0;
+}
+
+.users-table th {
+    padding: 10px 8px;
+    font-size: 11px;
+}
+
+.users-table td {
+    font-size: 11px;
+}
+
+.users-table td.user-role-badge {
+    font-weight: 600;
+}
+
+.users-table td.user-role-badge--propietario {
+    color: var(--primary-hover);
+}
+
+.users-table td.user-role-badge--administrador {
+    color: #38BDF8;
+}
+
+.users-table td.user-role-badge--vendedor {
+    color: #E879F9;
+}
+
+.users-table td.user-status {
+    font-weight: 600;
+}
+
+.users-table td.user-status--active {
+    color: var(--success);
+}
+
+.users-table td.user-status--inactive {
+    color: var(--error);
+}
+
+.users-table th:first-child,
+.users-table td:first-child {
+    width: 40px;
+    text-align: center;
+}
+
+.users-table th:nth-child(2),
+.users-table td:nth-child(2) {
+    width: 28%;
+}
+
+.users-table th:nth-child(3),
+.users-table td:nth-child(3) {
+    width: 20%;
+}
+
+.users-table th:nth-child(4),
+.users-table td:nth-child(4) {
+    width: 24%;
+}
+
+.users-table th:nth-child(5),
+.users-table td:nth-child(5) {
+    width: 18%;
+}
+
+.users-empty-cell {
+    padding: 22px 10px !important;
+    color: var(--text-2) !important;
+    text-align: center;
+    white-space: normal !important;
+}
+
+.users-list-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: 12px;
+    color: var(--text-2);
+    font-size: 11px;
+}
+
+.users-pagination {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.users-pagination button {
+    min-height: 30px;
+    padding: 5px 9px;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    color: var(--text);
+    background: var(--bg-2);
+    font-size: 11px;
+}
+
+.users-pagination button:disabled {
+    color: var(--text-2);
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+
+.users-notice {
+    margin: -2px 0 12px;
+    padding: 9px 10px;
+    border-left: 3px solid var(--info);
+    border-radius: 5px;
+    background: color-mix(in srgb, var(--info) 10%, transparent);
+}
+
+.users-form,
+.users-form-grid {
+    display: grid;
+    gap: 11px;
+}
+
+.users-form-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.users-field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+}
+
+.users-field label,
+.users-recovery-controls label {
+    color: var(--text);
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.users-field label span {
+    color: var(--primary-hover);
+}
+
+.users-field input[aria-invalid="true"] {
+    border-color: var(--error);
+}
+
+.users-field--password {
+    grid-column: 1 / -1;
+}
+
+.users-password-control {
+    display: flex;
+    align-items: center;
+    min-width: 0;
+}
+
+.users-password-control input {
+    border-radius: 8px 0 0 8px;
+}
+
+.users-password-toggle {
+    display: grid;
+    place-items: center;
+    width: 42px;
+    min-width: 42px;
+    height: 38px;
+    border: 1px solid var(--border);
+    border-left: 0;
+    border-radius: 0 8px 8px 0;
+    background: var(--bg-2);
+}
+
+.users-password-toggle img {
+    width: 20px;
+    height: 20px;
+}
+
+.users-field small {
+    font-size: 10px;
+}
+
+.users-role-note {
+    margin: 0;
+    padding: 9px 10px;
+    border: 1px solid var(--card-border);
+    border-radius: 8px;
+    background: color-mix(in srgb, var(--primary) 6%, transparent);
+}
+
+.users-form-actions {
+    display: grid;
+    grid-template-columns: minmax(100px, 0.7fr) minmax(0, 1.3fr);
+    gap: 8px;
+}
+
+.users-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-width: 0;
+    min-height: 40px;
+    padding: 8px 12px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    color: var(--text);
+    font-size: 12px;
+    font-weight: 600;
+    text-align: center;
+}
+
+.users-button img {
+    width: 19px;
+    height: 19px;
+    flex: none;
+    object-fit: contain;
+}
+
+.users-button--primary img {
+    filter: brightness(0) invert(1);
+}
+
+.users-button--primary {
+    border-color: var(--primary);
+    background: linear-gradient(100deg, var(--accent), var(--primary));
+}
+
+.users-button--secondary {
+    background: linear-gradient(145deg, var(--surface), var(--bg-2));
+}
+
+.users-button:hover:not(:disabled) {
+    filter: brightness(1.12);
+}
+
+.users-button:disabled {
+    color: var(--text-2);
+    cursor: not-allowed;
+    opacity: 0.65;
+}
+
+.users-feedback {
+    min-height: 18px;
+    margin: 0;
+    color: var(--info);
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+.users-feedback[data-state="error"] {
+    color: var(--error);
+}
+
+.users-role-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.users-role-card {
+    min-width: 0;
+    padding: 16px;
+    border: 1px solid var(--border);
+    border-top: 3px solid var(--primary);
+    border-radius: 10px;
+    background: var(--bg-2);
+}
+
+.users-role-card--admin {
+    border-top-color: #0EA5E9;
+}
+
+.users-role-card--seller {
+    border-top-color: #D946EF;
+}
+
+.users-role-card h3 {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin-bottom: 10px;
+    color: var(--text);
+    font-size: 15px;
+}
+
+.users-role-card h3 img {
+    width: 24px;
+    height: 24px;
+    object-fit: contain;
+}
+
+.users-role-card p,
+.users-security-note {
+    color: var(--text-2);
+    font-size: 12px;
+    line-height: 1.55;
+}
+
+.users-security-note {
+    margin: 14px 0 0;
+    padding-top: 12px;
+    border-top: 1px solid var(--border);
+}
+
+.users-pending-card {
+    max-width: 900px;
+}
+
+.users-pending-card > p {
+    font-size: 13px;
+}
+
+.users-recovery-controls {
+    display: grid;
+    grid-template-columns: 90px minmax(180px, 1fr) auto;
+    align-items: center;
+    gap: 10px;
+    margin: 16px 0 8px;
+}
+
+.users-footer {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 4px 2px;
+    border-top: 1px solid var(--border);
+    color: var(--text-2);
+    font-size: 11px;
+}
+
+.users-footer span:first-child {
+    color: var(--primary);
+    font-weight: 700;
+    letter-spacing: 0.12em;
+}
+
+.users-sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+@media (max-width: 1200px) {
+    .users-kpis {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .users-main-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+@media (max-width: 900px) {
+    .users-tabs {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .users-role-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .users-hero {
+        align-items: flex-start;
+        padding: 14px;
+    }
+
+    .users-hero .hero__welcome {
+        grid-template-columns: 28px minmax(0, 1fr);
+        column-gap: 8px;
+    }
+
+    .users-hero .hero__welcome h1 {
+        font-size: 22px;
+    }
+
+    .users-hero .hero__welcome p {
+        font-size: 12px;
+    }
+
+    .users-tabs {
+        gap: 6px;
+    }
+
+    .users-tab {
+        justify-content: flex-start;
+        min-height: 48px;
+        padding: 8px;
+        font-size: 11px;
+        text-align: left;
+    }
+
+    .users-tab img {
+        width: 19px;
+        height: 19px;
+    }
+
+    .users-search {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .users-list-card,
+    .users-register-card,
+    .users-roles-card,
+    .users-pending-card {
+        padding: 14px;
+    }
+
+    .users-list-footer,
+    .users-footer {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .users-form-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .users-field--password {
+        grid-column: auto;
+    }
+
+    .users-recovery-controls {
+        grid-template-columns: minmax(0, 1fr);
+        align-items: stretch;
+    }
+}
+
+@media (max-width: 360px) {
+    .users-kpis {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .users-tabs {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .users-tab {
+        justify-content: center;
+    }
+
+    .users-form-actions {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .users-list-footer {
+        gap: 8px;
+    }
+
+    .users-pagination {
+        width: 100%;
+        justify-content: space-between;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .users-tab {
+        transition: none;
+    }
+}

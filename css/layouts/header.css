@@ -19,33 +19,6 @@
 }
 
 
-/* botón de menú */
-
-.menu-btn {
-    position: relative;
-
-    display: grid;
-    place-items: center;
-
-    width: 40px;
-    height: 40px;
-
-    border-radius: 8px;
-    cursor: pointer;
-
-    transition: background 0.2s ease;
-}
-
-.menu-btn:hover {
-    background: rgba(255, 255, 255, 0.06);
-}
-
-.menu-btn img {
-    width: 26px;
-    height: 26px;
-}
-
-
 /* elementos de la cabecera */
 
 .topbar__right {
@@ -142,6 +115,20 @@
 
 
 /* adaptación a pantallas */
+
+/* el botón solo corresponde al sidebar móvil */
+
+@media (min-width: 761px) {
+
+    .menu-btn {
+        display: none;
+    }
+
+    .topbar__right {
+        margin-left: auto;
+    }
+
+}
 
 /* tablet */
 

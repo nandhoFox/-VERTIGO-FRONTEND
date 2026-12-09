@@ -3,6 +3,7 @@
 
 import { initSidebar } from "../components/sidebar.js";
 import { initNotifications } from "../components/header.js";
+import { initProtectedPage } from "../components/sessionGuard.js";
 
 
 /* inicialización de la vista */
@@ -21,4 +22,4 @@ function initPropietario() {
 
 /* inicio del dashboard */
 
-document.addEventListener("DOMContentLoaded", initPropietario);
+initProtectedPage(initPropietario);

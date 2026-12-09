@@ -10,10 +10,6 @@
     <link rel="stylesheet" href="../css/base/reset.css">
     <link rel="stylesheet" href="../css/base/typography.css">
 
-    <link rel="stylesheet" href="../css/components/buttons.css">
-    <link rel="stylesheet" href="../css/components/forms.css">
-    <link rel="stylesheet" href="../css/components/alerts.css">
-
     <link rel="stylesheet" href="../css/pages/login.css">
 </head>
 <body>
@@ -159,6 +155,30 @@
                         </button>
 
                     </form>
+
+                    <section id="sessionPanel" hidden aria-labelledby="sessionTitle">
+                        <h3 id="sessionTitle">Sesión activa</h3>
+                        <p id="sessionStatus" role="status"></p>
+                        <form id="changePasswordForm">
+                            <div class="field">
+                                <div class="field_body">
+                                    <label for="currentPassword">Contraseña actual</label>
+                                    <input id="currentPassword" type="password" autocomplete="current-password" required>
+                                </div>
+                            </div>
+                            <div class="field">
+                                <div class="field_body">
+                                    <label for="newPassword">Nueva contraseña</label>
+                                    <input id="newPassword" type="password" autocomplete="new-password" required>
+                                </div>
+                            </div>
+                            <p>Usa entre 12 y 128 caracteres. Puedes incluir espacios.</p>
+                            <button type="submit" class="btn-primary">Cambiar contraseña</button>
+                        </form>
+                        <div class="login_message" id="sessionMessage" role="alert" aria-live="polite"></div>
+                        <button type="button" class="btn-primary" id="logoutBtn">Cerrar sesión</button>
+                        <button type="button" class="btn-primary" id="logoutAllBtn">Cerrar todas las sesiones</button>
+                    </section>
 
                     <!--separador-->
                     <div class="login-card_separator"></div>

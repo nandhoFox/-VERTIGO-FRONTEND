@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta
+        name="description"
+        content="Consulta y preparación de reportes de VERTIGO"
+    >
+
+    <title>Reportes | VERTIGO</title>
+
+    <link rel="icon" type="image/svg+xml" href="../../assets/img/branding/favicon.svg">
+    <link rel="stylesheet" href="../../css/base/variables.css">
+    <link rel="stylesheet" href="../../css/base/reset.css">
+    <link rel="stylesheet" href="../../css/base/typography.css">
+    <link rel="stylesheet" href="../../css/components/cards.css">
+    <link rel="stylesheet" href="../../css/components/notifications.css">
+    <link rel="stylesheet" href="../../css/layouts/sidebar.css">
+    <link rel="stylesheet" href="../../css/layouts/header.css">
+    <link rel="stylesheet" href="../../css/layouts/dashboard.css">
+    <link rel="stylesheet" href="../../css/pages/dashboard.css">
+    <link rel="stylesheet" href="../../css/pages/reportes.css">
+
+    <script type="module" src="../../js/components/sessionGuard.js"></script>
+    <script type="module" src="../../js/views/reportes.js"></script>
+</head>
+
+<body class="reports-page" hidden>
+    <div class="app">
+        <aside class="sidebar" id="sidebar">
+            <a
+                class="brand"
+                id="reportsBrand"
+                aria-label="VERTIGO"
+            >
+                <img src="../../assets/img/branding/logo-v.svg" alt="Logotipo VERTIGO">
+                <span class="brand__text">
+                    <strong>VERTIGO</strong>
+                    <small>SISTEMA DE GESTIÓN</small>
+                </span>
+            </a>
+
+            <nav class="nav" aria-label="Navegación principal">
+                <a id="reportsDashboardLink" aria-disabled="true" tabindex="-1">
+                    <img src="../../assets/img/icons/inicio.svg" alt="">
+                    <span>Dashboard</span>
+                </a>
+                <a aria-disabled="true">
+                    <img src="../../assets/img/icons/carrito.svg" alt="">
+                    <span>Ventas</span>
+                </a>
+                <a aria-disabled="true">
+                    <img src="../../assets/img/icons/inventario-dashboard.svg" alt="">
+                    <span>Inventario</span>
+                </a>
+                <a aria-disabled="true">
+                    <img src="../../assets/img/icons/compras.svg" alt="">
+                    <span>Compras</span>
+                </a>
+                <a aria-disabled="true">
+                    <img src="../../assets/img/icons/productos.svg" alt="">
+                    <span>Productos</span>
+                </a>
+                <a aria-disabled="true">
+                    <img src="../../assets/img/icons/categorias.svg" alt="">
+                    <span>Categorías</span>
+                </a>
+                <a aria-disabled="true">
+                    <img src="../../assets/img/icons/proveedores.svg" alt="">
+                    <span>Proveedores</span>
+                </a>
+                <a aria-disabled="true">
+                    <img src="../../assets/img/icons/usuarios-blanco.svg" alt="">
+                    <span>Usuarios</span>
+                </a>
+                <a id="reportsNavLink" aria-disabled="true" tabindex="-1">
+                    <img src="../../assets/img/icons/reportes.svg" alt="">
+                    <span>Reportes</span>
+                </a>
+                <a aria-disabled="true">
+                    <img src="../../assets/img/icons/auditoria.svg" alt="">
+                    <span>Auditoría</span>
+                </a>
+                <a aria-disabled="true">
+                    <img src="../../assets/img/icons/configuracion.svg" alt="">
+                    <span>Configuración</span>
+                </a>
+            </nav>
+
+            <div
+                class="sidebar__banner"
+                role="img"
+                aria-label="Ambientación de VERTIGO"
+            ></div>
+
+            <div class="clock">
+                <img src="../../assets/img/icons/reloj.svg" alt="">
+                <div>
+                    <strong>--:--</strong>
+                    <span>Fecha no disponible</span>
+                </div>
+            </div>
+
+            <div class="account">
+                <span class="avatar avatar--orange">
+                    <img src="../../assets/img/icons/usuario-blanco.svg" alt="">
+                </span>
+                <div class="account__text">
+                    <strong id="reportsSidebarRole">Rol no disponible</strong>
+                    <span>Usuario sin conectar</span>
+                </div>
+                <img
+                    class="account__arrow"
+                    src="../../assets/img/icons/chevron-abajo.svg"
+                    alt=""
+                >
+            </div>
+        </aside>
+
+        <div class="main">
+            <header class="topbar">
+                <button
+                    type="button"
+                    class="icon-btn menu-btn"
+                    id="menuBtn"
+                    aria-label="Abrir menú"
+                    aria-expanded="false"
+                    aria-controls="sidebar"
+                >
+                    <img src="../../assets/img/icons/menu.svg" alt="">
+                </button>
+
+                <div class="topbar__right">
+                    <span class="online">
+                        <i class="dot" aria-hidden="true"></i>
+                        Datos pendientes de integración
+                    </span>
+                    <span class="topbar__sep" aria-hidden="true"></span>
+
+                    <div class="notification-menu">
+                        <button
+                            type="button"
+                            class="icon-btn bell"
+                            id="notificationBtn"
+                            aria-label="Notificaciones"
+                            aria-expanded="false"
+                            aria-controls="notificationPanel"
+                        >
+                            <img src="../../assets/img/icons/campana.svg" alt="">
+                        </button>
+
+                        <section
+                            class="notification-panel"
+                            id="notificationPanel"
+                            aria-labelledby="notificationTitle"
+                            hidden
+                        >
+                            <div class="notification-panel__header">
+                                <h2 id="notificationTitle">Notificaciones</h2>
+                            </div>
+                            <ul class="notification-list" aria-live="polite">
+                                <li class="notification-item">
+                                    <div class="notification-item__content">
+                                        <p>Las notificaciones estarán disponibles cuando exista una integración aprobada.</p>
+                                    </div>
+                                </li>
+                                <li class="notification-item" hidden>
+                                    <div class="notification-item__content">
+                                        <p>No hay notificaciones.</p>
+                                    </div>
+                                </li>
+                            </ul>
+                        </section>
+                    </div>
+
+                    <span class="topbar__sep" aria-hidden="true"></span>
+
+                    <div class="profile">
+                        <span class="avatar avatar--gray">
+                            <img src="../../assets/img/icons/usuario-gris.svg" alt="">
+                        </span>
+                        <div class="profile__text">
+                            <strong>Usuario</strong>
+                            <span id="reportsProfileRole">Rol no disponible</span>
+                        </div>
+                        <img
+                            class="profile__arrow"
+                            src="../../assets/img/icons/chevron-abajo.svg"
+                            alt=""
+                        >
+                    </div>
+                </div>
+            </header>
+
+            <section
+                class="content reports-content"
+                id="reportContextFallback"
+                role="status"
+                aria-live="polite"
+            >
+                <article class="card report-context-card">
+                    <h1>Reportes</h1>
+                    <p id="reportContextMessage">
+                        Abre este apartado desde un Dashboard o módulo con un contexto visual de rol.
+                    </p>
+                </article>
+            </section>
+
+            <main class="content reports-content" id="reportsContent" hidden>
+                <section class="hero report-hero" aria-labelledby="reportsTitle">
+                    <div class="hero__welcome">
+                        <img src="../../assets/img/icons/reportes.svg" alt="">
+                        <h1 id="reportsTitle">Reportes</h1>
+                        <p>Consulta, análisis y generación de reportes del sistema</p>
+                    </div>
+                    <div class="hero__claim" id="reportsHeroContext" aria-label="Contexto de rol">
+                        <p class="report-hero__role" id="reportRoleLabel">Rol no disponible</p>
+                        <p class="hero__brand">VÉRTIGO</p>
+                    </div>
+                </section>
+
+                <section
+                    class="report-type-grid"
+                    aria-label="Seleccionar tipo de reporte"
+                >
+                    <button
+                        type="button"
+                        class="report-type-card is-selected"
+                        data-report-type="ventas"
+                        aria-pressed="true"
+                    >
+                        <img src="../../assets/img/icons/ventas.svg" alt="">
+                        <strong>Ventas</strong>
+                        <span>Reporte de ventas por período</span>
+                    </button>
+                    <button
+                        type="button"
+                        class="report-type-card"
+                        data-report-type="compras"
+                        aria-pressed="false"
+                    >
+                        <img src="../../assets/img/icons/compras.svg" alt="">
+                        <strong>Compras</strong>
+                        <span>Reporte de compras y proveedores</span>
+                    </button>
+                    <button
+                        type="button"
+                        class="report-type-card"
+                        data-report-type="inventario"
+                        aria-pressed="false"
+                    >
+                        <img src="../../assets/img/icons/inventario.svg" alt="">
+                        <strong>Inventario</strong>
+                        <span>Entradas, salidas y existencias</span>
+                    </button>
+                    <button
+                        type="button"
+                        class="report-type-card"
+                        data-report-type="productos"
+                        aria-pressed="false"
+                    >
+                        <img src="../../assets/img/icons/productos.svg" alt="">
+                        <strong>Productos</strong>
+                        <span>Productos más vendidos y rotación</span>
+                    </button>
+                    <button
+                        type="button"
+                        class="report-type-card"
+                        data-report-type="categorias"
+                        aria-pressed="false"
+                    >
+                        <img src="../../assets/img/icons/categorias.svg" alt="">
+                        <strong>Categorías</strong>
+                        <span>Ventas por categoría</span>
+                    </button>
+                    <button
+                        type="button"
+                        class="report-type-card"
+                        data-report-type="financiero"
+                        aria-pressed="false"
+                    >
+                        <img src="../../assets/img/icons/bolsa-naranja.svg" alt="">
+                        <strong>Financiero</strong>
+                        <span>Ingresos, costos y utilidad</span>
+                    </button>
+                </section>
+
+                <p
+                    class="report-selection-context"
+                    id="selectedReportContext"
+                    aria-live="polite"
+                ></p>
+
+                <section class="report-workspace" aria-label="Consulta de reportes">
+                    <aside class="card report-filter-card">
+                        <header class="card__head report-panel-heading">
+                            <img src="../../assets/img/icons/alerta-naranja.svg" alt="">
+                            <h2>Generar reporte</h2>
+                        </header>
+                        <p class="report-panel-intro">
+                            Define el tipo y el período. La consulta requiere datos e integración aprobados.
+                        </p>
+
+                        <form id="reportFilters" class="report-form" novalidate>
+                            <div class="report-field">
+                                <label for="reportType">
+                                    Tipo de reporte <span aria-hidden="true">*</span>
+                                </label>
+                                <select id="reportType" name="reportType" required>
+                                    <option value="ventas">Ventas</option>
+                                    <option value="compras">Compras</option>
+                                    <option value="inventario">Inventario</option>
+                                    <option value="productos">Productos</option>
+                                    <option value="categorias">Categorías</option>
+                                    <option value="financiero">Financiero</option>
+                                </select>
+                            </div>
+
+                            <fieldset class="report-fieldset">
+                                <legend>Rango de fechas <span aria-hidden="true">*</span></legend>
+                                <div class="report-date-fields">
+                                    <div class="report-field">
+                                        <label for="startDate">Fecha inicial</label>
+                                        <input
+                                            id="startDate"
+                                            name="startDate"
+                                            type="date"
+                                            required
+                                            aria-describedby="dateRangeHelp"
+                                        >
+                                    </div>
+                                    <div class="report-field">
+                                        <label for="endDate">Fecha final</label>
+                                        <input
+                                            id="endDate"
+                                            name="endDate"
+                                            type="date"
+                                            required
+                                            aria-describedby="dateRangeHelp"
+                                        >
+                                    </div>
+                                </div>
+                                <p class="report-field-help" id="dateRangeHelp">
+                                    Completa ambas fechas; la inicial debe ser anterior o igual a la final.
+                                </p>
+                            </fieldset>
+
+                            <div class="report-filter-list">
+                                <div class="report-field">
+                                    <label for="sellerFilter">Vendedor</label>
+                                    <select
+                                        id="sellerFilter"
+                                        name="seller"
+                                        disabled
+                                        aria-describedby="filterDataNote"
+                                    >
+                                        <option value="">Opciones pendientes de integración</option>
+                                    </select>
+                                </div>
+                                <div class="report-field">
+                                    <label for="categoryFilter">Categoría</label>
+                                    <select
+                                        id="categoryFilter"
+                                        name="category"
+                                        disabled
+                                        aria-describedby="filterDataNote"
+                                    >
+                                        <option value="">Opciones pendientes de integración</option>
+                                    </select>
+                                </div>
+                                <div class="report-field">
+                                    <label for="productFilter">Producto</label>
+                                    <select
+                                        id="productFilter"
+                                        name="product"
+                                        disabled
+                                        aria-describedby="filterDataNote"
+                                    >
+                                        <option value="">Opciones pendientes de integración</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <p class="report-field-help" id="filterDataNote">
+                                No se muestran vendedores, categorías ni productos de ejemplo.
+                            </p>
+
+                            <div class="report-filter-actions">
+                                <button
+                                    type="submit"
+                                    class="report-button report-button--primary"
+                                >
+                                    <img src="../../assets/img/icons/reportes.svg" alt="">
+                                    Consultar
+                                </button>
+                                <button
+                                    type="button"
+                                    class="report-button report-button--secondary"
+                                    id="clearFilters"
+                                >
+                                    <img src="../../assets/img/icons/tendencia.svg" alt="">
+                                    Limpiar filtros
+                                </button>
+                            </div>
+
+                            <p
+                                class="report-feedback"
+                                id="reportFeedback"
+                                role="status"
+                                aria-live="polite"
+                                aria-atomic="true"
+                            ></p>
+                        </form>
+                    </aside>
+
+                    <div class="report-results" id="reportResults">
+                        <section class="card report-summary" aria-labelledby="summaryTitle">
+                            <header class="card__head report-panel-heading">
+                                <img src="../../assets/img/icons/carrito-naranja.svg" alt="">
+                                <h2 id="summaryTitle">Resumen financiero del período</h2>
+                                <span class="report-period-note">Valores pendientes</span>
+                            </header>
+                            <p class="report-data-note">
+                                Datos y definiciones financieras pendientes de aprobación e integración.
+                            </p>
+                            <div class="report-financial-grid">
+                                <article class="report-metric">
+                                    <span class="report-metric__label">
+                                        <img src="../../assets/img/icons/bolsa-naranja.svg" alt="">
+                                        Ingresos (Ventas)
+                                    </span>
+                                    <strong>—</strong>
+                                    <small>Pendiente de integración</small>
+                                </article>
+                                <article class="report-metric">
+                                    <span class="report-metric__label">
+                                        <img src="../../assets/img/icons/carrito-naranja.svg" alt="">
+                                        Costos (Compras)
+                                    </span>
+                                    <strong>—</strong>
+                                    <small>Pendiente de integración</small>
+                                </article>
+                                <article class="report-metric">
+                                    <span class="report-metric__label">
+                                        <img src="../../assets/img/icons/tendencia.svg" alt="">
+                                        Utilidad
+                                    </span>
+                                    <strong>—</strong>
+                                    <small>Fórmula pendiente de definición</small>
+                                </article>
+                                <article class="report-metric">
+                                    <span class="report-metric__label">
+                                        <img src="../../assets/img/icons/reportes.svg" alt="">
+                                        Margen de utilidad
+                                    </span>
+                                    <strong>—</strong>
+                                    <small>Fórmula pendiente de definición</small>
+                                </article>
+                            </div>
+                        </section>
+
+                        <div class="report-chart-grid">
+                            <section class="card report-panel" aria-labelledby="trendTitle">
+                                <header class="card__head report-panel-heading">
+                                    <img src="../../assets/img/icons/grafico-barras-naranja.svg" alt="">
+                                    <h2 id="trendTitle">Tendencia de ventas por día</h2>
+                                </header>
+                                <div class="report-chart-placeholder" aria-live="polite">
+                                    <p id="trendEmptyState">
+                                        No hay datos reales disponibles para mostrar esta visualización.
+                                    </p>
+                                </div>
+                            </section>
+
+                            <section class="card report-panel" aria-labelledby="categoryTitle">
+                                <header class="card__head report-panel-heading">
+                                    <img src="../../assets/img/icons/categorias.svg" alt="">
+                                    <h2 id="categoryTitle">Ventas por categoría</h2>
+                                </header>
+                                <div class="report-chart-placeholder" aria-live="polite">
+                                    <p id="categoryEmptyState">
+                                        No hay datos reales disponibles para mostrar esta visualización.
+                                    </p>
+                                </div>
+                            </section>
+                        </div>
+
+                        <div class="report-table-grid">
+                            <section class="card report-panel" aria-labelledby="productsTitle">
+                                <header class="card__head report-panel-heading">
+                                    <img src="../../assets/img/icons/productos.svg" alt="">
+                                    <h2 id="productsTitle">Productos más vendidos</h2>
+                                </header>
+                                <div
+                                    class="report-table-scroll"
+                                    role="region"
+                                    aria-label="Tabla de productos más vendidos"
+                                    tabindex="0"
+                                >
+                                    <table class="report-table">
+                                        <caption class="report-sr-only">Productos más vendidos</caption>
+                                        <thead>
+                                            <tr>
+                                                <th scope="col">Número</th>
+                                                <th scope="col">Producto</th>
+                                                <th scope="col">Cantidad</th>
+                                                <th scope="col">Total</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td colspan="4" class="report-empty-cell">
+                                                    Datos pendientes de integración.
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </section>
+
+                            <section class="card report-panel" aria-labelledby="salesTitle">
+                                <header class="card__head report-panel-heading">
+                                    <img src="../../assets/img/icons/ventas.svg" alt="">
+                                    <h2 id="salesTitle">Detalle de ventas</h2>
+                                </header>
+                                <div
+                                    class="report-table-scroll"
+                                    role="region"
+                                    aria-label="Tabla de detalle de ventas"
+                                    tabindex="0"
+                                >
+                                    <table class="report-table report-sales-table">
+                                        <caption class="report-sr-only">Detalle de ventas</caption>
+                                        <thead>
+                                            <tr>
+                                                <th scope="col">Número</th>
+                                                <th scope="col">Fecha</th>
+                                                <th scope="col">N.º de venta</th>
+                                                <th scope="col">Vendedor</th>
+                                                <th scope="col">Total</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td colspan="5" class="report-empty-cell">
+                                                    Datos pendientes de integración.
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </section>
+                        </div>
+
+                        <section class="card report-bottom-bar">
+                            <div class="report-permissions">
+                                <img src="../../assets/img/icons/info.svg" alt="">
+                                <p>
+                                    <strong id="reportRoleTitle">Contexto visual: rol no disponible</strong>
+                                    <span id="reportRoleDescription"></span>
+                                </p>
+                            </div>
+                            <div class="report-actions" aria-label="Acciones del reporte">
+                                <button
+                                    type="button"
+                                    class="report-button report-button--excel"
+                                    data-report-action="excel"
+                                >
+                                    <img src="../../assets/img/icons/reportes.svg" alt="">
+                                    Exportar a Excel
+                                </button>
+                                <button
+                                    type="button"
+                                    class="report-button report-button--pdf"
+                                    data-report-action="pdf"
+                                >
+                                    <img src="../../assets/img/icons/reportes.svg" alt="">
+                                    Exportar a PDF
+                                </button>
+                                <button
+                                    type="button"
+                                    class="report-button report-button--print"
+                                    data-report-action="print"
+                                >
+                                    <img src="../../assets/img/icons/reportes.svg" alt="">
+                                    Imprimir reporte
+                                </button>
+                            </div>
+                        </section>
+                    </div>
+                </section>
+
+                <footer class="footer report-footer">
+                    <p>
+                        <strong>VERTIGO</strong>
+                        <i class="vsep" aria-hidden="true"></i>
+                        Sistema de gestión para discotecas
+                    </p>
+                    <p>Datos pendientes de integración</p>
+                </footer>
+            </main>
+        </div>
+    </div>
+</body>
+</html>

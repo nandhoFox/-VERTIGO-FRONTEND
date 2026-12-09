@@ -1,0 +1,296 @@
+.settings-content {
+    gap: 14px;
+    padding-top: 16px;
+}
+
+.settings-hero .hero__welcome > img {
+    filter: brightness(0) invert(1);
+}
+
+.business-card {
+    min-width: 0;
+    padding: 18px;
+}
+
+.business-card__heading {
+    min-width: 0;
+}
+
+.business-card__heading > img {
+    width: 25px;
+    height: 25px;
+    flex: none;
+}
+
+.business-card__heading h2 {
+    min-width: 0;
+    font-size: 17px;
+}
+
+.business-owner-badge {
+    padding: 5px 9px;
+    border: 1px solid var(--card-border);
+    border-radius: 999px;
+    color: var(--primary-hover);
+    font-size: 10px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.business-note {
+    margin: 0 0 14px;
+    color: var(--text-2);
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.business-read-grid,
+.business-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    min-width: 0;
+}
+
+.business-read-field,
+.settings-field {
+    min-width: 0;
+    padding: 12px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    background: rgba(16, 21, 29, 0.62);
+}
+
+.business-read-field dt,
+.settings-field label {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 8px;
+    color: var(--text);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.business-read-field dt span,
+.settings-field label span {
+    color: var(--text-2);
+    font-size: 10px;
+    font-weight: 400;
+    white-space: nowrap;
+}
+
+.business-read-field dd {
+    overflow-wrap: anywhere;
+    color: var(--text-2);
+    font-size: 13px;
+    line-height: 1.45;
+}
+
+.settings-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 40px;
+    padding: 9px 16px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    color: var(--text);
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.settings-button--primary {
+    border-color: var(--primary);
+    background: linear-gradient(100deg, var(--accent), var(--primary));
+}
+
+.settings-button--secondary {
+    background: linear-gradient(145deg, var(--surface), var(--bg-2));
+}
+
+.settings-button:hover,
+.settings-button:focus-visible {
+    border-color: var(--primary-hover);
+}
+
+.business-read > .settings-button {
+    margin-top: 14px;
+}
+
+.business-form[hidden],
+.business-read[hidden] {
+    display: none;
+}
+
+.business-form {
+    display: grid;
+    gap: 12px;
+    min-width: 0;
+}
+
+.business-form-grid {
+    gap: 12px;
+}
+
+.settings-field {
+    display: grid;
+    align-content: start;
+    gap: 6px;
+}
+
+.settings-field label {
+    justify-content: flex-start;
+    margin: 0;
+}
+
+.settings-field input {
+    width: 100%;
+    min-width: 0;
+    min-height: 40px;
+    padding: 9px 10px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    color: var(--text);
+    background: var(--bg-2);
+    font: inherit;
+    font-size: 13px;
+}
+
+.settings-field input:focus-visible,
+.settings-button:focus-visible {
+    outline: 2px solid var(--primary-hover);
+    outline-offset: 2px;
+}
+
+.settings-field input[aria-invalid="true"] {
+    border-color: var(--error);
+}
+
+.field-error {
+    min-height: 0;
+    margin: 0;
+    color: var(--error);
+    font-size: 11px;
+    line-height: 1.4;
+}
+
+.field-error:empty {
+    display: none;
+}
+
+.form-feedback {
+    margin: 0;
+    padding: 10px 12px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.form-feedback--error {
+    border-color: color-mix(in srgb, var(--error) 55%, var(--border));
+    color: var(--error);
+    background: color-mix(in srgb, var(--error) 9%, transparent);
+}
+
+.form-feedback--pending {
+    border-color: color-mix(in srgb, var(--warning) 55%, var(--border));
+    color: var(--warning);
+    background: color-mix(in srgb, var(--warning) 8%, transparent);
+}
+
+.business-form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+}
+
+.business-dependencies {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.business-dependency {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    min-width: 0;
+    padding: 14px;
+}
+
+.business-dependency > img {
+    width: 24px;
+    height: 24px;
+    flex: none;
+    object-fit: contain;
+}
+
+.business-dependency h2 {
+    margin-bottom: 5px;
+    color: var(--text);
+    font-size: 13px;
+}
+
+.business-dependency p {
+    color: var(--text-2);
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+@media (max-width: 760px) {
+    .settings-content {
+        gap: 12px;
+        padding-top: 12px;
+    }
+
+    .settings-hero {
+        min-height: 90px;
+        padding: 14px;
+    }
+
+    .settings-hero .hero__welcome {
+        grid-template-columns: 28px minmax(0, 1fr);
+        column-gap: 9px;
+    }
+
+    .settings-hero .hero__welcome > img {
+        width: 26px;
+        height: 26px;
+    }
+
+    .settings-hero .hero__welcome h1 {
+        font-size: 23px;
+    }
+
+    .business-card {
+        padding: 14px;
+    }
+
+    .business-dependencies {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+@media (max-width: 520px) {
+    .business-read-grid,
+    .business-form-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .business-card__heading {
+        flex-wrap: wrap;
+    }
+
+    .business-owner-badge {
+        margin-left: 33px;
+    }
+
+    .business-form-actions {
+        flex-direction: column-reverse;
+    }
+}

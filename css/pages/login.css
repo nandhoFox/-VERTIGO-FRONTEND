@@ -394,6 +394,22 @@ body.light .login-security > img {
 
 /* formulario */
 
+#loginForm[hidden],
+#sessionPanel[hidden],
+#logoutAllBtn[hidden] {
+    display: none;
+}
+
+#changePasswordForm {
+    display: grid;
+    gap: 1rem;
+    margin: 1rem 0;
+}
+
+#sessionPanel .btn-primary + .btn-primary {
+    margin-top: 0.75rem;
+}
+
 #loginForm {
     display: flex;
     flex-direction: column;

@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Panel de ventas del Vendedor de VERTIGO">
+
+    <title>Dashboard Vendedor | VERTIGO</title>
+
+    <link rel="icon" type="image/svg+xml" href="../../assets/img/branding/favicon.svg">
+    <link rel="stylesheet" href="../../css/base/variables.css">
+    <link rel="stylesheet" href="../../css/base/reset.css">
+    <link rel="stylesheet" href="../../css/base/typography.css">
+    <link rel="stylesheet" href="../../css/components/cards.css">
+    <link rel="stylesheet" href="../../css/components/notifications.css">
+    <link rel="stylesheet" href="../../css/layouts/sidebar.css">
+    <link rel="stylesheet" href="../../css/layouts/header.css">
+    <link rel="stylesheet" href="../../css/layouts/dashboard.css">
+    <link rel="stylesheet" href="../../css/pages/dashboard.css">
+    <link rel="stylesheet" href="../../css/pages/vendedor-dashboard.css">
+
+    <script type="module" src="../../js/components/sessionGuard.js"></script>
+    <script type="module" src="../../js/views/vendedor.js"></script>
+</head>
+
+<body class="seller-dashboard" hidden>
+    <div class="app">
+        <aside class="sidebar" id="sidebar">
+            <a class="brand" href="./index-vendedor.html" aria-label="VERTIGO, Dashboard Vendedor">
+                <img src="../../assets/img/branding/logo-v.svg" alt="Logotipo VERTIGO">
+                <span class="brand__text">
+                    <strong>VERTIGO</strong>
+                    <small>SISTEMA DE GESTIÓN</small>
+                </span>
+            </a>
+
+            <nav class="nav" aria-label="Navegación principal">
+                <a href="./index-vendedor.html" class="active" aria-current="page">
+                    <img src="../../assets/img/icons/inicio.svg" alt="">
+                    <span>Dashboard</span>
+                </a>
+                <a href="../sales/index-ventas.html?role=vendedor&view=pos">
+                    <img src="../../assets/img/icons/carrito.svg" alt="">
+                    <span>Nueva venta</span>
+                </a>
+                <a href="../products/index-productos.html?role=vendedor">
+                    <img src="../../assets/img/icons/productos.svg" alt="">
+                    <span>Productos</span>
+                </a>
+                <a href="../inventory/index-inventario.html?role=vendedor">
+                    <img src="../../assets/img/icons/inventario-dashboard.svg" alt="">
+                    <span>Inventario</span>
+                </a>
+                <a href="../sales/index-ventas.html?role=vendedor&view=history">
+                    <img src="../../assets/img/icons/ventas.svg" alt="">
+                    <span>Mis ventas</span>
+                </a>
+            </nav>
+
+            <div
+                class="sidebar__banner"
+                role="img"
+                aria-label="Ambientación de VERTIGO"
+            ></div>
+
+            <div class="account">
+                <span class="avatar avatar--orange">
+                    <img src="../../assets/img/icons/usuario-blanco.svg" alt="">
+                </span>
+                <div class="account__text">
+                    <strong>Vendedor</strong>
+                    <span>Usuario sin conectar</span>
+                </div>
+            </div>
+        </aside>
+
+        <div class="main">
+            <header class="topbar">
+                <button
+                    type="button"
+                    class="icon-btn menu-btn"
+                    id="menuBtn"
+                    aria-label="Abrir menú"
+                    aria-expanded="false"
+                    aria-controls="sidebar"
+                >
+                    <img src="../../assets/img/icons/menu.svg" alt="">
+                </button>
+
+                <div class="topbar__right">
+                    <span class="online">
+                        <i class="dot" aria-hidden="true"></i>
+                        Datos pendientes de integración
+                    </span>
+
+                    <span class="topbar__sep" aria-hidden="true"></span>
+
+                    <div class="notification-menu">
+                        <button
+                            type="button"
+                            class="icon-btn bell"
+                            id="notificationBtn"
+                            aria-label="Notificaciones"
+                            aria-expanded="false"
+                            aria-controls="notificationPanel"
+                        >
+                            <img src="../../assets/img/icons/campana.svg" alt="">
+                        </button>
+
+                        <section
+                            class="notification-panel"
+                            id="notificationPanel"
+                            aria-labelledby="notificationTitle"
+                            hidden
+                        >
+                            <div class="notification-panel__header">
+                                <h2 id="notificationTitle">Notificaciones</h2>
+                            </div>
+                            <ul class="notification-list" aria-live="polite">
+                                <li class="notification-item" data-notification-state="disconnected">
+                                    <div class="notification-item__content">
+                                        <p>Las notificaciones estarán disponibles cuando exista una integración aprobada.</p>
+                                    </div>
+                                </li>
+                                <li class="notification-item" data-notification-state="empty" hidden>
+                                    <div class="notification-item__content">
+                                        <p>No hay notificaciones.</p>
+                                    </div>
+                                </li>
+                            </ul>
+                        </section>
+                    </div>
+
+                    <span class="topbar__sep" aria-hidden="true"></span>
+
+                    <div class="profile">
+                        <span class="avatar avatar--gray">
+                            <img src="../../assets/img/icons/usuario-gris.svg" alt="">
+                        </span>
+                        <div class="profile__text">
+                            <strong>Vendedor</strong>
+                            <span>Usuario sin conectar</span>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <main class="content">
+                <section class="hero" aria-labelledby="welcomeTitle">
+                    <div class="hero__welcome">
+                        <img src="../../assets/img/icons/ventas.svg" alt="">
+                        <h1 id="welcomeTitle">Bienvenido</h1>
+                        <p>Panel de ventas del Vendedor</p>
+                    </div>
+                    <div class="hero__claim" aria-hidden="true">
+                        <p>TU DISCOTECA,<br>BAJO CONTROL</p>
+                        <p class="hero__brand">VERTIGO</p>
+                    </div>
+                </section>
+
+                <section class="kpis" aria-label="Indicadores del Vendedor">
+                    <article class="card kpi">
+                        <header>
+                            <span class="ico-box">
+                                <img src="../../assets/img/icons/carrito-naranja.svg" alt="">
+                            </span>
+                            <h2>Ventas del día (mías)</h2>
+                        </header>
+                        <p class="kpi__value">—</p>
+                        <p class="kpi__meta">Datos pendientes de integración.</p>
+                    </article>
+
+                    <article class="card kpi">
+                        <header>
+                            <span class="ico-box">
+                                <img src="../../assets/img/icons/grafico-linea-naranja.svg" alt="">
+                            </span>
+                            <h2>Mis ventas (hoy)</h2>
+                        </header>
+                        <p class="kpi__value">—</p>
+                        <p class="kpi__meta">Datos pendientes de integración.</p>
+                    </article>
+
+                    <article class="card kpi">
+                        <header>
+                            <span class="ico-box">
+                                <img src="../../assets/img/icons/caja-naranja.svg" alt="">
+                            </span>
+                            <h2>Productos disponibles</h2>
+                        </header>
+                        <p class="kpi__value">—</p>
+                        <p class="kpi__meta">Datos pendientes de integración.</p>
+                    </article>
+
+                    <article class="card kpi">
+                        <header>
+                            <span class="ico-box">
+                                <img src="../../assets/img/icons/alerta-naranja.svg" alt="">
+                            </span>
+                            <h2>Productos con stock bajo</h2>
+                        </header>
+                        <p class="kpi__value">—</p>
+                        <p class="kpi__meta">Criterio y datos pendientes de definición.</p>
+                    </article>
+                </section>
+
+                <section class="row seller-row seller-row--visual" aria-label="Ventas y accesos">
+                    <article class="card">
+                        <header class="card__head">
+                            <img src="../../assets/img/icons/grafico-barras-naranja.svg" alt="">
+                            <h2 id="salesChartTitle">Mis ventas de los últimos 7 días</h2>
+                        </header>
+                        <div class="chart" aria-labelledby="salesChartTitle" aria-live="polite">
+                            <p class="empty-state">Información de ventas pendiente de integración.</p>
+                        </div>
+                    </article>
+
+                    <article class="card">
+                        <header class="card__head">
+                            <img src="../../assets/img/icons/rayo-naranja.svg" alt="">
+                            <h2>Accesos rápidos</h2>
+                        </header>
+                        <div class="seller-quick-list">
+                            <a class="seller-quick-item" href="../sales/index-ventas.html?role=vendedor&view=pos">
+                                <span class="quick__ico">
+                                    <img src="../../assets/img/icons/carrito-naranja.svg" alt="">
+                                </span>
+                                <span>
+                                    <strong>Nueva venta</strong>
+                                    <small>Pendiente de integración aprobada.</small>
+                                </span>
+                            </a>
+                            <div class="seller-quick-item">
+                                <span class="quick__ico">
+                                    <img src="../../assets/img/icons/productos.svg" alt="">
+                                </span>
+                                <span>
+                                    <strong>Consultar productos</strong>
+                                    <small>Consulta pendiente de integración.</small>
+                                </span>
+                            </div>
+                            <div class="seller-quick-item">
+                                <span class="quick__ico">
+                                    <img src="../../assets/img/icons/inventario-dashboard.svg" alt="">
+                                </span>
+                                <span>
+                                    <strong>Ver inventario</strong>
+                                    <small>Consulta pendiente de integración.</small>
+                                </span>
+                            </div>
+                        </div>
+                    </article>
+                </section>
+
+                <section class="row seller-row seller-row--data" aria-label="Mis ventas y productos">
+                    <article class="card">
+                        <header class="card__head">
+                            <img src="../../assets/img/icons/ventas.svg" alt="">
+                            <h2 id="recentSalesTitle">Mis últimas ventas registradas</h2>
+                            <a class="more" href="../sales/index-ventas.html?role=vendedor&view=history">Ver mis ventas</a>
+                        </header>
+                        <div class="seller-table-wrap">
+                            <table class="table seller-table seller-table--sales" aria-labelledby="recentSalesTitle">
+                                <caption>Mis últimas ventas registradas</caption>
+                                <thead>
+                                    <tr>
+                                        <th scope="col">N.º venta</th>
+                                        <th scope="col">Fecha</th>
+                                        <th scope="col">Productos</th>
+                                        <th scope="col">Total</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td colspan="4" class="empty-state">No hay ventas conectadas para mostrar.</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </article>
+
+                    <article class="card">
+                        <header class="card__head">
+                            <img src="../../assets/img/icons/alerta-naranja.svg" alt="">
+                            <h2 id="lowStockTitle">Productos con stock bajo</h2>
+                        </header>
+                        <div class="seller-table-wrap">
+                            <table class="table seller-table seller-table--stock" aria-labelledby="lowStockTitle">
+                                <caption>Productos con stock bajo</caption>
+                                <thead>
+                                    <tr>
+                                        <th scope="col">Producto</th>
+                                        <th scope="col">Categoría</th>
+                                        <th scope="col">Stock</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td colspan="3" class="empty-state">
+                                            Datos pendientes; el criterio de stock bajo requiere definición aprobada.
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </article>
+                </section>
+
+                <section class="card seller-role" aria-labelledby="roleInfoTitle">
+                    <header class="card__head">
+                        <img src="../../assets/img/icons/escudo-naranja.svg" alt="">
+                        <h2 id="roleInfoTitle">Funciones previstas para el rol Vendedor</h2>
+                    </header>
+                    <p class="seller-role__note">
+                        Capacidades informativas; su disponibilidad requiere integración y autorización del servidor.
+                    </p>
+                    <ul class="seller-role__list">
+                        <li class="seller-role__item">
+                            <img src="../../assets/img/icons/carrito-naranja.svg" alt="">
+                            <span>Puedes registrar nuevas ventas.</span>
+                        </li>
+                        <li class="seller-role__item">
+                            <img src="../../assets/img/icons/inventario-dashboard.svg" alt="">
+                            <span>Puedes consultar productos e inventario.</span>
+                        </li>
+                        <li class="seller-role__item">
+                            <img src="../../assets/img/icons/ventas.svg" alt="">
+                            <span>Puedes ver solo tus propias ventas.</span>
+                        </li>
+                    </ul>
+                </section>
+
+                <footer class="footer">
+                    <p>
+                        <strong>VERTIGO</strong>
+                        <i class="vsep" aria-hidden="true"></i>
+                        Sistema de gestión para discotecas
+                    </p>
+                    <p>Datos pendientes de integración</p>
+                </footer>
+            </main>
+        </div>
+    </div>
+</body>
+</html>
