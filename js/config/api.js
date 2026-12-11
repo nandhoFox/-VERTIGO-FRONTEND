@@ -1,4 +1,4 @@
-const productionApiOrigin = "";
+const productionApiOrigin = "https://vertigo-backend.onrender.com";
 
 export function getApiOrigin() {
     if (location.protocol === "http:" && location.hostname === "127.0.0.1") {

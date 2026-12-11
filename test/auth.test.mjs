@@ -89,12 +89,27 @@ test("same-host CSRF cookie takes precedence over a stale token saved by another
     }
 });
 
-test("production hosts fail closed until an HTTPS API origin is configured", () => {
+test("production authentication uses the approved HTTPS origin and includes credentials", async () => {
     const previousLocation = globalThis.location;
+    const calls = [];
     try {
-        globalThis.location = { protocol: "https:", hostname: "example.github.io" };
-        assert.throws(getApiOrigin, /pendiente de configuración/);
+        globalThis.location = { protocol: "https:", hostname: "nandhofox.github.io" };
+        globalThis.fetch = async (url, options) => {
+            calls.push({ url, options });
+            return jsonResponse({
+                success: true,
+                csrfToken: url.endsWith("/csrf") ? "preauth" : "authenticated-csrf"
+            });
+        };
+        assert.equal(getApiOrigin(), "https://vertigo-backend.onrender.com");
+        await auth.login("synthetic-user", "synthetic-password");
+        assert.deepEqual(calls.map(call => call.url), [
+            "https://vertigo-backend.onrender.com/api/auth/csrf",
+            "https://vertigo-backend.onrender.com/api/auth/login"
+        ]);
+        assert.ok(calls.every(call => call.options.credentials === "include"));
     } finally {
+        auth.clearSessionCsrf();
         globalThis.location = previousLocation;
     }
 });

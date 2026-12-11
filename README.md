@@ -1,6 +1,6 @@
 # Conexión de autenticación
 
-En desarrollo, con el frontend en `http://127.0.0.1:4174`, la API configurada en `js/config/api.js` utiliza `http://127.0.0.1:3000`, según el puerto inspeccionado del servidor Express. El origen del frontend debe estar permitido por CORS en el backend. La URL HTTPS de producción todavía no está aprobada: debe configurarse en ese mismo módulo antes de publicar en GitHub Pages; no se deduce del dominio de Pages.
+En desarrollo, con el frontend en `http://127.0.0.1:4174`, la API configurada en `js/config/api.js` utiliza `http://127.0.0.1:3000`, según el puerto inspeccionado del servidor Express. En producción utiliza `https://vertigo-backend.onrender.com`. El origen del frontend debe estar permitido por CORS en el backend.
 
 El frontend usa las cookies con `credentials: "include"`. La cookie de sesión es HttpOnly y JavaScript no la almacena ni la lee. El token CSRF que devuelve el login se conserva en `sessionStorage` de la pestaña para las solicitudes posteriores; no es el identificador de sesión. Cuando frontend y backend comparten hostname también se puede leer la cookie CSRF no HttpOnly. Si el almacenamiento está bloqueado, se informa que el token no sobrevivirá a la navegación. No se almacenan contraseñas.
 
