@@ -1,9 +1,24 @@
-import { clearSessionCsrf, getPermissions, getSession } from "../services/authService.js";
+import { clearSessionCsrf, getPermissions, getSession, LOGOUT_SIGNAL_KEY } from "../services/authService.js";
 import { canAccessPage, dashboardForSession, pageIdForUrl, roleForSession } from "../config/access.js";
 import { initNavigation } from "./navigation.js";
 
 const loginUrl = new URL("../../pages/login.html", import.meta.url);
 let verifiedContext = null;
+
+if (typeof window !== "undefined") {
+    window.addEventListener("pagehide", event => {
+        if (event.persisted) document.body.hidden = true;
+    });
+    window.addEventListener("pageshow", event => {
+        if (event.persisted) location.reload();
+    });
+    window.addEventListener("storage", event => {
+        if (event.key !== LOGOUT_SIGNAL_KEY || event.newValue !== "logout") return;
+        document.body.hidden = true;
+        clearSessionCsrf();
+        goToLogin("session");
+    });
+}
 
 function goToLogin(reason) {
     const url = new URL(loginUrl);
@@ -56,7 +71,7 @@ export function initProtectedPage(init) {
             await new Promise(resolve => document.addEventListener("DOMContentLoaded", resolve, { once: true }));
         }
         try {
-            init();
+            init(context);
             initNavigation(context);
             document.body.hidden = false;
         } catch (error) {

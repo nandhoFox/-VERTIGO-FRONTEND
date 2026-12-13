@@ -71,7 +71,7 @@
                 <div class="topbar__right">
                     <span class="online">
                         <i class="dot" aria-hidden="true"></i>
-                        Catálogo pendiente de integración
+                        Consulta protegida por permisos del Backend
                     </span>
                     <span class="topbar__sep" aria-hidden="true"></span>
                     <div class="notification-menu">
@@ -143,7 +143,7 @@
                             <h2>Total de productos</h2>
                         </header>
                         <p class="kpi__value">—</p>
-                        <p class="kpi__meta">Pendiente de integración</p>
+                        <p class="kpi__meta">Consulta protegida del Backend</p>
                     </article>
                     <article class="card kpi product-kpi">
                         <header>
@@ -153,7 +153,7 @@
                             <h2>Activos</h2>
                         </header>
                         <p class="kpi__value">—</p>
-                        <p class="kpi__meta">Pendiente de integración</p>
+                        <p class="kpi__meta">Consulta protegida del Backend</p>
                     </article>
                     <article class="card kpi product-kpi">
                         <header>
@@ -163,7 +163,7 @@
                             <h2>Inactivos</h2>
                         </header>
                         <p class="kpi__value">—</p>
-                        <p class="kpi__meta">Pendiente de integración</p>
+                        <p class="kpi__meta">Consulta protegida del Backend</p>
                     </article>
                 </section>
 
@@ -192,12 +192,12 @@
                 </section>
 
                 <form class="card product-filters" id="productFilters">
-                    <label class="products-sr-only" for="productSearch">Buscar por nombre, código SKU o proveedor</label>
+                    <label class="products-sr-only" for="productSearch">Buscar por nombre, código SKU o proveedor autorizado</label>
                     <input
                         type="search"
                         id="productSearch"
                         name="search"
-                        placeholder="Buscar por nombre, código (SKU) o proveedor..."
+                        placeholder="Buscar por nombre, código (SKU) o proveedor autorizado..."
                         autocomplete="off"
                     >
                     <label class="products-sr-only" for="categoryFilter">Filtrar por categoría</label>
@@ -231,10 +231,10 @@
                             <h2 id="productListTitle">Listado de productos</h2>
                         </header>
                         <p class="products-list-note" id="productListNote" aria-live="polite">
-                            El catálogo se mostrará cuando exista una fuente de productos aprobada.
+                            Los productos se cargarán desde el Backend después de validar los permisos de la sesión.
                         </p>
                         <p class="products-list-note">
-                            El precio de compra se mantiene oculto hasta aprobar las reglas de acceso por rol.
+                            El precio de compra no se devuelve en el catálogo; proveedores y existencias dependen de permisos efectivos.
                         </p>
                         <div
                             class="product-table-scroll"
@@ -313,7 +313,7 @@
 
                 <footer class="products-footer">
                     <span>VÉRTIGO</span>
-                    <span>Catálogo pendiente de integración</span>
+                    <span>Catálogo consultado desde el Backend</span>
                 </footer>
             </main>
         </div>

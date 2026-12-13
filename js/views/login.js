@@ -2,12 +2,10 @@ import {
     canPersistCsrf,
     changePassword,
     clearSessionCsrf,
-    getPermissions,
     getSession,
     login,
     logout
 } from "../services/authService.js";
-import { dashboardForSession } from "../config/access.js";
 
 /* referencias del DOM */
 
@@ -181,7 +179,9 @@ async function handleLogin(event) {
             sessionStatus.textContent = "No fue posible consultar los permisos.";
             sessionMessage.textContent = error.message || "No fue posible validar la sesión.";
         } else if (error.status === 401) {
+            clearSessionCsrf();
             sessionPanel.hidden = true;
+            changePasswordForm.hidden = true;
             loginForm.hidden = false;
             loginMessage.textContent = "Usuario o contraseña incorrectos, o no se pudo mantener la sesión.";
         } else if (error.status === 409 && error.code === "SESSION_LIMIT_REACHED") {
@@ -202,6 +202,7 @@ async function showSession() {
     const user = await getSession();
     loginForm.hidden = true;
     sessionPanel.hidden = false;
+    changePasswordForm.hidden = !user.requiere_cambio_password;
     logoutAllBtn.hidden = user.requiere_cambio_password;
     sessionMessage.textContent = "";
     if (!canPersistCsrf()) {
@@ -213,20 +214,17 @@ async function showSession() {
         return;
     }
 
-    sessionStatus.textContent = "Consultando permisos...";
-    const permissions = await getPermissions();
-    const dashboard = dashboardForSession(user, permissions);
-    if (dashboard) {
-        location.replace(new URL(dashboard, import.meta.url).href);
+    if (!canPersistCsrf()) {
+        sessionStatus.textContent = "No fue posible conservar el token CSRF para continuar.";
         return;
     }
-    sessionStatus.textContent =
-        "Sesión validada. El acceso a los módulos está pendiente de la asignación aprobada de roles y permisos.";
+    location.replace(new URL("../../index.html", import.meta.url).href);
 }
 
 function showLogin(message) {
     clearSessionCsrf();
     sessionPanel.hidden = true;
+    changePasswordForm.hidden = true;
     loginForm.hidden = false;
     loginMessage.textContent = message;
 }

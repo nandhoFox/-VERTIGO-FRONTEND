@@ -71,6 +71,36 @@ test("expired sessions clear the CSRF token and do not appear successful", async
     assert.equal(values.has("vertigo.csrf"), false);
 });
 
+test("a forbidden permissions read does not incorrectly report a CSRF failure", async () => {
+    globalThis.fetch = async () => jsonResponse({ success: false }, 403);
+    await assert.rejects(auth.getPermissions(), error => {
+        assert.equal(error.status, 403);
+        assert.match(error.message, /rechazada/);
+        assert.doesNotMatch(error.message, /CSRF/);
+        return true;
+    });
+});
+
+test("successful logout signals other tabs, but a rejected logout does not", async () => {
+    const signals = [];
+    globalThis.window = { localStorage: {
+        setItem(key, value) { signals.push([key, value]); },
+        removeItem(key) { signals.push([key, null]); }
+    } };
+    try {
+        values.set("vertigo.csrf", "synthetic-token");
+        globalThis.fetch = async () => jsonResponse({ success: false }, 403);
+        await assert.rejects(auth.logout(), error => error.status === 403);
+        assert.deepEqual(signals, []);
+        globalThis.fetch = async () => jsonResponse({ success: true });
+        await auth.logout();
+        assert.deepEqual(signals, [["vertigo.logout", "logout"], ["vertigo.logout", null]]);
+    } finally {
+        delete globalThis.window;
+        auth.clearSessionCsrf();
+    }
+});
+
 test("same-host CSRF cookie takes precedence over a stale token saved by another tab", async () => {
     auth.clearSessionCsrf();
     values.set("vertigo.csrf", "stale-csrf");

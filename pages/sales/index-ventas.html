@@ -216,6 +216,11 @@
                                     </p>
                                 </div>
                             </div>
+                            <nav class="pos-pagination" aria-label="Paginación del catálogo de ventas">
+                                <button type="button" id="posPreviousPage" disabled>‹ Anterior</button>
+                                <span id="posPageIndicator" aria-live="polite">—</span>
+                                <button type="button" id="posNextPage" disabled>Siguiente ›</button>
+                            </nav>
                         </section>
 
                         <section class="card pos-cart" aria-labelledby="cartTitle">
@@ -271,7 +276,7 @@
                                 <div class="sales-grand-total"><dt>Total a pagar</dt><dd id="saleTotal">—</dd></div>
                             </dl>
 
-                            <fieldset class="sales-payment" disabled>
+                            <fieldset class="sales-payment" id="salePaymentFields">
                                 <legend>Método de pago</legend>
                                 <label class="sales-payment-cash">
                                     <input type="radio" name="paymentMethod" value="cash" checked>
@@ -284,9 +289,9 @@
                                         type="number"
                                         id="cashReceived"
                                         min="0"
-                                        step="1"
+                                        step="0.01"
                                         inputmode="decimal"
-                                        placeholder="Pendiente de integración"
+                                        autocomplete="off"
                                     >
                                     <span>Cambio:</span>
                                     <output id="cashChange" aria-live="polite">—</output>
@@ -319,7 +324,7 @@
                                 </button>
                             </div>
                             <p class="pos-pending-note" id="saleStatus" role="status" aria-live="polite">
-                                No se registrará ni confirmará una venta desde esta interfaz sin respuesta real del Backend.
+                                La venta y el descuento de existencias se confirman juntos mediante el Backend.
                             </p>
                         </section>
                     </div>
@@ -436,9 +441,9 @@
                             <footer class="sales-list-footer">
                                 <span id="salesHistoryCount">— ventas</span>
                                 <div class="sales-pagination" aria-label="Paginación del historial de ventas">
-                                    <button type="button" disabled>‹ Anterior</button>
-                                    <span aria-live="polite">—</span>
-                                    <button type="button" disabled>Siguiente ›</button>
+                                    <button type="button" id="salesPreviousPage" disabled>‹ Anterior</button>
+                                    <span id="salesPageIndicator" aria-live="polite">—</span>
+                                    <button type="button" id="salesNextPage" disabled>Siguiente ›</button>
                                 </div>
                             </footer>
                         </section>
@@ -489,7 +494,7 @@
 
                 <footer class="sales-footer">
                     <span>VÉRTIGO</span>
-                    <span>Ventas pendientes de integración</span>
+                    <span>Historial consultado desde el Backend; escrituras deshabilitadas</span>
                 </footer>
             </main>
         </div>

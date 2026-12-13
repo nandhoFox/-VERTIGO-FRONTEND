@@ -222,13 +222,13 @@
 
                 <form class="card inventory-filters" id="inventoryFilters">
                     <label class="inventory-sr-only" for="inventorySearch">
-                        Buscar producto por nombre, código SKU o categoría
+                        Buscar producto por nombre o código SKU
                     </label>
                     <input
                         type="search"
                         id="inventorySearch"
                         name="search"
-                        placeholder="Buscar por nombre, código (SKU) o categoría..."
+                        placeholder="Buscar por nombre o código (SKU)..."
                         autocomplete="off"
                     >
                     <label class="inventory-sr-only" for="inventoryCategory">
@@ -266,7 +266,7 @@
                             <h2 id="inventoryListTitle">Listado de productos (Inventario)</h2>
                         </header>
                         <p class="inventory-list-note" id="inventoryListNote" aria-live="polite">
-                            Sin conexión a una fuente aprobada; no se muestran productos de ejemplo.
+                        Las existencias se consultarán mediante la API con permisos de sesión.
                         </p>
                         <div
                             class="inventory-table-scroll"
@@ -300,9 +300,9 @@
                         <footer class="inventory-list-footer">
                             <span id="inventoryProductCount">— productos</span>
                             <div class="inventory-pagination" aria-label="Paginación del inventario">
-                                <button type="button" disabled>‹ Anterior</button>
-                                <span aria-live="polite">—</span>
-                                <button type="button" disabled>Siguiente ›</button>
+                                <button type="button" id="inventoryPreviousPage" disabled>‹ Anterior</button>
+                                <span id="inventoryPageIndicator" aria-live="polite">—</span>
+                                <button type="button" id="inventoryNextPage" disabled>Siguiente ›</button>
                             </div>
                         </footer>
                     </section>
@@ -362,7 +362,7 @@
                             <h2 id="inventoryMovementsTitle">Movimientos de inventario</h2>
                         </header>
                         <p class="inventory-list-note">
-                            La consulta de movimientos está pendiente; no se muestran registros históricos ficticios.
+                            Los movimientos se consultan bajo demanda y solo si el Backend autoriza el permiso correspondiente.
                         </p>
                         <div
                             class="inventory-table-scroll"
@@ -382,7 +382,7 @@
                                         <th scope="col">Usuario</th>
                                     </tr>
                                 </thead>
-                                <tbody>
+                                <tbody id="inventoryMovementsBody">
                                     <tr>
                                         <td colspan="6" class="inventory-empty-cell">
                                             Movimientos pendientes de integración aprobada.
@@ -425,7 +425,7 @@
 
                 <footer class="inventory-footer">
                     <span>VÉRTIGO</span>
-                    <span>Existencias pendientes de integración</span>
+                    <span>Existencias consultadas desde el Backend</span>
                 </footer>
             </main>
         </div>

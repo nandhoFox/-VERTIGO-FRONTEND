@@ -32,7 +32,7 @@
     <script type="module" src="../../js/views/propietario.js"></script>
 </head>
 
-<body hidden>
+<body class="dashboard-owner" hidden>
 
     <!-- estructura principal -->
     <div class="app">
@@ -281,6 +281,11 @@
 
                     </div>
 
+                    <button type="button" class="dashboard-logout" id="dashboardLogout">
+                        Cerrar sesión
+                    </button>
+                    <p class="dashboard-session-error" id="dashboardSessionError" role="alert" hidden></p>
+
                 </div>
 
             </header>
@@ -432,6 +437,8 @@
                                 class="select"
                                 id="salesPeriod"
                                 aria-label="Seleccionar periodo de ventas"
+                                disabled
+                                title="Periodos pendientes de integración"
                             >
                                 <option value="" selected>
                                     Seleccionar periodo
@@ -496,7 +503,7 @@
 
                         <div class="quick">
 
-                            <a href="../sales/index-ventas.html?role=propietario&view=pos">
+                            <a aria-disabled="true" title="Registro de ventas pendiente de integración">
                                 <span class="quick__ico">
                                     <img
                                         src="../../assets/img/icons/carrito-naranja.svg"
@@ -506,12 +513,12 @@
 
                                 <span>
                                     <strong>Nueva venta</strong>
-                                    <small>Registrar venta rápida</small>
+                                    <small>Pendiente de integración</small>
                                 </span>
                             </a>
 
 
-                            <a aria-disabled="true">
+                            <a aria-disabled="true" title="Registro de compras pendiente de integración">
                                 <span class="quick__ico">
                                     <img
                                         src="../../assets/img/icons/caja-naranja.svg"
@@ -521,12 +528,12 @@
 
                                 <span>
                                     <strong>Registrar compra</strong>
-                                    <small>Ingresar nueva compra</small>
+                                    <small>Pendiente de integración</small>
                                 </span>
                             </a>
 
 
-                            <a aria-disabled="true">
+                            <a aria-disabled="true" title="Registro de productos pendiente de integración">
                                 <span class="quick__ico">
                                     <img
                                         src="../../assets/img/icons/mas-circulo-naranja.svg"
@@ -536,7 +543,7 @@
 
                                 <span>
                                     <strong>Añadir producto</strong>
-                                    <small>Crear nuevo producto</small>
+                                    <small>Pendiente de integración</small>
                                 </span>
                             </a>
 

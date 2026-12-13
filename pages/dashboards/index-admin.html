@@ -67,15 +67,15 @@
                     <img src="../../assets/img/icons/proveedores.svg" alt="">
                     <span>Proveedores</span>
                 </a>
-                <a aria-disabled="true" tabindex="-1" aria-label="Usuarios, módulo pendiente" title="Módulo pendiente">
+                <a href="../users/index-usuarios.html">
                     <img src="../../assets/img/icons/usuarios-blanco.svg" alt="">
-                    <span>Usuarios — pendiente</span>
+                    <span>Usuarios</span>
                 </a>
                 <a href="../reports/index-reportes.html?role=administrador">
                     <img src="../../assets/img/icons/reportes.svg" alt="">
                     <span>Reportes</span>
                 </a>
-                <a aria-disabled="true" tabindex="-1" aria-label="Auditoría, acceso limitado pendiente de definición" title="Acceso limitado pendiente de definición">
+                <a aria-disabled="true" tabindex="-1" hidden>
                     <img src="../../assets/img/icons/auditoria.svg" alt="">
                     <span>Auditoría — acceso limitado</span>
                 </a>
@@ -166,6 +166,8 @@
                             <span>Usuario sin conectar</span>
                         </div>
                     </div>
+                    <button type="button" class="dashboard-logout" id="adminLogout">Cerrar sesión</button>
+                    <p class="dashboard-session-error" id="adminSessionError" role="alert" hidden></p>
                 </div>
             </header>
 
@@ -261,7 +263,7 @@
                                 </span>
                                 <span>
                                     <strong>Administrar usuarios</strong>
-                                    <small>Pendiente de ruta y permisos aprobados.</small>
+                                    <small>Listado pendiente de integración.</small>
                                 </span>
                             </div>
                             <div class="admin-quick-item">
@@ -270,7 +272,7 @@
                                 </span>
                                 <span>
                                     <strong>Registrar compra</strong>
-                                    <small>Pendiente de módulo y permisos aprobados.</small>
+                                    <small>Registro pendiente de integración y autorización.</small>
                                 </span>
                             </div>
                             <div class="admin-quick-item">
@@ -279,7 +281,7 @@
                                 </span>
                                 <span>
                                     <strong>Añadir producto</strong>
-                                    <small>Pendiente de módulo y permisos aprobados.</small>
+                                    <small>Registro pendiente de integración y autorización.</small>
                                 </span>
                             </div>
                         </div>
@@ -344,7 +346,7 @@
                     </article>
                 </section>
 
-                <section class="card admin-audit" aria-labelledby="auditTitle">
+                <section class="card admin-audit" aria-labelledby="auditTitle" hidden>
                     <header class="card__head">
                         <img src="../../assets/img/icons/auditoria.svg" alt="">
                         <h2 id="auditTitle">Auditoría limitada</h2>

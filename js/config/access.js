@@ -18,15 +18,36 @@ export const pages = Object.freeze({
 
 export const roleMenus = Object.freeze({
     propietario: ["propietario", "ventas", "inventario", "compras", "productos", "categorias", "proveedores", "usuarios", "reportes", "auditoria", "configuracion"],
-    administrador: ["administrador", "ventas", "inventario", "compras", "productos", "categorias", "proveedores", "usuarios", "reportes", "auditoria"],
+    administrador: ["administrador", "ventas", "inventario", "compras", "productos", "categorias", "proveedores", "usuarios", "reportes"],
     vendedor: ["vendedor", "ventas", "productos", "inventario"]
 });
 
-// Populate only with verified PostgreSQL role and permission IDs and approved mappings.
+const backendRoles = new Map([
+    ["Propietario", "propietario"],
+    ["Administrador", "administrador"],
+    ["Vendedor", "vendedor"]
+]);
+
 const policy = {
-    roles: new Map(),
-    pagePermissions: new Map()
+    pagePermissions: new Map([
+        ["ventas", ["ventas.consultar", "ventas.consultar_propias"]],
+        ["inventario", ["inventario.consultar"]],
+        ["compras", ["compras.consultar"]],
+        ["productos", ["productos.consultar"]],
+        ["categorias", ["categorias.consultar"]],
+        ["proveedores", ["proveedores.consultar"]],
+        ["usuarios", ["usuarios.consultar"]],
+        ["auditoria", ["auditoria.consultar"]]
+    ])
 };
+
+export function sellerSalesViews(permissions) {
+    const names = new Set(permissions.map(permission => permission && permission.nombre));
+    return [
+        ...(names.has("ventas.registrar") ? ["pos"] : []),
+        ...(names.has("ventas.consultar_propias") ? ["history"] : [])
+    ];
+}
 
 export function pageUrl(pageId) {
     return pages[pageId] ? new URL(pages[pageId].path, frontendRoot).href : null;
@@ -38,25 +59,32 @@ export function pageIdForUrl(url) {
     return Object.keys(pages).find(id => new URL(pages[id].path, frontendRoot).pathname === target.pathname) || null;
 }
 
-export function roleForSession(user, accessPolicy = policy) {
-    const role = user && accessPolicy.roles.get(user.id_rol);
+export function roleForSession(user) {
+    const role = user && backendRoles.get(user.nombre_rol);
     return role && Object.hasOwn(roleMenus, role) ? role : null;
 }
 
 export function canAccessPage(user, permissions, pageId, accessPolicy = policy) {
-    const role = roleForSession(user, accessPolicy);
+    const role = roleForSession(user);
     const page = pages[pageId];
     if (!role || user.requiere_cambio_password !== false || !page || !Array.isArray(permissions) ||
         !roleMenus[role].includes(pageId) ||
         (page.dashboardRole && page.dashboardRole !== role)) return false;
 
+    const effectiveNames = new Set(permissions
+        .map(permission => permission && permission.nombre)
+        .filter(name => typeof name === "string" && name.trim()));
+    if (page.dashboardRole) return effectiveNames.size > 0;
+    if (role === "vendedor" && pageId === "ventas" && accessPolicy === policy) {
+        return sellerSalesViews(permissions).length > 0;
+    }
+
     const required = accessPolicy.pagePermissions.get(pageId);
     if (!Array.isArray(required) || required.length === 0) return false;
-    const effectiveIds = new Set(permissions.map(permission => permission && permission.id_permiso));
-    return required.every(id => id !== null && id !== undefined && effectiveIds.has(id));
+    return required.some(name => effectiveNames.has(name));
 }
 
 export function dashboardForSession(user, permissions, accessPolicy = policy) {
-    const role = roleForSession(user, accessPolicy);
+    const role = roleForSession(user);
     return role && canAccessPage(user, permissions, role, accessPolicy) ? pageUrl(role) : null;
 }

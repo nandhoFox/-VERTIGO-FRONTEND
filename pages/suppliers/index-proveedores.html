@@ -71,7 +71,7 @@
                 <div class="topbar__right">
                     <span class="online">
                         <i class="dot" aria-hidden="true"></i>
-                        Datos pendientes de integración
+                        Consulta protegida por permisos del Backend
                     </span>
                     <span class="topbar__sep" aria-hidden="true"></span>
                     <div class="notification-menu">
@@ -143,7 +143,7 @@
                             <h2>Total de proveedores</h2>
                         </header>
                         <p class="kpi__value">—</p>
-                        <p class="kpi__meta">Pendiente de fuente de datos</p>
+                        <p class="kpi__meta">Consulta protegida del Backend</p>
                     </article>
                     <article class="card kpi supplier-kpi">
                         <header>
@@ -153,7 +153,7 @@
                             <h2>Activos</h2>
                         </header>
                         <p class="kpi__value">—</p>
-                        <p class="kpi__meta">Pendiente de fuente de datos</p>
+                        <p class="kpi__meta">Consulta protegida del Backend</p>
                     </article>
                     <article class="card kpi supplier-kpi">
                         <header>
@@ -163,7 +163,7 @@
                             <h2>Inactivos</h2>
                         </header>
                         <p class="kpi__value">—</p>
-                        <p class="kpi__meta">Pendiente de fuente de datos</p>
+                        <p class="kpi__meta">Consulta protegida del Backend</p>
                     </article>
                     <article class="card kpi supplier-kpi">
                         <header>
@@ -188,7 +188,7 @@
                         class="supplier-action supplier-action--create"
                         disabled
                         aria-describedby="supplierActionNote"
-                        title="Pendiente de permisos, esquema y contrato aprobados"
+                        title="Disponible únicamente cuando la sesión tiene permiso de creación"
                     >
                         <span aria-hidden="true">+</span>
                         Nuevo proveedor
@@ -198,7 +198,7 @@
                         class="supplier-action supplier-action--edit"
                         disabled
                         aria-describedby="supplierActionNote"
-                        title="Pendiente de permisos, esquema y contrato aprobados"
+                        title="Selecciona un proveedor; la operación también requiere permiso del Backend"
                     >
                         <img src="../../assets/img/icons/rayo-naranja.svg" alt="">
                         Editar proveedor
@@ -234,8 +234,44 @@
                         Exportar (CSV)
                     </button>
                     <p class="supplier-action-note" id="supplierActionNote">
-                        No hay permisos, contratos ni formato CSV aprobados para ejecutar estas operaciones.
+                        La creación y edición dependen de permisos efectivos; cambio de estado y CSV siguen pendientes.
                     </p>
+                </section>
+
+                <section class="card supplier-editor" id="supplierEditor" aria-labelledby="supplierEditorTitle" hidden>
+                    <header class="card__head supplier-panel-heading">
+                        <img src="../../assets/img/icons/proveedores.svg" alt="">
+                        <h2 id="supplierEditorTitle">Nuevo proveedor</h2>
+                    </header>
+                    <form id="supplierForm">
+                        <div class="supplier-form-grid">
+                            <label class="supplier-field" for="supplierName">
+                                Nombre
+                                <input id="supplierName" name="nombre" type="text" maxlength="150" autocomplete="organization" required>
+                            </label>
+                            <label class="supplier-field" for="supplierDocument">
+                                NIT / Documento
+                                <input id="supplierDocument" name="documento" type="text" maxlength="30" autocomplete="off" required>
+                            </label>
+                            <label class="supplier-field" for="supplierPhone">
+                                Teléfono
+                                <input id="supplierPhone" name="telefono" type="tel" maxlength="30" autocomplete="tel">
+                            </label>
+                            <label class="supplier-field" for="supplierEmail">
+                                Correo
+                                <input id="supplierEmail" name="correo" type="email" maxlength="150" autocomplete="email">
+                            </label>
+                            <label class="supplier-field supplier-field--wide" for="supplierAddress">
+                                Dirección
+                                <textarea id="supplierAddress" name="direccion" maxlength="255" rows="2" autocomplete="street-address"></textarea>
+                            </label>
+                        </div>
+                        <p class="supplier-editor-feedback" id="supplierEditorFeedback" role="status" aria-live="polite" aria-atomic="true"></p>
+                        <div class="supplier-editor-actions">
+                            <button type="submit" class="supplier-editor-save" id="supplierSaveButton">Crear proveedor</button>
+                            <button type="button" class="supplier-editor-cancel" id="supplierCancelButton">Cancelar</button>
+                        </div>
+                    </form>
                 </section>
 
                 <form class="card supplier-filters" id="supplierFilters">
@@ -261,7 +297,7 @@
                         Filtrar
                     </button>
                     <p class="supplier-filter-note" id="supplierFilterNote">
-                        La búsqueda y el filtro quedan pendientes mientras no exista un catálogo aprobado.
+                        La búsqueda y el estado consultan el catálogo autorizado; las escrituras exigen permisos efectivos del Backend.
                     </p>
                     <p
                         class="supplier-feedback"
@@ -303,7 +339,7 @@
                                 <tbody id="supplierTableBody">
                                     <tr>
                                         <td colspan="7" class="supplier-empty-cell">
-                                            Pendiente de integración con una fuente aprobada de proveedores.
+                                            Los proveedores se cargarán desde el Backend después de validar los permisos de la sesión.
                                         </td>
                                     </tr>
                                 </tbody>
@@ -336,7 +372,6 @@
                                 <div><dt>Teléfono</dt><dd data-supplier-field="phone">Pendiente de integración</dd></div>
                                 <div><dt>Correo</dt><dd data-supplier-field="email">Pendiente de integración</dd></div>
                                 <div><dt>Dirección</dt><dd data-supplier-field="address">Pendiente de integración</dd></div>
-                                <div><dt>Ciudad</dt><dd data-supplier-field="city">Pendiente de integración</dd></div>
                                 <div><dt>Fecha de registro</dt><dd data-supplier-field="createdAt">Pendiente de integración</dd></div>
                                 <div><dt>Productos asociados</dt><dd data-supplier-field="productsCount">Pendiente de integración</dd></div>
                             </dl>
@@ -357,7 +392,7 @@
 
                 <footer class="suppliers-footer">
                     <span>VÉRTIGO</span>
-                    <span>Catálogo de proveedores pendiente de integración</span>
+                    <span>Catálogo consultado desde el Backend</span>
                 </footer>
             </main>
         </div>

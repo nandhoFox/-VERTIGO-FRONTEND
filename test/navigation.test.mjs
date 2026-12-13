@@ -12,15 +12,12 @@ import {
 } from "../js/config/access.js";
 import { initNavigation } from "../js/components/navigation.js";
 
-const user = { id_rol: 17, nombre: "Cuenta", apellido: "Sintética", requiere_cambio_password: false };
-const permissions = [{ id_permiso: 91 }, { id_permiso: 92 }];
+const user = { id_rol: 17, nombre_rol: "Vendedor", nombre: "Cuenta", apellido: "Sintética", requiere_cambio_password: false };
+const permissions = [{ nombre: "synthetic.dashboard" }, { nombre: "synthetic.sales" }];
 const syntheticPolicy = {
-    roles: new Map([[17, "vendedor"], [18, "propietario"]]),
     pagePermissions: new Map([
-        ["vendedor", [91]],
-        ["ventas", [92]],
-        ["productos", [93]],
-        ["propietario", [91]]
+        ["ventas", ["synthetic.sales"]],
+        ["productos", ["synthetic.products"]]
     ])
 };
 
@@ -61,9 +58,10 @@ test("pageIdForUrl does not throw a ReferenceError for known routes", () => {
 });
 
 test("unapproved mappings deny dashboards and modules despite supplied permissions", () => {
-    assert.equal(roleForSession(user), null);
-    assert.equal(dashboardForSession(user, permissions), null);
-    assert.equal(canAccessPage(user, permissions, "ventas"), false);
+    const unknownUser = { ...user, nombre_rol: "Synthetic role" };
+    assert.equal(roleForSession(unknownUser), null);
+    assert.equal(dashboardForSession(unknownUser, permissions), null);
+    assert.equal(canAccessPage(unknownUser, permissions, "ventas"), false);
 });
 
 test("simulated mappings require both the real role and effective page permissions", () => {
@@ -74,7 +72,53 @@ test("simulated mappings require both the real role and effective page permissio
     assert.equal(canAccessPage(user, permissions, "propietario", syntheticPolicy), false);
     assert.equal(canAccessPage(user, [], "ventas", syntheticPolicy), false);
     assert.equal(canAccessPage({ ...user, requiere_cambio_password: true }, permissions, "ventas", syntheticPolicy), false);
-    assert.equal(canAccessPage({ id_rol: 999 }, permissions, "ventas", syntheticPolicy), false);
+    assert.equal(canAccessPage({ nombre_rol: "Unknown" }, permissions, "ventas", syntheticPolicy), false);
+});
+
+test("dashboards follow each role and its approved synthetic permission mapping", () => {
+    const policy = { pagePermissions: new Map() };
+    for (const [backendRole, role] of [
+        ["Propietario", "propietario"], ["Administrador", "administrador"], ["Vendedor", "vendedor"]
+    ]) {
+        const account = { nombre_rol: backendRole, requiere_cambio_password: false };
+        assert.equal(dashboardForSession(account, [{ nombre: "synthetic.permission" }], policy), pageUrl(role));
+        assert.equal(dashboardForSession(account, [], policy), null);
+    }
+});
+
+test("a synthetic owner with 31 permissions must still satisfy the configured dashboard permission", () => {
+    const account = { nombre_rol: "Propietario", requiere_cambio_password: false };
+    const permissions = Array.from({ length: 31 }, (_, index) => ({ nombre: `synthetic.${index}` }));
+    assert.equal(dashboardForSession(account, permissions), pageUrl("propietario"));
+    assert.equal(dashboardForSession(account, []), null);
+    assert.equal(dashboardForSession(account, [{ id_permiso: 1 }]), null);
+});
+
+test("verified permission names control modules without extending role menus", () => {
+    const owner = { nombre_rol: "Propietario", requiere_cambio_password: false };
+    const seller = { nombre_rol: "Vendedor", requiere_cambio_password: false };
+    assert.equal(canAccessPage(owner, [{ nombre: "usuarios.consultar" }], "usuarios"), true);
+    assert.equal(canAccessPage(seller, [{ nombre: "usuarios.consultar" }], "usuarios"), false);
+    assert.equal(canAccessPage(seller, [{ nombre: "ventas.consultar_propias" }], "ventas"), true);
+    assert.equal(canAccessPage(seller, [{ nombre: "ventas.registrar" }], "ventas"), true);
+    assert.equal(canAccessPage(seller, [{ nombre: "ventas.consultar" }], "ventas"), false);
+    assert.equal(canAccessPage(owner, [{ nombre: "auditoria.consultar" }], "auditoria"), true);
+    assert.equal(canAccessPage(owner, [{ nombre: "productos.consultar" }], "reportes"), false);
+    assert.equal(canAccessPage(owner, [{ nombre: "productos.consultar" }], "configuracion"), false);
+});
+
+test("administrator navigation rejects audit and other roles even with extra permissions", () => {
+    const admin = { nombre_rol: "Administrador", requiere_cambio_password: false };
+    const audit = [{ nombre: "auditoria.consultar" }];
+    assert.equal(dashboardForSession(admin, []), null);
+    assert.equal(dashboardForSession(admin, audit), pageUrl("administrador"));
+    assert.equal(canAccessPage(admin, audit, "auditoria"), false);
+    assert.equal(canAccessPage(admin, audit, "propietario"), false);
+    assert.equal(canAccessPage(admin, [{ nombre: "ventas.consultar" }], "ventas"), true);
+    assert.equal(canAccessPage(admin, [{ nombre: "ventas.consultar_propias" }], "ventas"), true);
+    assert.equal(canAccessPage(admin, [{ nombre: "usuarios.consultar" }], "usuarios"), true);
+    assert.equal(canAccessPage(admin, audit, "reportes"), false);
+    assert.equal(canAccessPage(admin, audit, "configuracion"), false);
 });
 
 function fakeLink(label, href = "") {
@@ -125,7 +169,7 @@ test("simulated navigation connects permitted destinations and disables others",
     };
     globalThis.location = { href: pageUrl("ventas") };
     try {
-        initNavigation({ user, permissions, role: "vendedor", pageId: "ventas" }, syntheticPolicy);
+        initNavigation({ user, permissions: [...permissions, { nombre: "ventas.registrar" }], role: "vendedor", pageId: "ventas" }, syntheticPolicy);
         assert.equal(dashboard.href, pageUrl("vendedor"));
         assert.equal(sales.href, pageUrl("ventas"));
         assert.equal(products.getAttribute("aria-disabled"), "true");
@@ -139,5 +183,31 @@ test("simulated navigation connects permitted destinations and disables others",
     } finally {
         globalThis.document = originalDocument;
         globalThis.location = originalLocation;
+    }
+});
+
+test("administrator navigation hides audit even if it is included in effective permissions", () => {
+    const audit = fakeLink("Auditoría", pageUrl("auditoria"));
+    const nav = { querySelectorAll: () => [audit] };
+    const sidebar = {
+        querySelector(selector) { return selector === ".nav" ? nav : null; },
+        contains: () => false
+    };
+    const originalDocument = globalThis.document;
+    globalThis.document = {
+        querySelector(selector) { return selector === ".sidebar" ? sidebar : null; },
+        querySelectorAll: () => []
+    };
+    try {
+        initNavigation({
+            user: { nombre_rol: "Administrador", requiere_cambio_password: false },
+            permissions: [{ nombre: "auditoria.consultar" }],
+            role: "administrador",
+            pageId: "administrador"
+        });
+        assert.equal(audit.hidden, true);
+        assert.equal(audit.href, "");
+    } finally {
+        globalThis.document = originalDocument;
     }
 });

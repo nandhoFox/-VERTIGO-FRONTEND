@@ -256,6 +256,14 @@
     white-space: nowrap;
 }
 
+.category-table .category-status--active {
+    color: var(--success);
+}
+
+.category-table .category-status--inactive {
+    color: var(--error);
+}
+
 .category-table td.category-empty-cell {
     padding: 24px 12px;
     color: var(--text-2);

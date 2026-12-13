@@ -1,4 +1,4 @@
-import { canAccessPage, pageIdForUrl, pageUrl } from "../config/access.js";
+import { canAccessPage, pageIdForUrl, pageUrl, sellerSalesViews } from "../config/access.js";
 
 const labelTargets = {
     Dashboard: "dashboard",
@@ -39,17 +39,35 @@ export function initNavigation({ user, permissions, role, pageId }, accessPolicy
         const label = link.querySelector("span")?.textContent.trim().split(" — ")[0];
         const target = labelTargets[label];
         const destination = target === "dashboard" ? role : target;
+        if (role === "administrador" && destination === "auditoria") {
+            link.hidden = true;
+            disableLink(link);
+            return;
+        }
         if (!destination || !canAccessPage(user, permissions, destination, accessPolicy)) {
             disableLink(link);
             return;
+        }
+        if (role === "vendedor" && destination === "ventas") {
+            const view = label === "Mis ventas" ? "history" : label === "Nueva venta" ? "pos" : null;
+            if (view && !sellerSalesViews(permissions).includes(view)) {
+                disableLink(link);
+                return;
+            }
         }
 
         const href = new URL(pageUrl(destination));
         if (label === "Mis ventas") href.searchParams.set("view", "history");
         if (label === "Nueva venta") href.searchParams.set("view", "pos");
         enableLink(link, href.href);
-        link.classList.toggle("active", destination === pageId && label !== "Mis ventas");
-        if (destination === pageId && label !== "Mis ventas") {
+        const selectedSalesView = role === "vendedor" && destination === "ventas" && pageId === "ventas"
+            ? document.querySelector('[data-sales-tab][aria-pressed="true"]')?.dataset.salesTab
+            : null;
+        const active = destination === pageId && (selectedSalesView
+            ? (selectedSalesView === "history" ? label === "Mis ventas" : label === "Nueva venta")
+            : label !== "Mis ventas");
+        link.classList.toggle("active", active);
+        if (active) {
             link.setAttribute("aria-current", "page");
         } else {
             link.removeAttribute("aria-current");
@@ -60,6 +78,7 @@ export function initNavigation({ user, permissions, role, pageId }, accessPolicy
     if (brand) {
         if (canAccessPage(user, permissions, role, accessPolicy)) enableLink(brand, pageUrl(role));
         else disableLink(brand);
+        if (role === "administrador") brand.setAttribute("aria-label", "VERTIGO, Dashboard Administrador");
     }
 
     document.querySelectorAll("a[href]").forEach(link => {
@@ -68,6 +87,12 @@ export function initNavigation({ user, permissions, role, pageId }, accessPolicy
         const destination = pageIdForUrl(href.href);
         if (!destination) return;
         if (!canAccessPage(user, permissions, destination, accessPolicy)) {
+            disableLink(link);
+            return;
+        }
+        if (role === "vendedor" && destination === "ventas" &&
+            ["pos", "history"].includes(href.searchParams.get("view")) &&
+            !sellerSalesViews(permissions).includes(href.searchParams.get("view"))) {
             disableLink(link);
             return;
         }

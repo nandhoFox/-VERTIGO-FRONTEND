@@ -1,6 +1,7 @@
 import { initSidebar } from "../components/sidebar.js";
 import { initNotifications } from "../components/header.js";
 import { getVerifiedRole, initProtectedPage } from "../components/sessionGuard.js";
+import { listInventory, listInventoryMovements } from "../services/commerceService.js";
 
 const roleContexts = {
     propietario: {
@@ -82,6 +83,14 @@ function initInventario() {
     const productCount = document.querySelector("#inventoryProductCount");
     const viewMovements = document.querySelector("#viewInventoryMovements");
     const movementSection = document.querySelector("#inventoryMovements");
+    const movementBody = movementSection?.querySelector("tbody");
+    const totalProductCount = document.querySelector("#totalProductCount");
+    const productTableNote = document.querySelector("#inventoryListNote");
+    const detail = document.querySelector("#inventoryProductDetail");
+    const detailEmpty = document.querySelector("#inventoryDetailEmpty");
+    const previousPage = document.querySelector("#inventoryPreviousPage");
+    const nextPage = document.querySelector("#inventoryNextPage");
+    const pageIndicator = document.querySelector("#inventoryPageIndicator");
 
     if (
         !navigation ||
@@ -99,7 +108,15 @@ function initInventario() {
         !emptyCell ||
         !productCount ||
         !viewMovements ||
-        !movementSection
+        !movementSection ||
+        !movementBody ||
+        !totalProductCount ||
+        !productTableNote ||
+        !detail ||
+        !detailEmpty ||
+        !previousPage ||
+        !nextPage ||
+        !pageIndicator
     ) {
         console.error("VERTIGO: No se encontró la estructura requerida del módulo Inventario.");
         return;
@@ -112,7 +129,7 @@ function initInventario() {
     profileRole.textContent = roleConfig ? roleConfig.label : "Rol no disponible";
     roleHeading.textContent = roleConfig ? roleConfig.label : "Contexto de rol pendiente";
     roleContextNote.textContent = roleConfig
-        ? `Contexto de sesión validado para ${roleConfig.label}. El Backend verifica la autorización.`
+        ? `Sesión de ${roleConfig.label} validada. La consulta de existencias y movimientos requiere permisos del Backend; los ajustes siguen deshabilitados.`
         : "No se recibió un contexto de rol válido. La vista permanece en modo de consulta y las operaciones requieren autorización del Backend.";
 
     if (isSeller) {
@@ -189,13 +206,173 @@ function initInventario() {
     }
 
     emptyCell.colSpan = canManage ? 8 : 7;
+    const pageSize = 8;
+    let activePage = 1;
+    let requestId = 0;
+    let movementsLoaded = false;
+    let totalProducts;
+
+    function showInventoryDetail(product) {
+        detailEmpty.hidden = Boolean(product);
+        detail.hidden = !product;
+        if (!product) return;
+        const values = {
+            detailProductName: product.nombre,
+            detailProductSku: product.codigo_barras,
+            detailProductCategory: product.categoria,
+            detailSalePrice: product.precio_venta,
+            detailCurrentStock: product.stock_actual,
+            detailMinimumStock: product.stock_minimo
+        };
+        Object.entries(values).forEach(([id, value]) => {
+            const element = document.querySelector(`#${id}`);
+            if (element) element.textContent = value ?? "—";
+        });
+    }
+
+    async function loadInventory() {
+        const currentRequest = ++requestId;
+        feedback.textContent = "";
+        productTableNote.textContent = "Consultando existencias autorizadas por el Backend.";
+        try {
+            const [result, total] = await Promise.all([
+                listInventory({
+                    page: activePage,
+                    pageSize,
+                    search: searchInput.value
+                }),
+                totalProducts === undefined
+                    ? listInventory({ page: 1, pageSize: 1 })
+                    : Promise.resolve({ total: totalProducts })
+            ]);
+            if (currentRequest !== requestId) return;
+            totalProducts = total.total;
+            const pageCount = Math.ceil(result.total / pageSize);
+            activePage = Math.min(activePage, Math.max(pageCount, 1));
+            if (pageCount > 0 && result.page !== activePage) return loadInventory();
+            totalProductCount.textContent = String(totalProducts);
+            productCount.textContent = `${result.total} productos`;
+            pageIndicator.textContent = pageCount ? `${activePage} / ${pageCount}` : "—";
+            previousPage.disabled = activePage <= 1 || pageCount === 0;
+            nextPage.disabled = activePage >= pageCount || pageCount === 0;
+            tableBody.replaceChildren();
+            if (!result.data.length) {
+                const row = document.createElement("tr");
+                const cell = document.createElement("td");
+                cell.colSpan = canManage ? 8 : 7;
+                cell.className = "inventory-empty-cell";
+                cell.textContent = "No se encontraron productos para esta consulta.";
+                row.append(cell);
+                tableBody.append(row);
+                showInventoryDetail(null);
+                productTableNote.textContent = "No se encontraron productos para esta consulta.";
+                return;
+            }
+            result.data.forEach((product, index) => {
+                const row = document.createElement("tr");
+                row.tabIndex = 0;
+                const values = [
+                    String((activePage - 1) * pageSize + index + 1),
+                    product.codigo_barras,
+                    product.nombre,
+                    product.categoria,
+                    product.precio_venta,
+                    product.stock_actual,
+                    product.estado ? "Activo" : "Inactivo"
+                ];
+                values.forEach(value => {
+                    const cell = document.createElement("td");
+                    cell.textContent = value ?? "—";
+                    row.append(cell);
+                });
+                if (canManage) {
+                    const actionCell = document.createElement("td");
+                    actionCell.textContent = "Pendiente";
+                    row.append(actionCell);
+                }
+                row.addEventListener("click", () => showInventoryDetail(product));
+                row.addEventListener("keydown", event => {
+                    if (event.key === "Enter" || event.key === " ") {
+                        event.preventDefault();
+                        showInventoryDetail(product);
+                    }
+                });
+                tableBody.append(row);
+            });
+            productTableNote.textContent = "Existencias consultadas desde el Backend.";
+        } catch (error) {
+            if (currentRequest !== requestId) return;
+            tableBody.replaceChildren();
+            const row = document.createElement("tr");
+            const cell = document.createElement("td");
+            cell.colSpan = canManage ? 8 : 7;
+            cell.className = "inventory-empty-cell";
+            cell.textContent = "No fue posible consultar las existencias.";
+            row.append(cell);
+            tableBody.append(row);
+            feedback.textContent = error.message;
+            productTableNote.textContent = "No se pudo cargar el inventario.";
+            totalProductCount.textContent = "—";
+            productCount.textContent = "— productos";
+            pageIndicator.textContent = "—";
+            previousPage.disabled = true;
+            nextPage.disabled = true;
+            showInventoryDetail(null);
+        }
+    }
+
+    async function loadMovements() {
+        if (!canManage || movementsLoaded) return;
+        movementBody.setAttribute("aria-busy", "true");
+        try {
+            const result = await listInventoryMovements({ page: 1, pageSize: 25 });
+            movementBody.replaceChildren();
+            if (!result.data.length) {
+                const row = document.createElement("tr");
+                const cell = document.createElement("td");
+                cell.colSpan = 6;
+                cell.className = "inventory-empty-cell";
+                cell.textContent = "No hay movimientos registrados.";
+                row.append(cell);
+                movementBody.append(row);
+                movementsLoaded = true;
+                return;
+            }
+            result.data.forEach(movement => {
+                const row = document.createElement("tr");
+                const reference = movement.id_compra
+                    ? `Compra ${movement.id_compra}`
+                    : movement.id_venta
+                        ? `Venta ${movement.id_venta}`
+                        : movement.motivo;
+                [
+                    movement.fecha_movimiento
+                        ? new Date(movement.fecha_movimiento).toLocaleString()
+                        : "—",
+                    movement.tipo_movimiento,
+                    reference,
+                    movement.cantidad,
+                    movement.stock_posterior,
+                    `${movement.usuario || ""} ${movement.apellido_usuario || ""}`.trim()
+                ].forEach(value => {
+                    const cell = document.createElement("td");
+                    cell.textContent = value ?? "—";
+                    row.append(cell);
+                });
+                movementBody.append(row);
+            });
+            movementsLoaded = true;
+        } catch (error) {
+            feedback.textContent = error.message;
+        } finally {
+            movementBody.setAttribute("aria-busy", "false");
+        }
+    }
 
     filters.addEventListener("submit", event => {
         event.preventDefault();
-        const query = searchInput.value.trim();
-        feedback.textContent = query
-            ? "El catálogo no está conectado; no se ejecutó una búsqueda ni se aplicó ningún filtro."
-            : "No hay un catálogo conectado; no se consultó ni filtró información.";
+        activePage = 1;
+        loadInventory();
     });
 
     searchInput.addEventListener("input", () => {
@@ -203,10 +380,21 @@ function initInventario() {
     });
 
     viewMovements.addEventListener("click", () => {
+        loadMovements();
         movementSection.scrollIntoView({ behavior: "smooth", block: "start" });
     });
 
-    productCount.textContent = "— productos";
+    previousPage.addEventListener("click", () => {
+        if (activePage > 1) {
+            activePage -= 1;
+            loadInventory();
+        }
+    });
+    nextPage.addEventListener("click", () => {
+        activePage += 1;
+        loadInventory();
+    });
+    loadInventory();
 }
 
 initProtectedPage(initInventario);

@@ -71,7 +71,7 @@
                 <div class="topbar__right">
                     <span class="online">
                         <i class="dot" aria-hidden="true"></i>
-                        Datos pendientes de integración
+                        Consulta protegida por permisos del Backend
                     </span>
                     <span class="topbar__sep" aria-hidden="true"></span>
                     <div class="notification-menu">
@@ -131,7 +131,7 @@
                 </section>
 
                 <p class="categories-role-note" id="roleContextNote" aria-live="polite">
-                    El contexto de rol no está disponible. Este módulo espera una integración aprobada.
+                    El contexto de rol no está disponible. La consulta requiere autenticación y permisos del Backend.
                 </p>
 
                 <section class="categories-kpis" aria-label="Indicadores de categorías">
@@ -143,7 +143,7 @@
                             <h2>Total de categorías</h2>
                         </header>
                         <p class="kpi__value">—</p>
-                        <p class="kpi__meta">Pendiente de fuente de datos</p>
+                        <p class="kpi__meta">Consulta protegida del Backend</p>
                     </article>
                     <article class="card kpi category-kpi">
                         <header>
@@ -153,7 +153,7 @@
                             <h2>Activas</h2>
                         </header>
                         <p class="kpi__value">—</p>
-                        <p class="kpi__meta">Pendiente de fuente de datos</p>
+                        <p class="kpi__meta">Consulta protegida del Backend</p>
                     </article>
                     <article class="card kpi category-kpi">
                         <header>
@@ -163,7 +163,7 @@
                             <h2>Inactivas</h2>
                         </header>
                         <p class="kpi__value">—</p>
-                        <p class="kpi__meta">Pendiente de fuente de datos</p>
+                        <p class="kpi__meta">Consulta protegida del Backend</p>
                     </article>
                 </section>
 
@@ -229,7 +229,7 @@
                         Filtrar
                     </button>
                     <p class="category-filter-note" id="categoryFilterNote">
-                        La búsqueda y el filtro quedan pendientes mientras no exista un catálogo aprobado.
+                        La búsqueda y el estado consultan el catálogo autorizado; las operaciones de escritura siguen deshabilitadas.
                     </p>
                     <p
                         class="category-feedback"
@@ -247,7 +247,7 @@
                             <h2 id="categoryListTitle">Listado de categorías</h2>
                         </header>
                         <p class="category-list-note" id="categoryListNote" aria-live="polite">
-                            El catálogo no está conectado; no se muestran registros de ejemplo ni se puede confirmar si existen categorías.
+                            Las categorías se cargarán desde el Backend después de validar los permisos de la sesión.
                         </p>
                         <div
                             class="category-table-scroll"
@@ -322,7 +322,7 @@
 
                 <footer class="categories-footer">
                     <span>VÉRTIGO</span>
-                    <span>Catálogo de categorías pendiente de integración</span>
+                    <span>Catálogo consultado desde el Backend</span>
                 </footer>
             </main>
         </div>

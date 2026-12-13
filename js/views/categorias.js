@@ -1,6 +1,7 @@
 import { initSidebar } from "../components/sidebar.js";
 import { initNotifications } from "../components/header.js";
 import { getVerifiedRole, initProtectedPage } from "../components/sessionGuard.js";
+import { listCategories } from "../services/commerceService.js";
 
 const roleContexts = {
     propietario: {
@@ -56,6 +57,13 @@ function initCategorias() {
     const searchInput = document.querySelector("#categorySearch");
     const statusFilter = document.querySelector("#categoryStatus");
     const feedback = document.querySelector("#categoryFeedback");
+    const tableBody = document.querySelector("#categoryTableBody");
+    const listNote = document.querySelector("#categoryListNote");
+    const categoryCount = document.querySelector("#categoryCount");
+    const pageIndicator = document.querySelector("#pageIndicator");
+    const previousPage = document.querySelector("#previousPage");
+    const nextPage = document.querySelector("#nextPage");
+    const kpiValues = document.querySelectorAll(".category-kpi .kpi__value");
 
     if (
         !navigation ||
@@ -68,7 +76,14 @@ function initCategorias() {
         !filterForm ||
         !searchInput ||
         !statusFilter ||
-        !feedback
+        !feedback ||
+        !tableBody ||
+        !listNote ||
+        !categoryCount ||
+        !pageIndicator ||
+        !previousPage ||
+        !nextPage ||
+        kpiValues.length < 3
     ) {
         console.error("VERTIGO: No se encontró la estructura requerida del módulo Categorías.");
         return;
@@ -78,8 +93,8 @@ function initCategorias() {
     profileRole.textContent = roleConfig ? roleConfig.label : "Rol no disponible";
     roleHeading.textContent = roleConfig ? roleConfig.label : "Contexto de rol pendiente";
     roleContextNote.textContent = roleConfig
-        ? `Contexto de sesión validado para ${roleConfig.label}. El Backend verifica la autorización.`
-        : "No se recibió un contexto de rol válido. La vista permanece en modo de consulta y las operaciones requieren autorización del Backend.";
+        ? `Sesión de ${roleConfig.label} validada. Las consultas requieren permisos del Backend; las operaciones de escritura siguen deshabilitadas.`
+        : "No se recibió un contexto de rol válido. La consulta requiere autorización efectiva del Backend.";
 
     dashboardBrand.href = roleConfig ? roleConfig.dashboardHref : "./index-categorias.html";
     dashboardBrand.setAttribute(
@@ -123,16 +138,151 @@ function initCategorias() {
         element.hidden = !canShowManagement;
     });
 
+    const pageSize = 8;
+    let activePage = 1;
+    let requestId = 0;
+    let selectedCategory = null;
+
+    function showCategoryDetail(category) {
+        selectedCategory = category;
+        const empty = document.querySelector("#categoryDetailEmpty");
+        const detail = document.querySelector("#categoryDetail");
+        if (!empty || !detail) return;
+        empty.hidden = Boolean(category);
+        detail.hidden = !category;
+        if (!category) return;
+        const values = {
+            name: category.nombre,
+            status: category.estado ? "Activa" : "Inactiva",
+            productsCount: String(category.productos_count ?? 0),
+            description: category.descripcion || "—"
+        };
+        detail.querySelectorAll("[data-category-field]").forEach(field => {
+            const value = values[field.dataset.categoryField];
+            if (value !== undefined) field.textContent = value;
+        });
+    }
+
+    function renderCategories(categories, total) {
+        tableBody.replaceChildren();
+        if (!categories.length) {
+            const row = document.createElement("tr");
+            const cell = document.createElement("td");
+            cell.colSpan = canShowManagement ? 6 : 5;
+            cell.className = "category-empty-cell";
+            cell.textContent = "No se encontraron categorías para estos filtros.";
+            row.append(cell);
+            tableBody.append(row);
+            showCategoryDetail(null);
+            return;
+        }
+
+        categories.forEach((category, index) => {
+            const row = document.createElement("tr");
+            row.tabIndex = 0;
+            row.setAttribute("aria-selected", String(category === selectedCategory));
+            const values = [
+                String((activePage - 1) * pageSize + index + 1),
+                category.nombre,
+                category.descripcion || "—",
+                category.estado ? "Activa" : "Inactiva",
+                String(category.productos_count ?? 0)
+            ];
+            values.forEach((value, valueIndex) => {
+                const cell = document.createElement("td");
+                if (valueIndex === 3) {
+                    const status = document.createElement("span");
+                    status.className = `category-status category-status--${category.estado ? "active" : "inactive"}`;
+                    status.textContent = value;
+                    cell.append(status);
+                } else {
+                    cell.textContent = value;
+                }
+                row.append(cell);
+            });
+            if (canShowManagement) {
+                const actionCell = document.createElement("td");
+                actionCell.textContent = "Pendiente";
+                row.append(actionCell);
+            }
+            row.addEventListener("click", () => showCategoryDetail(category));
+            row.addEventListener("keydown", event => {
+                if (event.key === "Enter" || event.key === " ") {
+                    event.preventDefault();
+                    showCategoryDetail(category);
+                }
+            });
+            tableBody.append(row);
+        });
+    }
+
+    async function loadCategories() {
+        const currentRequest = ++requestId;
+        const search = searchInput.value;
+        const status = statusFilter.value;
+        feedback.textContent = "";
+        listNote.textContent = "Consultando categorías autorizadas por el Backend.";
+        try {
+            const [result, all, active, inactive] = await Promise.all([
+                listCategories({ page: activePage, pageSize, search, status }),
+                listCategories({ page: 1, pageSize: 1 }),
+                listCategories({ page: 1, pageSize: 1, status: "active" }),
+                listCategories({ page: 1, pageSize: 1, status: "inactive" })
+            ]);
+            if (currentRequest !== requestId) return;
+            const pageCount = Math.ceil(result.total / pageSize);
+            activePage = Math.min(activePage, Math.max(pageCount, 1));
+            if (pageCount > 0 && result.page !== activePage) {
+                return loadCategories();
+            }
+            kpiValues[0].textContent = String(all.total);
+            kpiValues[1].textContent = String(active.total);
+            kpiValues[2].textContent = String(inactive.total);
+            categoryCount.textContent = `Total: ${result.total}`;
+            pageIndicator.textContent = pageCount ? `${activePage} / ${pageCount}` : "—";
+            previousPage.disabled = activePage <= 1 || pageCount === 0;
+            nextPage.disabled = activePage >= pageCount || pageCount === 0;
+            listNote.textContent = result.total
+                ? "Categorías consultadas desde el Backend."
+                : "No se encontraron categorías para la consulta.";
+            renderCategories(result.data, result.total);
+        } catch (error) {
+            if (currentRequest !== requestId) return;
+            listNote.textContent = "No se pudo cargar el catálogo de categorías.";
+            feedback.textContent = error.message;
+            tableBody.replaceChildren();
+            showCategoryDetail(null);
+            categoryCount.textContent = "Total: —";
+            pageIndicator.textContent = "—";
+            previousPage.disabled = true;
+            nextPage.disabled = true;
+            kpiValues.forEach(value => { value.textContent = "—"; });
+        }
+    }
+
     filterForm.addEventListener("submit", event => {
         event.preventDefault();
-        feedback.textContent = "El catálogo no está conectado; no se ejecutó una consulta ni se aplicaron filtros.";
+        activePage = 1;
+        loadCategories();
     });
     searchInput.addEventListener("input", () => {
         feedback.textContent = "";
     });
     statusFilter.addEventListener("change", () => {
-        feedback.textContent = "";
+        activePage = 1;
+        loadCategories();
     });
+    previousPage.addEventListener("click", () => {
+        if (activePage > 1) {
+            activePage -= 1;
+            loadCategories();
+        }
+    });
+    nextPage.addEventListener("click", () => {
+        activePage += 1;
+        loadCategories();
+    });
+    loadCategories();
 }
 
 initProtectedPage(initCategorias);

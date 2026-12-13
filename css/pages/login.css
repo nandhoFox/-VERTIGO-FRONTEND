@@ -396,6 +396,7 @@ body.light .login-security > img {
 
 #loginForm[hidden],
 #sessionPanel[hidden],
+#changePasswordForm[hidden],
 #logoutAllBtn[hidden] {
     display: none;
 }

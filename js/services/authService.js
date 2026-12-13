@@ -7,6 +7,8 @@ import {
 
 export { canPersistCsrf, clearSessionCsrf };
 
+export const LOGOUT_SIGNAL_KEY = "vertigo.logout";
+
 export class AuthError extends Error {
     constructor(message, status = 0, code = "") {
         super(message);
@@ -40,7 +42,10 @@ async function request(path, { method = "GET", body, csrfToken } = {}) {
     }
     if (!response.ok) {
         if (response.status === 403) {
-            throw new AuthError("La solicitud fue rechazada por el backend. Verifica el origen y el token CSRF de esta pestaña.", 403);
+            const message = method === "GET"
+                ? "La solicitud fue rechazada por el backend."
+                : "La solicitud fue rechazada por el backend. Verifica el origen y el token CSRF de esta pestaña.";
+            throw new AuthError(message, 403);
         }
         throw new AuthError("La solicitud no pudo completarse.", response.status, data.code || "");
     }
@@ -89,4 +94,12 @@ export async function changePassword(currentPassword, newPassword) {
 export async function logout(all = false) {
     await authenticatedPost(all ? "/logout-all" : "/logout");
     clearSessionCsrf();
+    if (typeof window !== "undefined") {
+        try {
+            window.localStorage.setItem(LOGOUT_SIGNAL_KEY, "logout");
+            window.localStorage.removeItem(LOGOUT_SIGNAL_KEY);
+        } catch (error) {
+            console.warn("VERTIGO: No se pudo comunicar el cierre de sesión a otras pestañas.", error);
+        }
+    }
 }

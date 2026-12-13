@@ -139,6 +139,97 @@
     margin: 0;
 }
 
+.supplier-editor[hidden] {
+    display: none;
+}
+
+.supplier-editor {
+    padding: 14px;
+}
+
+.supplier-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.supplier-field {
+    display: grid;
+    gap: 6px;
+    min-width: 0;
+    color: var(--text-2);
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.supplier-field--wide {
+    grid-column: 1 / -1;
+}
+
+.supplier-field input,
+.supplier-field textarea {
+    width: 100%;
+    min-width: 0;
+    min-height: 40px;
+    padding: 9px 11px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    color: var(--text);
+    background: var(--bg-2);
+    font: inherit;
+    font-weight: 400;
+}
+
+.supplier-field textarea {
+    resize: vertical;
+}
+
+.supplier-field input:focus-visible,
+.supplier-field textarea:focus-visible,
+.supplier-editor-actions button:focus-visible {
+    outline: 2px solid var(--primary-hover);
+    outline-offset: 2px;
+}
+
+.supplier-editor-feedback {
+    min-height: 1.5em;
+    margin: 10px 0 0;
+    color: var(--info);
+    font-size: 11px;
+}
+
+.supplier-editor-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    margin-top: 6px;
+}
+
+.supplier-editor-actions button {
+    min-height: 40px;
+    padding: 8px 14px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.supplier-editor-save {
+    border-color: #15803D;
+    color: #FFFFFF;
+    background: #15803D;
+}
+
+.supplier-editor-save:disabled {
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+
+.supplier-editor-cancel {
+    color: var(--text);
+    background: var(--bg-2);
+}
+
 .supplier-filters {
     display: grid;
     grid-template-columns: minmax(0, 1.5fr) minmax(180px, 0.8fr) auto;
@@ -267,6 +358,14 @@
 
 .supplier-table td {
     white-space: nowrap;
+}
+
+.supplier-table td.supplier-status--active {
+    color: var(--success);
+}
+
+.supplier-table td.supplier-status--inactive {
+    color: var(--error);
 }
 
 .supplier-table td.supplier-empty-cell {
@@ -502,6 +601,14 @@
 
     .supplier-filters {
         grid-template-columns: minmax(0, 1fr);
+    }
+
+    .supplier-form-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .supplier-field--wide {
+        grid-column: auto;
     }
 
     .supplier-filter-button {

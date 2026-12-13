@@ -114,7 +114,7 @@
                 <div class="topbar__right">
                     <span class="online">
                         <i class="dot" aria-hidden="true"></i>
-                        Auditoría pendiente de integración
+                        Consulta protegida por permisos del Backend
                     </span>
                     <span class="topbar__sep" aria-hidden="true"></span>
 
@@ -183,7 +183,7 @@
                             </span>
                             <h2>Total de registros</h2>
                         </header>
-                        <p class="audit-kpi__value">—</p>
+                        <p class="audit-kpi__value" id="auditTotalCount">—</p>
                         <p class="audit-kpi__meta">Pendiente de integración</p>
                     </article>
                     <article class="card audit-kpi">
@@ -226,20 +226,22 @@
 
                     <form id="auditFilters" class="audit-filters">
                         <label class="audit-field" for="auditUser">
-                            Usuario
+                            ID de usuario
                             <input
-                                type="search"
+                                type="number"
                                 id="auditUser"
                                 name="user"
-                                autocomplete="off"
+                                min="1"
+                                step="1"
+                                inputmode="numeric"
                                 aria-describedby="auditFilterNote"
                             >
                         </label>
 
                         <label class="audit-field" for="auditRole">
                             Rol
-                            <select id="auditRole" name="role">
-                                <option value="">Todos los roles</option>
+                            <select id="auditRole" name="role" disabled>
+                                <option value="">Filtro de rol no disponible en el contrato de auditoría</option>
                                 <option value="propietario">Propietario</option>
                                 <option value="administrador">Administrador</option>
                                 <option value="vendedor">Vendedor</option>
@@ -264,11 +266,11 @@
                             <legend>Rango de fechas</legend>
                             <label class="audit-field" for="auditStartDate">
                                 Fecha inicial
-                                <input type="date" id="auditStartDate" name="startDate">
+                                <input type="date" id="auditStartDate" name="startDate" disabled>
                             </label>
                             <label class="audit-field" for="auditEndDate">
                                 Fecha final
-                                <input type="date" id="auditEndDate" name="endDate">
+                                <input type="date" id="auditEndDate" name="endDate" disabled>
                             </label>
                         </fieldset>
 
@@ -283,7 +285,7 @@
                         </div>
 
                         <p class="audit-filter-note" id="auditFilterNote">
-                            Los catálogos de módulos y acciones y la fuente de auditoría están pendientes de aprobación e integración.
+                            El filtro requiere ID de usuario. Los filtros de rol, módulo, acción y fechas siguen deshabilitados hasta aprobar sus contratos.
                         </p>
                         <div class="audit-status" id="auditStatus" aria-live="polite">
                             <p data-audit-state="pending" role="status">
@@ -300,7 +302,7 @@
                     <header class="card__head">
                         <img src="../../assets/img/icons/auditoria.svg" alt="">
                         <h2 id="auditRecordsTitle">Registro de actividades</h2>
-                        <span class="audit-record-count">Conteo pendiente de integración</span>
+                        <span class="audit-record-count" id="auditRecordCount">Conteo pendiente de consulta</span>
                     </header>
 
                     <div
@@ -315,22 +317,26 @@
                                 <tr>
                                     <th scope="col">Número</th>
                                     <th scope="col">Fecha y hora</th>
-                                    <th scope="col">Usuario</th>
-                                    <th scope="col">Rol</th>
-                                    <th scope="col">Módulo</th>
+                                    <th scope="col">ID Usuario</th>
+                                    <th scope="col">Tabla</th>
                                     <th scope="col">Acción</th>
                                     <th scope="col">Descripción</th>
                                 </tr>
                             </thead>
                             <tbody id="auditRecordsBody">
                                 <tr>
-                                    <td colspan="7" class="audit-empty-cell">
-                                        Los registros aparecerán cuando exista una fuente aprobada. No se muestran actividades de ejemplo.
+                                    <td colspan="6" class="audit-empty-cell">
+                                        Los registros se consultarán mediante la API autorizada; no se muestran datos de ejemplo.
                                     </td>
                                 </tr>
                             </tbody>
                         </table>
                     </div>
+                    <nav class="audit-pagination" aria-label="Paginación del registro de auditoría">
+                        <button type="button" id="auditPreviousPage" disabled>‹ Anterior</button>
+                        <span id="auditPageIndicator" aria-live="polite">—</span>
+                        <button type="button" id="auditNextPage" disabled>Siguiente ›</button>
+                    </nav>
                 </section>
 
                 <section class="card audit-information" aria-labelledby="auditInfoTitle">

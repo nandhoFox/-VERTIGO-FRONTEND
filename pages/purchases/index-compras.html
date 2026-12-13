@@ -233,41 +233,54 @@
                             <h2 id="registrationTitle">Registrar compra</h2>
                         </header>
                         <p class="purchase-note">
-                            Estructura preparada. Campos, permisos, reglas, cálculos y envío esperan contratos aprobados.
-                            No se guardará ni simulará ninguna compra.
+                            La compra se registra como pendiente. Las existencias solo aumentan después de confirmar la recepción.
                         </p>
                         <form id="purchaseRegistrationForm">
-                            <fieldset class="purchase-form-fields" disabled aria-describedby="registrationPendingNote">
-                                <legend class="purchases-sr-only">Datos propuestos para una compra, pendientes de aprobación</legend>
+                            <fieldset class="purchase-form-fields" id="purchaseFormFields" disabled aria-describedby="registrationPendingNote">
+                                <legend class="purchases-sr-only">Datos de la compra</legend>
                                 <label class="purchase-field" for="purchaseSupplier">
                                     Proveedor
                                     <select id="purchaseSupplier">
-                                        <option value="">Catálogo de proveedores pendiente</option>
+                                        <option value="">Selecciona un proveedor</option>
                                     </select>
                                 </label>
-                                <label class="purchase-field" for="purchaseDate">
-                                    Fecha de compra
-                                    <input type="date" id="purchaseDate">
+                                <label class="purchase-field" for="purchaseSupplierSearch">
+                                    Buscar proveedor
+                                    <input type="search" id="purchaseSupplierSearch" autocomplete="off">
                                 </label>
-                                <label class="purchase-field" for="purchaseDocument">
-                                    Documento asociado
-                                    <input type="text" id="purchaseDocument" placeholder="Campo pendiente de definición">
-                                </label>
-                                <label class="purchase-field" for="purchaseStatus">
-                                    Estado inicial
-                                    <select id="purchaseStatus">
-                                        <option value="">Reglas de estado pendientes</option>
+                                <button type="button" class="purchase-secondary-button" id="searchPurchaseSuppliers">
+                                    Buscar proveedores
+                                </button>
+                                <label class="purchase-field" for="purchaseProduct">
+                                    Producto
+                                    <select id="purchaseProduct">
+                                        <option value="">Cargando productos autorizados…</option>
                                     </select>
                                 </label>
+                                <label class="purchase-field" for="purchaseProductSearch">
+                                    Buscar producto
+                                    <input type="search" id="purchaseProductSearch" autocomplete="off">
+                                </label>
+                                <button type="button" class="purchase-secondary-button" id="searchPurchaseProducts">
+                                    Buscar productos
+                                </button>
+                                <label class="purchase-field" for="purchaseQuantity">
+                                    Cantidad
+                                    <input type="number" id="purchaseQuantity" min="1" step="1" value="1">
+                                </label>
+                                <label class="purchase-field" for="purchaseUnitPrice">
+                                    Costo unitario real
+                                    <input type="number" id="purchaseUnitPrice" min="0" step="0.01" inputmode="decimal">
+                                </label>
+                                <button type="button" class="purchase-secondary-button" id="addPurchaseItem">
+                                    <img src="../../assets/img/icons/mas-circulo-naranja.svg" alt="">
+                                    Agregar producto
+                                </button>
                             </fieldset>
 
                             <div class="purchase-lines">
                                 <header class="purchase-lines-heading">
                                     <h3>Productos de la compra</h3>
-                                    <button type="button" class="purchase-secondary-button" disabled>
-                                        <img src="../../assets/img/icons/mas-circulo-naranja.svg" alt="">
-                                        Agregar producto
-                                    </button>
                                 </header>
                                 <div
                                     class="purchase-table-scroll"
@@ -279,17 +292,17 @@
                                         <caption class="purchases-sr-only">Productos propuestos para el detalle de compra</caption>
                                         <thead>
                                             <tr>
-                                                <th scope="col">Código</th>
+                                                <th scope="col">ID Producto</th>
                                                 <th scope="col">Producto</th>
                                                 <th scope="col">Cantidad</th>
                                                 <th scope="col">Costo unitario</th>
                                                 <th scope="col">Subtotal</th>
                                             </tr>
                                         </thead>
-                                        <tbody>
+                                        <tbody id="purchaseLinesBody">
                                             <tr>
                                                 <td colspan="5" class="purchase-empty-cell">
-                                                    Catálogo, campos y cálculos pendientes de definición.
+                                                    Agrega productos con su cantidad y costo real.
                                                 </td>
                                             </tr>
                                         </tbody>
@@ -298,17 +311,18 @@
                             </div>
 
                             <div class="purchase-registration-footer">
-                                <p id="registrationPendingNote" class="purchase-note">
-                                    No se aplican descuentos, impuestos, validaciones comerciales ni totales sin reglas aprobadas.
+                                <p id="registrationPendingNote" class="purchase-note" role="status" aria-live="polite">
+                                    El backend validará proveedor y productos, y guardará cada línea en la misma transacción.
                                 </p>
                                 <div class="purchase-total-box">
                                     <span>Total de la compra</span>
-                                    <strong>—</strong>
+                                    <strong id="purchaseTotal">0.00</strong>
                                 </div>
-                                <button type="submit" class="purchase-submit-button" disabled>
+                                <button type="submit" class="purchase-submit-button" id="submitPurchase" disabled>
                                     Registrar compra
                                 </button>
                             </div>
+                            <p id="purchaseRegistrationFeedback" role="status" aria-live="polite"></p>
                         </form>
                     </article>
                 </section>
@@ -362,8 +376,9 @@
                                 <h2 id="historyTitle">Historial de compras</h2>
                             </header>
                             <p class="purchase-note" id="purchaseHistoryState" aria-live="polite">
-                                El historial no está conectado; no se muestran registros de ejemplo ni se puede confirmar si existen compras.
+                                El historial se consultará desde el Backend; el registro y las transiciones de estado permanecen deshabilitados.
                             </p>
+                            <p id="purchaseHistoryFeedback" role="status" aria-live="polite"></p>
                             <div
                                 class="purchase-table-scroll"
                                 role="region"
@@ -394,9 +409,9 @@
                             <footer class="purchase-list-footer">
                                 <span id="purchaseCount">Total: —</span>
                                 <nav class="purchase-pagination" aria-label="Paginación del historial de compras">
-                                    <button type="button" disabled>‹ Anterior</button>
-                                    <span aria-live="polite">—</span>
-                                    <button type="button" disabled>Siguiente ›</button>
+                                    <button type="button" id="purchasePreviousPage" disabled>‹ Anterior</button>
+                                    <span id="purchasePageIndicator" aria-live="polite">—</span>
+                                    <button type="button" id="purchaseNextPage" disabled>Siguiente ›</button>
                                 </nav>
                             </footer>
                         </section>
@@ -435,7 +450,7 @@
                                         <caption class="purchases-sr-only">Detalle de productos de la compra seleccionada</caption>
                                         <thead>
                                             <tr>
-                                                <th scope="col">Código</th>
+                                                <th scope="col">ID Producto</th>
                                                 <th scope="col">Producto</th>
                                                 <th scope="col">Cantidad</th>
                                                 <th scope="col">Costo unitario</th>
@@ -453,7 +468,7 @@
                                 </div>
                             </div>
                             <p class="purchase-note purchase-detail-dependency">
-                                Proveedor, documento, fecha, usuario, unidades y valores requieren datos y contratos aprobados.
+                                Documento, conteos derivados y reglas de negocio no forman parte del contrato de consulta disponible.
                             </p>
                         </section>
                     </div>
@@ -547,7 +562,7 @@
 
                 <footer class="purchases-footer">
                     <span>VÉRTIGO</span>
-                    <span>Módulo Compras pendiente de integración</span>
+                    <span>Historial consultado desde el Backend; escrituras deshabilitadas</span>
                 </footer>
             </main>
         </div>
