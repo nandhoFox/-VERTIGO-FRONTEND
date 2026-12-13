@@ -126,6 +126,45 @@
     margin: 0;
 }
 
+.category-editor[hidden] {
+    display: none;
+}
+
+.category-editor-form {
+    display: grid;
+    gap: 8px;
+    max-width: 600px;
+    margin-top: 12px;
+    font-size: 12px;
+}
+
+.category-editor-form input,
+.category-editor-form textarea {
+    width: 100%;
+    padding: 8px 12px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    color: var(--text);
+    background: var(--bg-2);
+}
+
+.category-editor-actions {
+    display: flex;
+    gap: 8px;
+}
+
+.category-editor-actions button {
+    padding: 8px 12px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    color: var(--text);
+    background: var(--bg-2);
+}
+
+.category-editor-actions button:disabled {
+    opacity: 0.6;
+}
+
 .category-filters {
     display: grid;
     grid-template-columns: minmax(0, 1.4fr) minmax(180px, 0.9fr) auto;

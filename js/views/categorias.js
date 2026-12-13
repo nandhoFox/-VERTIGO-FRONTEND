@@ -1,7 +1,7 @@
 import { initSidebar } from "../components/sidebar.js";
 import { initNotifications } from "../components/header.js";
 import { getVerifiedRole, initProtectedPage } from "../components/sessionGuard.js";
-import { listCategories } from "../services/commerceService.js";
+import { createCategory, listCategories } from "../services/commerceService.js";
 
 const roleContexts = {
     propietario: {
@@ -39,7 +39,7 @@ const roleContexts = {
     }
 };
 
-function initCategorias() {
+function initCategorias(pageContext) {
     initSidebar();
     initNotifications();
 
@@ -53,6 +53,14 @@ function initCategorias() {
     const roleHeading = document.querySelector("#categoriesRoleHeading");
     const roleContextNote = document.querySelector("#roleContextNote");
     const managementActions = document.querySelector("#categoryManagementActions");
+    const createButton = managementActions?.querySelector(".category-action--create");
+    const editor = document.querySelector("#categoryEditor");
+    const createForm = document.querySelector("#categoryCreateForm");
+    const createSubmit = document.querySelector("#categoryCreateSubmit");
+    const createCancel = document.querySelector("#categoryCreateCancel");
+    const createFeedback = document.querySelector("#categoryCreateFeedback");
+    const categoryName = document.querySelector("#categoryName");
+    const categoryDescription = document.querySelector("#categoryDescription");
     const filterForm = document.querySelector("#categoryFilters");
     const searchInput = document.querySelector("#categorySearch");
     const statusFilter = document.querySelector("#categoryStatus");
@@ -73,6 +81,14 @@ function initCategorias() {
         !roleHeading ||
         !roleContextNote ||
         !managementActions ||
+        !createButton ||
+        !editor ||
+        !createForm ||
+        !createSubmit ||
+        !createCancel ||
+        !createFeedback ||
+        !categoryName ||
+        !categoryDescription ||
         !filterForm ||
         !searchInput ||
         !statusFilter ||
@@ -93,7 +109,7 @@ function initCategorias() {
     profileRole.textContent = roleConfig ? roleConfig.label : "Rol no disponible";
     roleHeading.textContent = roleConfig ? roleConfig.label : "Contexto de rol pendiente";
     roleContextNote.textContent = roleConfig
-        ? `Sesión de ${roleConfig.label} validada. Las consultas requieren permisos del Backend; las operaciones de escritura siguen deshabilitadas.`
+        ? `Sesión de ${roleConfig.label} validada. La creación de categorías requiere autorización del Backend.`
         : "No se recibió un contexto de rol válido. La consulta requiere autorización efectiva del Backend.";
 
     dashboardBrand.href = roleConfig ? roleConfig.dashboardHref : "./index-categorias.html";
@@ -133,7 +149,11 @@ function initCategorias() {
     });
 
     const canShowManagement = context === "propietario" || context === "administrador";
+    const permissions = new Set((pageContext.permissions || []).map(permission => permission?.nombre));
+    const canCreate = canShowManagement && permissions.has("categorias.crear");
     managementActions.hidden = !canShowManagement;
+    createButton.disabled = !canCreate;
+    createButton.title = canCreate ? "" : "Se requiere el permiso categorias.crear.";
     document.querySelectorAll("[data-manager-only]").forEach(element => {
         element.hidden = !canShowManagement;
     });
@@ -142,6 +162,7 @@ function initCategorias() {
     let activePage = 1;
     let requestId = 0;
     let selectedCategory = null;
+    let savingCategory = false;
 
     function showCategoryDetail(category) {
         selectedCategory = category;
@@ -259,6 +280,48 @@ function initCategorias() {
             kpiValues.forEach(value => { value.textContent = "—"; });
         }
     }
+
+    createButton.addEventListener("click", () => {
+        if (!canCreate) return;
+        editor.hidden = false;
+        createFeedback.textContent = "";
+        categoryName.focus();
+    });
+    createCancel.addEventListener("click", () => {
+        if (savingCategory) return;
+        createForm.reset();
+        createFeedback.textContent = "";
+        editor.hidden = true;
+    });
+    createForm.addEventListener("submit", async event => {
+        event.preventDefault();
+        if (!canCreate || savingCategory) return;
+        const nombre = categoryName.value.trim();
+        if (!nombre) {
+            createFeedback.textContent = "Ingresa un nombre para la categoría.";
+            categoryName.focus();
+            return;
+        }
+        savingCategory = true;
+        createSubmit.disabled = true;
+        createCancel.disabled = true;
+        createFeedback.textContent = "Creando categoría...";
+        try {
+            await createCategory({ nombre, descripcion: categoryDescription.value.trim() });
+            createForm.reset();
+            createFeedback.textContent = "Categoría creada correctamente.";
+            searchInput.value = "";
+            statusFilter.value = "";
+            activePage = 1;
+            await loadCategories();
+        } catch (error) {
+            createFeedback.textContent = `${error.message} Consulta el catálogo antes de reintentar si no estás seguro de que se creó.`;
+        } finally {
+            savingCategory = false;
+            createSubmit.disabled = false;
+            createCancel.disabled = false;
+        }
+    });
 
     filterForm.addEventListener("submit", event => {
         event.preventDefault();

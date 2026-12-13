@@ -32,7 +32,7 @@ El cambio de contraseña y los cierres de sesión están disponibles en la panta
 | Dashboard Administrador | Las métricas, gráficas y tablas siguen pendientes de contratos API aprobados. |
 | Dashboard Vendedor | Las métricas siguen pendientes; los catálogos e historial tienen consultas API, sujetos a los permisos efectivos del usuario. |
 | Productos | Listado y detalle integrados. Propietario y Administrador pueden crear productos con `productos.crear` y acceso a categorías activas; se crean sin existencias, que se agregan mediante la recepción de compras. Edición, estado y CSV siguen deshabilitados en la interfaz. |
-| Categorías | El listado está integrado; las escrituras están bloqueadas por política (`OPERATION_NOT_APPROVED`). |
+| Categorías | El listado está integrado. Propietario y Administrador pueden crear categorías con `categorias.crear`; edición y cambio de estado siguen bloqueados. |
 | Proveedores | Listado, detalle y asociaciones consultan el backend; creación y edición usan sus rutas existentes solo con los permisos efectivos. Cambio de estado y CSV siguen pendientes; no existe eliminación física. |
 | Inventario | Las consultas de existencias y movimientos están integradas; los ajustes manuales están bloqueados por política. |
 | Compras | Historial y detalle integrados. Con `compras.registrar`, se registra la compra como `PENDIENTE` capturando el costo real por producto; la recepción se confirma por separado y solo entonces aumenta existencias. |

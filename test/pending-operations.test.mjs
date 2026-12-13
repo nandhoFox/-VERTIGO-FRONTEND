@@ -20,7 +20,6 @@ test("pending category, supplier-status, and inventory-adjustment controls stay 
     const inventory = readPage("../pages/inventory/index-inventario.html");
 
     for (const action of [
-        "category-action--create",
         "category-action--edit",
         "category-action--status"
     ]) {

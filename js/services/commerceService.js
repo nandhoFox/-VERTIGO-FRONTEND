@@ -101,6 +101,10 @@ export function listCategories(options) {
     return list("/api/categories", options);
 }
 
+export function createCategory(body) {
+    return write("/api/categories", "POST", body);
+}
+
 export function listProducts(options) {
     return list("/api/products", options);
 }

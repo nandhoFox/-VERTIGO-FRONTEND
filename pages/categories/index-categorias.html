@@ -178,7 +178,7 @@
                         class="category-action category-action--create"
                         disabled
                         aria-describedby="categoryActionNote"
-                        title="Pendiente de permisos, esquema y contrato aprobados"
+                        title="Se requiere el permiso categorias.crear"
                     >
                         <span aria-hidden="true">+</span>
                         Nueva categoría
@@ -204,8 +204,23 @@
                         Desactivar / Activar
                     </button>
                     <p class="category-action-note" id="categoryActionNote">
-                        Las operaciones esperan reglas de negocio, permisos por rol y contratos aprobados.
+                        La creación requiere autorización del Backend. La edición y el cambio de estado siguen pendientes.
                     </p>
+                </section>
+
+                <section class="card category-editor" id="categoryEditor" aria-labelledby="categoryEditorTitle" hidden>
+                    <h2 id="categoryEditorTitle">Nueva categoría</h2>
+                    <form id="categoryCreateForm" class="category-editor-form">
+                        <label for="categoryName">Nombre</label>
+                        <input id="categoryName" maxlength="100" required>
+                        <label for="categoryDescription">Descripción (opcional)</label>
+                        <textarea id="categoryDescription" maxlength="255"></textarea>
+                        <div class="category-editor-actions">
+                            <button type="button" id="categoryCreateCancel">Cancelar</button>
+                            <button type="submit" id="categoryCreateSubmit">Crear categoría</button>
+                        </div>
+                        <p id="categoryCreateFeedback" class="category-feedback" role="status" aria-live="polite"></p>
+                    </form>
                 </section>
 
                 <form class="card category-filters" id="categoryFilters">
@@ -229,7 +244,7 @@
                         Filtrar
                     </button>
                     <p class="category-filter-note" id="categoryFilterNote">
-                        La búsqueda y el estado consultan el catálogo autorizado; las operaciones de escritura siguen deshabilitadas.
+                        La búsqueda y el estado consultan el catálogo autorizado.
                     </p>
                     <p
                         class="category-feedback"
