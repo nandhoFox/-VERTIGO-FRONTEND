@@ -168,7 +168,7 @@
                 </section>
 
                 <section class="card product-action-bar" id="productManagementActions" aria-label="Acciones de administración" hidden>
-                    <button type="button" class="product-action product-action--create" disabled aria-describedby="productActionNote" title="Pendiente de permisos y contrato aprobados">
+                    <button type="button" class="product-action product-action--create" disabled aria-describedby="productActionNote">
                         <img src="../../assets/img/icons/mas-circulo-naranja.svg" alt="">
                         Nuevo producto
                     </button>
@@ -187,8 +187,45 @@
                         Exportar (CSV)
                     </button>
                     <p class="products-action-note" id="productActionNote">
-                        Acciones deshabilitadas hasta que se aprueben permisos, campos y contratos de integración.
+                        La creación requiere permisos del Backend. Las demás acciones permanecen deshabilitadas.
                     </p>
+                </section>
+
+                <section class="card product-editor" id="productEditor" aria-labelledby="productEditorTitle" hidden>
+                    <h2 id="productEditorTitle">Nuevo producto</h2>
+                    <p class="products-action-note">El producto se crea sin existencias. Registra y recibe una compra para aumentar el inventario.</p>
+                    <form id="productCreateForm" class="product-editor-form">
+                        <label>Nombre
+                            <input id="productName" maxlength="150" required>
+                        </label>
+                        <label>Código de barras (opcional)
+                            <input id="productBarcode" maxlength="100">
+                        </label>
+                        <label>Categoría activa
+                            <select id="productCategory" required disabled>
+                                <option value="">Cargando categorías...</option>
+                            </select>
+                        </label>
+                        <div class="product-category-pages">
+                            <button type="button" id="categoryPrevious" disabled>Anterior</button>
+                            <span id="categoryPage" aria-live="polite">—</span>
+                            <button type="button" id="categoryNext" disabled>Siguiente</button>
+                        </div>
+                        <label>Precio de compra
+                            <input id="productPurchasePrice" type="number" min="0" max="9999999999.99" step="0.01" required>
+                        </label>
+                        <label>Precio de venta
+                            <input id="productSalePrice" type="number" min="0" max="9999999999.99" step="0.01" required>
+                        </label>
+                        <label>Descripción (opcional)
+                            <textarea id="productDescription"></textarea>
+                        </label>
+                        <div class="product-editor-actions">
+                            <button type="button" id="productCreateCancel">Cancelar</button>
+                            <button type="submit" id="productCreateSubmit" disabled>Crear producto</button>
+                        </div>
+                        <p id="productCreateFeedback" class="products-feedback" role="status" aria-live="polite"></p>
+                    </form>
                 </section>
 
                 <form class="card product-filters" id="productFilters">

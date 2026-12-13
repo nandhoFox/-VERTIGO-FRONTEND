@@ -1,7 +1,7 @@
 import { initSidebar } from "../components/sidebar.js";
 import { initNotifications } from "../components/header.js";
 import { getVerifiedRole, initProtectedPage } from "../components/sessionGuard.js";
-import { getProduct, listProducts } from "../services/commerceService.js";
+import { createProduct, getProduct, listCategories, listProducts } from "../services/commerceService.js";
 
 const products = [];
 const pageSize = 8;
@@ -52,7 +52,7 @@ const roleContexts = {
     }
 };
 
-function initProductos() {
+function initProductos(pageContext) {
     initSidebar();
     initNotifications();
 
@@ -66,6 +66,16 @@ function initProductos() {
     const roleHeading = document.querySelector("#productsRoleHeading");
     const roleContextNote = document.querySelector("#roleContextNote");
     const managementActions = document.querySelector("#productManagementActions");
+    const createButton = managementActions?.querySelector(".product-action--create");
+    const editor = document.querySelector("#productEditor");
+    const createForm = document.querySelector("#productCreateForm");
+    const createSubmit = document.querySelector("#productCreateSubmit");
+    const createCancel = document.querySelector("#productCreateCancel");
+    const createFeedback = document.querySelector("#productCreateFeedback");
+    const categorySelect = document.querySelector("#productCategory");
+    const categoryPrevious = document.querySelector("#categoryPrevious");
+    const categoryNext = document.querySelector("#categoryNext");
+    const categoryPageIndicator = document.querySelector("#categoryPage");
     const filterForm = document.querySelector("#productFilters");
     const searchInput = document.querySelector("#productSearch");
     const statusFilter = document.querySelector("#statusFilter");
@@ -89,6 +99,16 @@ function initProductos() {
         !roleHeading ||
         !roleContextNote ||
         !managementActions ||
+        !createButton ||
+        !editor ||
+        !createForm ||
+        !createSubmit ||
+        !createCancel ||
+        !createFeedback ||
+        !categorySelect ||
+        !categoryPrevious ||
+        !categoryNext ||
+        !categoryPageIndicator ||
         !filterForm ||
         !searchInput ||
         !statusFilter ||
@@ -115,12 +135,15 @@ function initProductos() {
     let totalRecords = 0;
     let requestId = 0;
     let detailRequestId = 0;
+    let categoryRequestId = 0;
+    let categoryPage = 1;
+    let savingProduct = false;
 
     sidebarRole.textContent = roleConfig ? roleConfig.label : "Rol no disponible";
     profileRole.textContent = roleConfig ? roleConfig.label : "Rol no disponible";
     roleHeading.textContent = roleConfig ? roleConfig.label : "Contexto de rol pendiente";
     roleContextNote.textContent = roleConfig
-        ? `Sesión de ${roleConfig.label} validada. El catálogo se consulta con permisos del Backend; las operaciones siguen deshabilitadas.`
+        ? `Sesión de ${roleConfig.label} validada. La creación de productos requiere permisos del Backend.`
         : "No se recibió un contexto de rol válido. La vista permanece en modo de consulta y las operaciones requieren autorización del Backend.";
 
     dashboardBrand.href = roleConfig ? roleConfig.dashboardHref : "./index-productos.html";
@@ -160,12 +183,134 @@ function initProductos() {
     });
 
     const canShowManagement = context === "propietario" || context === "administrador";
+    const permissions = new Set((pageContext.permissions || []).map(permission => permission?.nombre));
+    const canCreate = canShowManagement && permissions.has("productos.crear");
     managementActions.hidden = !canShowManagement;
+    createButton.disabled = !canCreate;
+    createButton.title = canCreate ? "" : "Se requiere el permiso productos.crear.";
     managerOnlyElements.forEach(element => {
         element.hidden = !canShowManagement;
     });
     purchasePriceElements.forEach(element => {
         element.hidden = true;
+    });
+
+    async function loadCategories() {
+        const request = ++categoryRequestId;
+        categorySelect.disabled = true;
+        createSubmit.disabled = true;
+        categoryPrevious.disabled = true;
+        categoryNext.disabled = true;
+        createFeedback.textContent = "Consultando categorías activas...";
+        try {
+            const result = await listCategories({ page: categoryPage, pageSize: 100, status: "active" });
+            if (request !== categoryRequestId) return;
+            if (result.page !== categoryPage || result.data.some(category =>
+                !Number.isSafeInteger(category.id_categoria) || category.id_categoria < 1 ||
+                typeof category.nombre !== "string" || category.estado !== true
+            )) {
+                throw new Error("El backend devolvió categorías inválidas.");
+            }
+            const pages = Math.ceil(result.total / 100);
+            if (categoryPage > Math.max(pages, 1)) {
+                categoryPage = Math.max(pages, 1);
+                return loadCategories();
+            }
+            categorySelect.replaceChildren(new Option("Selecciona una categoría", ""));
+            result.data.forEach(category => {
+                categorySelect.add(new Option(category.nombre, String(category.id_categoria)));
+            });
+            categoryPageIndicator.textContent = pages ? `${categoryPage} / ${pages}` : "—";
+            categoryPrevious.disabled = categoryPage <= 1;
+            categoryNext.disabled = categoryPage >= pages;
+            categorySelect.disabled = result.data.length === 0;
+            createSubmit.disabled = result.data.length === 0;
+            createFeedback.textContent = result.data.length
+                ? "Selecciona una categoría activa."
+                : "No hay categorías activas disponibles. Se necesita una categoría para crear el producto.";
+        } catch (error) {
+            if (request !== categoryRequestId) return;
+            categorySelect.replaceChildren(new Option("Categorías no disponibles", ""));
+            categoryPageIndicator.textContent = "—";
+            createFeedback.textContent = `No se pudieron cargar las categorías: ${error.message}`;
+        }
+    }
+
+    createButton.addEventListener("click", () => {
+        if (!canCreate || savingProduct) return;
+        editor.hidden = false;
+        createForm.reset();
+        categoryPage = 1;
+        void loadCategories();
+    });
+    createCancel.addEventListener("click", () => {
+        if (savingProduct) return;
+        categoryRequestId += 1;
+        editor.hidden = true;
+        createForm.reset();
+        createFeedback.textContent = "";
+    });
+    categoryPrevious.addEventListener("click", () => {
+        if (!savingProduct && categoryPage > 1) {
+            categoryPage -= 1;
+            void loadCategories();
+        }
+    });
+    categoryNext.addEventListener("click", () => {
+        if (!savingProduct && !categoryNext.disabled) {
+            categoryPage += 1;
+            void loadCategories();
+        }
+    });
+    createForm.addEventListener("submit", async event => {
+        event.preventDefault();
+        if (!canCreate || savingProduct || createSubmit.disabled) return;
+        const name = document.querySelector("#productName").value.trim();
+        const purchasePrice = document.querySelector("#productPurchasePrice").value;
+        const salePrice = document.querySelector("#productSalePrice").value;
+        const categoryId = Number(categorySelect.value);
+        const amountPattern = /^(?:0|[1-9]\d{0,9})(?:\.\d{1,2})?$/;
+        if (!name || !Number.isSafeInteger(categoryId) || categoryId < 1 ||
+            !amountPattern.test(purchasePrice) || !amountPattern.test(salePrice)) {
+            createFeedback.textContent = "Completa el nombre, la categoría y los precios válidos con hasta dos decimales.";
+            return;
+        }
+        const body = {
+            nombre: name,
+            id_categoria: categoryId,
+            precio_compra: purchasePrice,
+            precio_venta: salePrice,
+            codigo_barras: document.querySelector("#productBarcode").value.trim(),
+            descripcion: document.querySelector("#productDescription").value.trim()
+        };
+        savingProduct = true;
+        createSubmit.disabled = true;
+        createCancel.disabled = true;
+        categorySelect.disabled = true;
+        categoryPrevious.disabled = true;
+        categoryNext.disabled = true;
+        createFeedback.textContent = "Creando producto...";
+        try {
+            await createProduct(body);
+            editor.hidden = true;
+            createForm.reset();
+            activePage = 1;
+            await loadProducts();
+            feedback.textContent = "Producto creado. Registra y recibe una compra para agregar existencias.";
+        } catch (error) {
+            createFeedback.textContent = error.status === 0 || error.status >= 500 ||
+                (error.status >= 200 && error.status < 300)
+                ? "No se pudo confirmar la creación. Consulta el catálogo antes de volver a intentarlo."
+                : `No se pudo crear el producto: ${error.message}`;
+            categorySelect.disabled = false;
+            createSubmit.disabled = false;
+            categoryPrevious.disabled = categoryPage <= 1;
+            categoryNext.disabled = categoryPageIndicator.textContent === "—" ||
+                categoryPage >= Number(categoryPageIndicator.textContent.split(" / ")[1]);
+        } finally {
+            savingProduct = false;
+            createCancel.disabled = false;
+        }
     });
 
     function renderProductDetails(product) {

@@ -105,6 +105,10 @@ export function listProducts(options) {
     return list("/api/products", options);
 }
 
+export function createProduct(body) {
+    return write("/api/products", "POST", body);
+}
+
 export async function getProduct(id) {
     const result = await get(`/api/products/${resourceId(id)}`);
     if (!result.data || typeof result.data !== "object" || Array.isArray(result.data)) {

@@ -13,6 +13,7 @@ globalThis.sessionStorage = {
 const {
     CommerceError,
     changeUserStatus,
+    createProduct,
     createPurchase,
     createSale,
     createSupplier,
@@ -38,6 +39,43 @@ const {
     updateSupplier,
     updateUser
 } = await import("../js/services/commerceService.js");
+
+test("product creation sends an authenticated request without setting stock", async () => {
+    rememberCsrfToken("synthetic-csrf-token");
+    const body = {
+        nombre: "Producto de prueba",
+        id_categoria: 7,
+        precio_compra: "10.25",
+        precio_venta: "15.00",
+        codigo_barras: "",
+        descripcion: ""
+    };
+    let request;
+    globalThis.fetch = async (url, options) => {
+        request = { url: new URL(url), options };
+        return new Response(JSON.stringify({
+            success: true,
+            data: { id_producto: 9, nombre: body.nombre }
+        }), { status: 201 });
+    };
+    assert.equal((await createProduct(body)).id_producto, 9);
+    assert.equal(request.url.pathname, "/api/products");
+    assert.equal(request.options.method, "POST");
+    assert.equal(request.options.headers.get("X-CSRF-Token"), "synthetic-csrf-token");
+    assert.deepEqual(JSON.parse(request.options.body), body);
+    assert.equal(Object.hasOwn(JSON.parse(request.options.body), "stock_actual"), false);
+});
+
+test("product creation surfaces backend authorization failures", async () => {
+    rememberCsrfToken("synthetic-csrf-token");
+    globalThis.fetch = async () => new Response(JSON.stringify({
+        success: false,
+        code: "INSUFFICIENT_PERMISSIONS"
+    }), { status: 403 });
+    await assert.rejects(createProduct({ nombre: "Prueba" }), error =>
+        error instanceof CommerceError && error.status === 403
+    );
+});
 
 test("user management uses authenticated routes and preserves concurrency versions", async () => {
     rememberCsrfToken("synthetic-csrf-token");
