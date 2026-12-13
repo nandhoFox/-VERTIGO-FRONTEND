@@ -17,7 +17,7 @@ globalThis.document = { cookie: "" };
 globalThis.fetch = async () => new Response(JSON.stringify({ success: false }), { status: 401 });
 
 const { initAdminLogout } = await import("../js/views/administrador.js");
-const { restrictAdministratorUsers } = await import("../js/views/usuarios.js");
+const { isValidInitialPassword, userActionPolicy } = await import("../js/views/usuarios.js");
 const { salesViewPolicy } = await import("../js/views/ventas.js");
 await new Promise(resolve => setImmediate(resolve));
 
@@ -67,29 +67,35 @@ test("administrator logout keeps the session on 403 or 500 and redirects on 401"
     }
 });
 
-test("administrator user controls remove forbidden actions and disable pending registration", () => {
-    let recoveryRemoved = false;
-    let optionRemoved = false;
-    const recovery = { dataset: { userTab: "recovery" }, remove() { recoveryRemoved = true; } };
-    const tabs = [{ dataset: { userTab: "manage" } }, recovery];
-    const adminOption = { remove() { optionRemoved = true; } };
-    const submit = { disabled: false };
-    const input = { disabled: false };
-    const note = { textContent: "" };
-    const form = {
-        querySelector(selector) {
-            return selector === 'button[type="submit"]' ? submit : adminOption;
-        },
-        querySelectorAll() { return [input, submit]; }
-    };
-    globalThis.document.querySelector = () => note;
-    restrictAdministratorUsers(tabs, form);
-    assert.equal(recoveryRemoved, true);
-    assert.equal(optionRemoved, true);
-    assert.equal(tabs.includes(recovery), false);
-    assert.equal(input.disabled, true);
-    assert.equal(submit.disabled, true);
-    assert.match(note.textContent, /Vendedor/);
+test("user actions require both the allowed role hierarchy and effective permissions", () => {
+    const permissions = [
+        "usuarios.consultar", "usuarios.actualizar", "usuarios.cambiar_estado",
+        "usuarios.restablecer_password", "auditoria.consultar"
+    ].map(nombre => ({ nombre }));
+    assert.deepEqual(userActionPolicy("administrador", permissions, "Vendedor"), {
+        edit: true, status: true, reset: false, history: true
+    });
+    for (const target of ["Propietario", "Administrador"]) {
+        assert.deepEqual(userActionPolicy("administrador", permissions, target), {
+            edit: false, status: false, reset: false, history: false
+        });
+    }
+    assert.deepEqual(userActionPolicy("propietario", permissions, "Administrador"), {
+        edit: true, status: true, reset: true, history: true
+    });
+    assert.deepEqual(userActionPolicy("vendedor", permissions, "Vendedor"), {
+        edit: false, status: false, reset: false, history: false
+    });
+    assert.deepEqual(userActionPolicy("propietario", [], "Vendedor"), {
+        edit: false, status: false, reset: false, history: false
+    });
+});
+
+test("initial password validation counts Unicode characters and enforces both bounds", () => {
+    assert.equal(isValidInitialPassword("a".repeat(11)), false);
+    assert.equal(isValidInitialPassword("🔐".repeat(12)), true);
+    assert.equal(isValidInitialPassword("a".repeat(128)), true);
+    assert.equal(isValidInitialPassword("a".repeat(129)), false);
 });
 
 test("administrator sales only present history and distinguish global from own permissions", () => {

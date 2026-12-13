@@ -132,7 +132,7 @@
 
 .users-search {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(125px, 0.52fr);
+    grid-template-columns: minmax(140px, 1fr) repeat(2, minmax(110px, 0.5fr));
     gap: 8px;
     margin-bottom: 8px;
 }
@@ -195,7 +195,7 @@
 }
 
 .users-table {
-    min-width: 550px;
+    min-width: 800px;
     margin: 0;
 }
 
@@ -277,6 +277,30 @@
     margin-top: 12px;
     color: var(--text-2);
     font-size: 11px;
+}
+
+.users-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+}
+
+.users-actions .users-button {
+    min-height: 30px;
+    padding: 5px 8px;
+    font-size: 11px;
+}
+
+#userEditor {
+    margin-top: 14px;
+}
+
+#rolesCatalog,
+#permissionsCatalog {
+    margin: 10px 0 16px;
+    padding-left: 20px;
+    color: var(--text-2);
+    font-size: 12px;
 }
 
 .users-pagination {

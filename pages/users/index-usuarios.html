@@ -179,7 +179,7 @@
                             <h2>Total de usuarios</h2>
                         </header>
                         <p class="kpi__value">—</p>
-                        <p class="kpi__meta">Pendiente de integración</p>
+                        <p class="kpi__meta">Cuentas visibles para tu rol</p>
                     </article>
                     <article class="card kpi users-kpi">
                         <header>
@@ -187,7 +187,7 @@
                             <h2>Usuarios activos</h2>
                         </header>
                         <p class="kpi__value">—</p>
-                        <p class="kpi__meta">Pendiente de integración</p>
+                        <p class="kpi__meta">Cuentas visibles para tu rol</p>
                     </article>
                     <article class="card kpi users-kpi">
                         <header>
@@ -195,15 +195,15 @@
                             <h2>Usuarios inactivos</h2>
                         </header>
                         <p class="kpi__value">—</p>
-                        <p class="kpi__meta">Pendiente de integración</p>
+                        <p class="kpi__meta">Cuentas visibles para tu rol</p>
                     </article>
                     <article class="card kpi users-kpi">
                         <header>
                             <span class="ico-box"><img src="../../assets/img/icons/escudo-naranja.svg" alt=""></span>
                             <h2>Roles del sistema</h2>
                         </header>
-                        <p class="kpi__value">3</p>
-                        <p class="kpi__meta">Propietario, Administrador y Vendedor</p>
+                        <p class="kpi__value">—</p>
+                        <p class="kpi__meta">Catálogo autorizado por el Backend</p>
                     </article>
                 </section>
 
@@ -290,6 +290,12 @@
                                     <option value="administrador">Administrador</option>
                                     <option value="vendedor">Vendedor</option>
                                 </select>
+                                <label class="users-sr-only" for="statusFilter">Filtrar usuarios por estado</label>
+                                <select id="statusFilter" name="status">
+                                    <option value="">Todos los estados</option>
+                                    <option value="active">Activos</option>
+                                    <option value="inactive">Inactivos</option>
+                                </select>
                             </form>
                             <p class="users-list-note" id="usersListNote" aria-live="polite">
                                 El listado se completará cuando exista una fuente de usuarios aprobada.
@@ -307,13 +313,15 @@
                                             <th scope="col">#</th>
                                             <th scope="col">Nombre completo</th>
                                             <th scope="col">Usuario</th>
+                                            <th scope="col">Correo</th>
                                             <th scope="col">Rol</th>
                                             <th scope="col">Estado</th>
+                                            <th scope="col">Acciones</th>
                                         </tr>
                                     </thead>
                                     <tbody id="usersTableBody">
                                         <tr>
-                                            <td colspan="5" class="users-empty-cell" id="usersEmptyState">
+                                            <td colspan="7" class="users-empty-cell" id="usersEmptyState">
                                                 No hay registros disponibles; no se muestran usuarios de ejemplo.
                                             </td>
                                         </tr>
@@ -336,32 +344,34 @@
                                 <h2 id="registerTitle">Registrar nuevo usuario</h2>
                             </header>
                             <p class="users-notice">
-                                El registro no se ejecutará hasta contar con una integración aprobada.
+                                Entrega la contraseña inicial personalmente al titular de la cuenta.
                             </p>
                             <form id="userRegistrationForm" class="users-form">
                                 <div class="users-form-grid">
                                     <div class="users-field">
-                                        <label for="fullName">Nombre completo <span aria-hidden="true">*</span></label>
-                                        <input id="fullName" name="fullName" type="text" autocomplete="name" required>
+                                        <label for="fullName">Nombre <span aria-hidden="true">*</span></label>
+                                        <input id="fullName" name="firstName" type="text" autocomplete="given-name" maxlength="100" required>
+                                    </div>
+                                    <div class="users-field">
+                                        <label for="lastName">Apellido <span aria-hidden="true">*</span></label>
+                                        <input id="lastName" name="lastName" type="text" autocomplete="family-name" maxlength="100" required>
                                     </div>
                                     <div class="users-field">
                                         <label for="email">Correo electrónico <span aria-hidden="true">*</span></label>
-                                        <input id="email" name="email" type="email" autocomplete="email" required>
+                                        <input id="email" name="email" type="email" autocomplete="email" maxlength="150" required>
                                     </div>
                                     <div class="users-field">
-                                        <label for="username">Usuario (login) <span aria-hidden="true">*</span></label>
-                                        <input id="username" name="username" type="text" autocomplete="username" required>
+                                        <label for="username">Documento de acceso <span aria-hidden="true">*</span></label>
+                                        <input id="username" name="username" type="text" autocomplete="off" maxlength="30" required>
                                     </div>
                                     <div class="users-field">
                                         <label for="newUserRole">Rol <span aria-hidden="true">*</span></label>
                                         <select id="newUserRole" name="role" required>
                                             <option value="">Selecciona un rol</option>
-                                            <option value="administrador">Administrador</option>
-                                            <option value="vendedor">Vendedor</option>
                                         </select>
                                     </div>
                                     <div class="users-field users-field--password">
-                                        <label for="newPassword">Contraseña <span aria-hidden="true">*</span></label>
+                                        <label for="newPassword">Contraseña inicial <span aria-hidden="true">*</span></label>
                                         <div class="users-password-control">
                                             <input id="newPassword" name="password" type="password" autocomplete="new-password" required>
                                             <button
@@ -374,7 +384,7 @@
                                                 <img src="../../assets/img/icons/ojo.svg" alt="">
                                             </button>
                                         </div>
-                                        <small>No se aplica una política de contraseña no aprobada.</small>
+                                        <small>Debe tener entre 12 y 128 caracteres.</small>
                                     </div>
                                 </div>
                                 <p class="users-role-note" id="roleAssignmentNote">
@@ -394,6 +404,37 @@
                             </form>
                         </section>
                     </div>
+                    <section class="card users-register-card" id="userEditor" aria-labelledby="editUserTitle" hidden>
+                        <header class="card__head users-panel-heading">
+                            <h2 id="editUserTitle">Editar usuario</h2>
+                        </header>
+                        <form id="userEditForm" class="users-form">
+                            <div class="users-form-grid">
+                                <div class="users-field">
+                                    <label for="editFirstName">Nombre</label>
+                                    <input id="editFirstName" maxlength="100" required>
+                                </div>
+                                <div class="users-field">
+                                    <label for="editLastName">Apellido</label>
+                                    <input id="editLastName" maxlength="100" required>
+                                </div>
+                                <div class="users-field">
+                                    <label for="editEmail">Correo electrónico</label>
+                                    <input id="editEmail" type="email" maxlength="150" required>
+                                </div>
+                                <div class="users-field">
+                                    <label for="editDocument">Documento de acceso</label>
+                                    <input id="editDocument" maxlength="30" required>
+                                </div>
+                            </div>
+                            <p class="users-role-note">El rol y el identificador interno no se modifican desde este formulario.</p>
+                            <div class="users-form-actions">
+                                <button type="button" class="users-button users-button--secondary" id="cancelUserEdit">Cancelar</button>
+                                <button type="submit" class="users-button users-button--primary">Guardar cambios</button>
+                            </div>
+                            <p class="users-feedback" id="userEditFeedback" role="status" aria-live="polite"></p>
+                        </form>
+                    </section>
                 </section>
 
                 <section
@@ -424,8 +465,12 @@
                             </article>
                         </div>
                         <p class="users-security-note">
-                            La autorización efectiva debe validarse en el Backend; esta interfaz no protege operaciones.
+                            Roles y permisos consultados desde el Backend; la autorización efectiva se valida en cada operación.
                         </p>
+                        <p id="rolesFeedback" class="users-feedback" role="status" aria-live="polite"></p>
+                        <ul id="rolesCatalog"></ul>
+                        <h3>Catálogo de permisos</h3>
+                        <ul id="permissionsCatalog"></ul>
                     </section>
                 </section>
 
@@ -442,7 +487,20 @@
                             <img src="../../assets/img/icons/reloj.svg" alt="">
                             <h2>Historial de usuarios</h2>
                         </header>
-                        <p>No hay una fuente de historial ni tipos de eventos aprobados para mostrar. El contenido quedará disponible tras definir el contrato y su origen.</p>
+                        <p id="usersHistoryFeedback" class="users-feedback" role="status" aria-live="polite"></p>
+                        <p id="usersHistorySelection" class="users-list-note">Selecciona el historial de un usuario desde el listado.</p>
+                        <div class="users-table-scroll">
+                            <table class="table users-table">
+                                <caption class="users-sr-only">Eventos de usuarios</caption>
+                                <thead><tr><th>Fecha</th><th>Actor</th><th>Acción</th><th>Descripción</th></tr></thead>
+                                <tbody id="usersHistoryBody"></tbody>
+                            </table>
+                        </div>
+                        <div class="users-pagination" aria-label="Paginación del historial">
+                            <button type="button" id="usersHistoryPrevious" disabled>Anterior</button>
+                            <span id="usersHistoryPage" aria-live="polite">—</span>
+                            <button type="button" id="usersHistoryNext" disabled>Siguiente</button>
+                        </div>
                     </section>
                 </section>
 
@@ -459,23 +517,26 @@
                             <img src="../../assets/img/icons/candado.svg" alt="">
                             <h2>Recuperación de contraseña</h2>
                         </header>
-                        <p>Función reservada al Propietario y pendiente del contrato de Backend. No se generan, almacenan ni envían contraseñas desde esta interfaz.</p>
+                        <p>Función exclusiva del Propietario. La contraseña temporal debe entregarse personalmente al titular.</p>
+                        <form id="passwordResetForm" class="users-form">
                         <div class="users-recovery-controls">
                             <label for="recoveryAccount">Cuenta</label>
-                            <select id="recoveryAccount" disabled aria-describedby="recoveryNote">
-                                <option>Usuarios disponibles tras la integración</option>
-                            </select>
-                            <button type="button" class="users-button users-button--secondary" disabled>
-                                Solicitar restablecimiento
-                            </button>
+                            <select id="recoveryAccount" required aria-describedby="recoveryNote"><option value="">Selecciona un usuario en el listado</option></select>
                         </div>
-                        <p class="users-list-note" id="recoveryNote">El mecanismo, entrega de contraseña temporal y cambio obligatorio deben definirse e implementarse en Backend.</p>
+                        <div class="users-field">
+                            <label for="resetPassword">Contraseña temporal</label>
+                            <input id="resetPassword" type="password" autocomplete="new-password" required>
+                        </div>
+                        <p class="users-list-note" id="recoveryNote">Usa entre 12 y 128 caracteres. Se cerrarán las sesiones anteriores y se solicitará un cambio de contraseña en el próximo acceso.</p>
+                        <button type="submit" class="users-button users-button--primary">Restablecer contraseña</button>
+                        <p id="passwordResetFeedback" class="users-feedback" role="status" aria-live="polite"></p>
+                        </form>
                     </section>
                 </section>
 
                 <footer class="users-footer">
                     <span>VÉRTIGO</span>
-                    <span>Administración de usuarios · Datos pendientes de integración</span>
+                    <span>Administración de usuarios</span>
                 </footer>
             </main>
         </div>

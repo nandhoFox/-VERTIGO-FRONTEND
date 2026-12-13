@@ -69,7 +69,9 @@ async function write(path, method, body) {
     if (!response.ok) {
         const message = response.status === 403
             ? "El backend rechazó la operación por permisos o validación de seguridad."
-            : "No fue posible guardar la operación.";
+            : response.status === 409
+                ? "La información cambió o entra en conflicto. Actualiza el listado e inténtalo de nuevo."
+                : "No fue posible guardar la operación.";
         throw new CommerceError(message, response.status, result?.code || "");
     }
     if (!result || result.success !== true || !result.data ||
@@ -170,6 +172,35 @@ export function listUsers(options = {}) {
     if (options.role) query.set("role", options.role);
     if (options.status) query.set("status", options.status);
     return list(`/api/users?${query}`);
+}
+
+export async function getUser(id) {
+    const result = await get(`/api/users/${resourceId(id)}`);
+    if (!result.data || typeof result.data !== "object" || Array.isArray(result.data)) {
+        throw new CommerceError("El backend devolvió un usuario inválido.");
+    }
+    return result.data;
+}
+
+export function createUser(body) {
+    return write("/api/users", "POST", body);
+}
+
+export function updateUser(id, body) {
+    return write(`/api/users/${resourceId(id)}`, "PATCH", body);
+}
+
+export function changeUserStatus(id, body) {
+    return write(`/api/users/${resourceId(id)}/status`, "PATCH", body);
+}
+
+export function resetUserPassword(id, body) {
+    return write(`/api/users/${resourceId(id)}/reset-password`, "POST", body);
+}
+
+export function listUserHistory(id, options) {
+    const query = pagedQuery(options);
+    return list(`/api/users/${resourceId(id)}/history?${query}`);
 }
 
 export async function listRoles() {

@@ -12,11 +12,14 @@ globalThis.sessionStorage = {
 
 const {
     CommerceError,
+    changeUserStatus,
     createPurchase,
     createSale,
     createSupplier,
+    createUser,
     getProduct,
     getSupplier,
+    getUser,
     listAudit,
     listCategories,
     listInventory,
@@ -28,10 +31,60 @@ const {
     listSales,
     listSupplierProducts,
     listSuppliers,
+    listUserHistory,
     listUsers,
     receivePurchase,
-    updateSupplier
+    resetUserPassword,
+    updateSupplier,
+    updateUser
 } = await import("../js/services/commerceService.js");
+
+test("user management uses authenticated routes and preserves concurrency versions", async () => {
+    rememberCsrfToken("synthetic-csrf-token");
+    const calls = [];
+    globalThis.fetch = async (url, options) => {
+        calls.push({ url: new URL(url), options });
+        const history = calls.at(-1).url.pathname.endsWith("/history");
+        return new Response(JSON.stringify(history
+            ? { success: true, data: [], page: 1, total: 0 }
+            : { success: true, data: { id_usuario: 7, version: "v2" } }
+        ), { status: 200 });
+    };
+    await getUser(7);
+    await createUser({ nombre: "Prueba", id_rol: 3, password: "synthetic-password" });
+    await updateUser(7, { nombre: "Actualizado", version: "v1" });
+    await changeUserStatus(7, { estado: false, version: "v1" });
+    await resetUserPassword(7, { password: "synthetic-password", version: "v1" });
+    await listUserHistory(7, { page: 2, pageSize: 8 });
+
+    assert.deepEqual(calls.map(({ url, options }) => [url.pathname, options.method]), [
+        ["/api/users/7", "GET"],
+        ["/api/users", "POST"],
+        ["/api/users/7", "PATCH"],
+        ["/api/users/7/status", "PATCH"],
+        ["/api/users/7/reset-password", "POST"],
+        ["/api/users/7/history", "GET"]
+    ]);
+    assert.ok(calls.slice(1, 5).every(({ options }) =>
+        options.headers.get("X-CSRF-Token") === "synthetic-csrf-token"
+    ));
+    assert.equal(JSON.parse(calls[2].options.body).version, "v1");
+    assert.equal(calls[5].url.searchParams.get("page"), "2");
+    assert.throws(() => resetUserPassword("7.5", {}), TypeError);
+});
+
+test("user management surfaces stale-write conflicts without exposing response content", async () => {
+    rememberCsrfToken("synthetic-csrf-token");
+    globalThis.fetch = async () => new Response(JSON.stringify({
+        success: false,
+        message: "synthetic confidential response",
+        code: "CONFLICT"
+    }), { status: 409 });
+    await assert.rejects(updateUser(7, { version: "old" }), error =>
+        error instanceof CommerceError && error.status === 409 &&
+        /conflicto/.test(error.message) && !error.message.includes("confidential")
+    );
+});
 
 test("catalog queries use read-only API requests and validate collection responses", async () => {
     const calls = [];

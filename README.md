@@ -14,13 +14,13 @@ El guard valida cada página antes de inicializar su vista y revelar el contenid
 
 Al recuperar una página protegida desde la caché del historial, el guard mantiene el contenido oculto y recarga la página para volver a validar la sesión y los permisos. Tras cerrar sesión, se comunica el cierre a otras pestañas del mismo origen mediante un aviso sin credenciales; si el almacenamiento local está bloqueado, se registra una advertencia y las demás pestañas deben volver a validar al navegar.
 
-El Administrador no tiene acceso visual a Auditoría ni a la recuperación de contraseñas; en Usuarios solo se presenta el rol Vendedor y el registro sigue deshabilitado hasta que exista integración y autorización en Backend. En Ventas presenta el historial autorizado; el POS solo aparece con `ventas.registrar`. Estas restricciones visuales no acreditan controles de autorización backend.
+El Administrador no tiene acceso visual al módulo Auditoría ni a la recuperación de contraseñas; en Usuarios solo puede gestionar cuentas Vendedor según sus permisos efectivos. En Ventas presenta el historial autorizado; el POS solo aparece con `ventas.registrar`. Estas restricciones visuales no sustituyen los controles de autorización del backend.
 
 Para Vendedor, Ventas muestra el POS solo con `ventas.registrar` y el historial propio solo con `ventas.consultar_propias`; el detalle requiere además `ventas.consultar_detalle`. El POS envía cantidades e importe recibido, pero el backend determina los precios, calcula el total y registra venta, movimientos de inventario y auditoría en una transacción. Solo se acepta efectivo; descuento e impuesto son cero.
 
 En Ventas, el Propietario necesita `ventas.consultar` para la vista global o `ventas.consultar_propias` para la vista propia, y `ventas.registrar` para usar el POS. El detalle requiere `ventas.consultar_detalle` y los reportes internos permanecen deshabilitados.
 
-El cambio de contraseña y los cierres de sesión están disponibles en la pantalla existente de login. Los dashboards de los tres roles también permiten cerrar la sesión actual; si el backend rechaza la solicitud, muestran el error sin simular el cierre. Durante el cambio obligatorio solo se ofrece el cierre individual y no se consultan permisos. El reset de contraseña y la creación de usuarios siguen pendientes.
+El cambio de contraseña y los cierres de sesión están disponibles en la pantalla existente de login. Los dashboards de los tres roles también permiten cerrar la sesión actual; si el backend rechaza la solicitud, muestran el error sin simular el cierre. Durante el cambio obligatorio solo se ofrece el cierre individual y no se consultan permisos.
 
 ## Preparación de módulos
 
@@ -37,11 +37,11 @@ El cambio de contraseña y los cierres de sesión están disponibles en la panta
 | Inventario | Las consultas de existencias y movimientos están integradas; los ajustes manuales están bloqueados por política. |
 | Compras | Historial y detalle integrados. Con `compras.registrar`, se registra la compra como `PENDIENTE` capturando el costo real por producto; la recepción se confirma por separado y solo entonces aumenta existencias. |
 | Ventas | Historial y detalle integrados con alcance y permisos del backend. Con `ventas.registrar`, el POS registra ventas en efectivo; el backend controla precios, stock, total y movimientos. |
-| Usuarios | El listado está integrado; creación y restablecimiento de contraseñas siguen pendientes. |
+| Usuarios | Consulta y filtros, creación, edición, cambio de estado, restablecimiento y consulta de historial sujetos a las reglas de rol y permisos del backend. El Propietario introduce la contraseña temporal y la entrega personalmente; no se almacena en el navegador. |
 | Reportes | No hay una consulta de reportes integrada. Los filtros de vendedor, categoría y producto siguen deshabilitados hasta contar con catálogos y contratos aprobados. |
 | Auditoría | La consulta de eventos está integrada y requiere permiso efectivo del backend. |
 | Configuración | No hay lectura ni persistencia integrada. |
 
-Las escrituras comerciales de proveedores, ventas y compras dependen de permisos efectivos, sesión y CSRF del backend. La compra se crea pendiente, usando el costo real capturado por línea; confirmar recepción es una acción separada e idempotente. El backend controla stock y auditoría dentro de transacciones. Cambio de estado de proveedores y CSV continúan deshabilitados. La creación de usuarios, el restablecimiento de contraseñas y las métricas de dashboard siguen pendientes de contratos aprobados. En el dashboard del Propietario, los accesos rápidos de registro y el selector de periodo permanecen deshabilitados hasta contar con sus integraciones aprobadas. `GET /api/health/ready` no se presenta como fuente de datos de los módulos.
+Las escrituras comerciales de proveedores, ventas y compras dependen de permisos efectivos, sesión y CSRF del backend. La compra se crea pendiente, usando el costo real capturado por línea; confirmar recepción es una acción separada e idempotente. El backend controla stock y auditoría dentro de transacciones. Cambio de estado de proveedores y CSV continúan deshabilitados. Las métricas de dashboard siguen pendientes de contratos aprobados. En el dashboard del Propietario, los accesos rápidos de registro y el selector de periodo permanecen deshabilitados hasta contar con sus integraciones aprobadas. `GET /api/health/ready` no se presenta como fuente de datos de los módulos.
 
 Las pruebas frontend se ejecutan desde la raíz con `node --test frontend/test/*.test.mjs`. Las asignaciones utilizadas en las pruebas de navegación son exclusivamente sintéticas y no configuran permisos reales.
